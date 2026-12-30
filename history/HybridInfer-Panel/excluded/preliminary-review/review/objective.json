@@ -1,0 +1,19 @@
+{
+  "metric": "lookup_us",
+  "unit": "微秒/次",
+  "direction": "min",
+  "scope": "cpu",
+  "family": "cache-search",
+  "control": "isolated",
+  "contract": "HybridInfer 49f7d15 CPU CPython 3.10.11 torch 2.6.0+cpu T1 共享长前缀下减少 CPU 准入查找成本。独立于设备路径，解码负载输出至少1024。",
+  "min_pairs": 24,
+  "margin": 0.05,
+  "model": "same-default-fresh",
+  "budget": "相同软预算 6次工具 3分钟 1200字符",
+  "policy": {},
+  "allow": [
+    "cache.py",
+    "engine.py",
+    "snapshot.py"
+  ]
+}

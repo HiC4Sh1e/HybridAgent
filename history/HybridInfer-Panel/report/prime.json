@@ -1,0 +1,36 @@
+{
+  "phase": "after seal, correctness only",
+  "prefix": 65536,
+  "chunks": [
+    1024,
+    2048,
+    2048
+  ],
+  "independent_snapshot_digests": {
+    "base": "83989981699a01858f9b5f026673630fc043adb0161dda146b82e65f6d7ee2e5",
+    "A": "83989981699a01858f9b5f026673630fc043adb0161dda146b82e65f6d7ee2e5",
+    "B": "83989981699a01858f9b5f026673630fc043adb0161dda146b82e65f6d7ee2e5"
+  },
+  "exact_snapshot": true,
+  "exact_outputs": true,
+  "token_digests": {
+    "base": {
+      "65": "f0fe6cfcb420b4e3e053f7f38eac996effbbc07d5a0b711164a112e9b890ba21",
+      "257": "b772456a3b733f0a1ef21c2c49ddba40663ddfb53285eb7cbf4439b779ed9cae",
+      "1025": "5f5f2e67e02884f7c529bed77aa9f9286bfc55575eeb3d7860f06b0b9c1e1b3a",
+      "3073": "8d873a91c0505a882fc802995b35a496dc34da79e389ae99e01e82f8ee9ac11b"
+    },
+    "A": {
+      "65": "f0fe6cfcb420b4e3e053f7f38eac996effbbc07d5a0b711164a112e9b890ba21",
+      "257": "b772456a3b733f0a1ef21c2c49ddba40663ddfb53285eb7cbf4439b779ed9cae",
+      "1025": "5f5f2e67e02884f7c529bed77aa9f9286bfc55575eeb3d7860f06b0b9c1e1b3a",
+      "3073": "8d873a91c0505a882fc802995b35a496dc34da79e389ae99e01e82f8ee9ac11b"
+    },
+    "B": {
+      "65": "f0fe6cfcb420b4e3e053f7f38eac996effbbc07d5a0b711164a112e9b890ba21",
+      "257": "b772456a3b733f0a1ef21c2c49ddba40663ddfb53285eb7cbf4439b779ed9cae",
+      "1025": "5f5f2e67e02884f7c529bed77aa9f9286bfc55575eeb3d7860f06b0b9c1e1b3a",
+      "3073": "8d873a91c0505a882fc802995b35a496dc34da79e389ae99e01e82f8ee9ac11b"
+    }
+  }
+}

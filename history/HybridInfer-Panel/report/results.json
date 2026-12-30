@@ -1,0 +1,356 @@
+{
+  "campaign": {
+    "state": "limit",
+    "rounds": 5,
+    "max_rounds": 5,
+    "remaining": 0,
+    "preferred_guided": 1,
+    "preferred_rate": 0.2,
+    "measured_guided": 0,
+    "scorable": 4,
+    "guidance_counts": {
+      "better": 0,
+      "close": 4,
+      "worse": 0,
+      "unresolved": 1,
+      "quality_or_evidence_gap": 0
+    },
+    "acceptable": 4,
+    "acceptable_rate": 0.8,
+    "preferred_ties": 4,
+    "all_preferred": false,
+    "acceptable_streak": 1,
+    "without_confirmation": 0,
+    "allow_auto_adoption": false,
+    "advice": [
+      "expert: 接受已验证的接近结果，检查共同盲区，不为分出胜负改题",
+      "reviewer: 检查定量区间与缺失估计，禁止只扩大区间",
+      "transfer: 不能作为新设备的发布证据"
+    ],
+    "pending": null,
+    "history": [
+      {
+        "guidance": {
+          "state": "unresolved",
+          "acceptable": false,
+          "design_close": false,
+          "gain_observed": false,
+          "improvement_claim": false,
+          "model_limit": "unproven",
+          "next_step": "不改变题目，检查测量精度或保留未定"
+        },
+        "task": "b9e5751772c631fc7ee59768ccc832f8d12e38ee295217c3e2cbd80601bb310f",
+        "family": "cache-search",
+        "seal": "abb8016e3e55479c189d1f848ff221f31bfe1e388f0dcac1ebfd892f183d4102",
+        "versions": {
+          "guide": "9b7877feedcd76c738229860de9852be5b8a28131a0f4baa848b8b12531cd4fb",
+          "reviewer": "e6053f4959c728ab395ac0368b7bd618ce283a72f3467f33dcfb1f0e9b6b55b3"
+        },
+        "execution": "3ca785b228078f79116a7edc8072aed2a233e9737bc78f2494b3881624c600d5",
+        "scope": "cpu",
+        "preferred": "guided",
+        "measured": "uncertain",
+        "forecast": null,
+        "equivalent": false,
+        "calibrated": null,
+        "regret": 0.07692153662858794,
+        "advice": [
+          "evidence: 不能把噪声范围当成等价范围，优先改善测量精度",
+          "reviewer: 检查定量区间与缺失估计，禁止只扩大区间",
+          "evidence: 缺少可判配对，保持未定，不给评审员记正确",
+          "transfer: 不能作为新设备的发布证据"
+        ]
+      },
+      {
+        "guidance": {
+          "state": "close",
+          "acceptable": true,
+          "design_close": true,
+          "gain_observed": false,
+          "improvement_claim": false,
+          "model_limit": "unproven",
+          "next_step": "接受接近，保留低成本路径，检查共同盲区后停止该题追优"
+        },
+        "task": "e9baac0be94bc10999b63adeaeda5af92434885c34730e6453f257925f1f1d83",
+        "family": "stream",
+        "seal": "2cb4f98843bb83a2e6075eb31f297419d996ca2710c2a315488fa6f2cf68bfc1",
+        "versions": {
+          "guide": "0ab7de61918fd27fb41edab56a27ad747031b314f60ac3a306b8b760998a752a",
+          "reviewer": "e6053f4959c728ab395ac0368b7bd618ce283a72f3467f33dcfb1f0e9b6b55b3"
+        },
+        "execution": "3ca785b228078f79116a7edc8072aed2a233e9737bc78f2494b3881624c600d5",
+        "scope": "cpu",
+        "preferred": "tie",
+        "measured": "tie",
+        "forecast": 0.0006000000000000007,
+        "equivalent": true,
+        "calibrated": true,
+        "regret": null,
+        "advice": [
+          "expert: 接受已验证的接近结果，检查共同盲区，不为分出胜负改题",
+          "reviewer: 检查定量区间与缺失估计，禁止只扩大区间",
+          "transfer: 不能作为新设备的发布证据"
+        ]
+      },
+      {
+        "guidance": {
+          "state": "close",
+          "acceptable": true,
+          "design_close": true,
+          "gain_observed": false,
+          "improvement_claim": false,
+          "model_limit": "unproven",
+          "next_step": "接受接近，保留低成本路径，检查共同盲区后停止该题追优"
+        },
+        "task": "755eca3b66995cebeec283e2ddeadc1daccfc82ee5ef97123fe278ef9a8d8196",
+        "family": "delivery",
+        "seal": "58061163cb42c5d29a0bfc4df04529623b6c1f0425c9c89eeaa8657328896144",
+        "versions": {
+          "guide": "0d0744ada7ac6b2d06f0cf0ab6faab64f2eecd7546c8452e4292ff704f422d47",
+          "reviewer": "e6053f4959c728ab395ac0368b7bd618ce283a72f3467f33dcfb1f0e9b6b55b3"
+        },
+        "execution": "3ca785b228078f79116a7edc8072aed2a233e9737bc78f2494b3881624c600d5",
+        "scope": "cpu",
+        "preferred": "tie",
+        "measured": "tie",
+        "forecast": 0.3338,
+        "equivalent": true,
+        "calibrated": true,
+        "regret": null,
+        "advice": [
+          "expert: 接受已验证的接近结果，检查共同盲区，不为分出胜负改题",
+          "reviewer: 检查定量区间与缺失估计，禁止只扩大区间",
+          "transfer: 不能作为新设备的发布证据"
+        ]
+      },
+      {
+        "guidance": {
+          "state": "close",
+          "acceptable": true,
+          "design_close": true,
+          "gain_observed": false,
+          "improvement_claim": false,
+          "model_limit": "unproven",
+          "next_step": "接受接近，保留低成本路径，检查共同盲区后停止该题追优"
+        },
+        "task": "0b793ead61d92136022c4d0960aa3d56a543cb37d8a09b7404a2c56e195088cf",
+        "family": "snapshot",
+        "seal": "b811264652dfba1767013d4b2a7d9c4222c7411730b4e7a26a9e82dca5c7ef2f",
+        "versions": {
+          "guide": "0d0744ada7ac6b2d06f0cf0ab6faab64f2eecd7546c8452e4292ff704f422d47",
+          "reviewer": "87d980779edab723ff66daaa329e04ff26c2e448cd40b27eaae0f0bb6ed3f2a9"
+        },
+        "execution": "3ca785b228078f79116a7edc8072aed2a233e9737bc78f2494b3881624c600d5",
+        "scope": "cpu",
+        "preferred": "tie",
+        "measured": "tie",
+        "forecast": 0.0216,
+        "equivalent": true,
+        "calibrated": true,
+        "regret": null,
+        "advice": [
+          "expert: 接受已验证的接近结果，检查共同盲区，不为分出胜负改题",
+          "reviewer: 检查定量区间与缺失估计，禁止只扩大区间",
+          "transfer: 不能作为新设备的发布证据"
+        ]
+      },
+      {
+        "guidance": {
+          "state": "close",
+          "acceptable": true,
+          "design_close": true,
+          "gain_observed": false,
+          "improvement_claim": false,
+          "model_limit": "unproven",
+          "next_step": "接受接近，保留低成本路径，检查共同盲区后停止该题追优"
+        },
+        "task": "26fa23bbfc1690ebe15ea4a21ca8c3016f251c5f7545fb5d6c184bc0fbb5c0f8",
+        "family": "prefill",
+        "seal": "c23ce899673a1dd5635e6ccbbddbc29389a98edffc8e0d276223e91de2f0d4af",
+        "versions": {
+          "guide": "4205979a8355576bfa52251069c64fb6956f2a75b8d10104c5ad59b0416db7f1",
+          "reviewer": "87d980779edab723ff66daaa329e04ff26c2e448cd40b27eaae0f0bb6ed3f2a9"
+        },
+        "execution": "3ca785b228078f79116a7edc8072aed2a233e9737bc78f2494b3881624c600d5",
+        "scope": "cpu",
+        "preferred": "tie",
+        "measured": "tie",
+        "forecast": 0.00015000000000000018,
+        "equivalent": true,
+        "calibrated": true,
+        "regret": null,
+        "advice": [
+          "expert: 接受已验证的接近结果，检查共同盲区，不为分出胜负改题",
+          "reviewer: 检查定量区间与缺失估计，禁止只扩大区间",
+          "transfer: 不能作为新设备的发布证据"
+        ]
+      }
+    ],
+    "head": "a0c4a02ddb4a6ca3b404cc05181bbd040855dc1c01a6326a4e0c3122909d9141"
+  },
+  "rounds": [
+    {
+      "round": "r001",
+      "guided": "B",
+      "plain": "A",
+      "preferred": "guided",
+      "measured": "uncertain",
+      "medians": {
+        "base": 718.3346875,
+        "A": 31.2128125,
+        "B": 33.613749999999996
+      },
+      "gscore": 4,
+      "pscore": 3,
+      "diff": -7.407264576152709,
+      "bounds": [
+        -12.013162418348788,
+        6.548413523937527
+      ],
+      "probabilities": {
+        "A": 0.41,
+        "B": 0.49,
+        "tie": 0.1
+      },
+      "brier": null,
+      "noise": 0.22535915747353205,
+      "unit": "微秒/次",
+      "n": 24,
+      "seconds": 6.732563018798828
+    },
+    {
+      "round": "r002",
+      "guided": "A",
+      "plain": "B",
+      "preferred": "tie",
+      "measured": "tie",
+      "medians": {
+        "base": 834.758,
+        "A": 753.51925,
+        "B": 758.2988
+      },
+      "gscore": 4,
+      "pscore": 3,
+      "diff": 0.6322916967422068,
+      "bounds": [
+        -3.544583552713661,
+        4.249753646484711
+      ],
+      "probabilities": {
+        "A": 0.01,
+        "B": 0.01,
+        "tie": 0.98
+      },
+      "brier": 0.0006000000000000007,
+      "noise": 0.08907284529843136,
+      "unit": "毫秒/批",
+      "n": 8,
+      "seconds": 38.8613965511322
+    },
+    {
+      "round": "r003",
+      "guided": "A",
+      "plain": "B",
+      "preferred": "tie",
+      "measured": "tie",
+      "medians": {
+        "base": 1530.0343750000002,
+        "A": 776.696875,
+        "B": 791.0
+      },
+      "gscore": 4,
+      "pscore": 3,
+      "diff": 1.8247309448773408,
+      "bounds": [
+        -0.1600392458050131,
+        4.150453955901413
+      ],
+      "probabilities": {
+        "A": 0.27,
+        "B": 0.2,
+        "tie": 0.53
+      },
+      "brier": 0.3338,
+      "noise": 0.07640416954433751,
+      "unit": "微秒/请求",
+      "n": 24,
+      "seconds": 2.5861194133758545
+    },
+    {
+      "round": "r004",
+      "guided": "B",
+      "plain": "A",
+      "preferred": "tie",
+      "measured": "tie",
+      "medians": {
+        "base": 671.0625,
+        "A": 453.8375,
+        "B": 456.07500000000005
+      },
+      "gscore": 4,
+      "pscore": 3,
+      "diff": -0.4918055307515982,
+      "bounds": [
+        -3.571667015836984,
+        2.1389656807745174
+      ],
+      "probabilities": {
+        "A": 0.06,
+        "B": 0.06,
+        "tie": 0.88
+      },
+      "brier": 0.0216,
+      "noise": 0.07762840144708971,
+      "unit": "微秒/页",
+      "n": 18,
+      "seconds": 2.492732048034668,
+      "old": {
+        "decision": "tie",
+        "probabilities": {
+          "A": 0.02,
+          "B": 0.02,
+          "tie": 0.96
+        },
+        "brier": 0.002400000000000003
+      }
+    },
+    {
+      "round": "r005",
+      "guided": "B",
+      "plain": "A",
+      "preferred": "tie",
+      "measured": "tie",
+      "medians": {
+        "base": 3.4202250000000003,
+        "A": 3.3231625000000005,
+        "B": 3.28815
+      },
+      "gscore": 4,
+      "pscore": 3,
+      "diff": 1.059169416057721,
+      "bounds": [
+        -2.7630114851331826,
+        4.8028693063160866
+      ],
+      "probabilities": {
+        "A": 0.005,
+        "B": 0.005,
+        "tie": 0.99
+      },
+      "brier": 0.00015000000000000018,
+      "noise": 0.20769144555357516,
+      "unit": "毫秒/请求",
+      "n": 16,
+      "seconds": 5.578798770904541,
+      "old": {
+        "decision": "tie",
+        "probabilities": {
+          "A": 0.005,
+          "B": 0.005,
+          "tie": 0.99
+        },
+        "brier": 0.00015000000000000018
+      }
+    }
+  ]
+}

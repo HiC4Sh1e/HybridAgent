@@ -1,0 +1,55 @@
+{
+  "pid": 39772,
+  "deadline": 1798552658.6712763,
+  "backend": "proposal-review",
+  "revision": 1,
+  "head": "incumbent",
+  "rejected": 1,
+  "rounds": 1,
+  "stage": "finished",
+  "heartbeat": 1798550632.6861894,
+  "progress_at": 1798550632.6861894,
+  "options": [
+    "panel"
+  ],
+  "reply_by": 1798552658.6712763,
+  "plan_digest": "ee0db6b444e1895249a93b1355a0cd0ce96498e9e33859f7d0d6dc7cd6907cb0",
+  "scenarios": [
+    "cache-search"
+  ],
+  "target": "lookup_us",
+  "request": {
+    "id": "8862dfdc1d434f839e19433748212176",
+    "op": "try",
+    "revision": 1,
+    "candidate": "panel",
+    "why": "验证同任务下专家引导能否改善设计、守住硬约束和实测结果，并独立检查评审误差"
+  },
+  "collected": 2,
+  "total": 2,
+  "last": {
+    "guidance": {
+      "state": "unresolved",
+      "acceptable": false,
+      "design_close": false,
+      "gain_observed": false,
+      "improvement_claim": false,
+      "model_limit": "unproven",
+      "next_step": "不改变题目，检查测量精度或保留未定"
+    },
+    "preferred": "guided",
+    "measured": "uncertain",
+    "outcome": "uncertain",
+    "advice": [
+      "evidence: 不能把噪声范围当成等价范围，优先改善测量精度",
+      "reviewer: 检查定量区间与缺失估计，禁止只扩大区间",
+      "evidence: 缺少可判配对，保持未定，不给评审员记正确",
+      "transfer: 不能作为新设备的发布证据"
+    ],
+    "result": "abb8016e3e55479c189d1f848ff221f31bfe1e388f0dcac1ebfd892f183d4102"
+  },
+  "accepted": false,
+  "advice": "review evidence",
+  "refresh": false,
+  "adopted": false
+}

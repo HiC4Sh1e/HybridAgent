@@ -1,0 +1,43 @@
+{
+  "outcome": "tie",
+  "stats": {
+    "winner": "tie",
+    "noise_screen": "tie",
+    "ci": [
+      -0.03544583552713661,
+      0.042497536464847115
+    ],
+    "margin": 0.08907284529843136,
+    "noise": 0.08907284529843136,
+    "values": {
+      "A": 753.51925,
+      "B": 758.2988
+    },
+    "n": 8
+  },
+  "brier": 0.0006000000000000007,
+  "correct_choice": true,
+  "regret": null,
+  "coverage": {},
+  "preferred": "tie",
+  "measured": "tie",
+  "scope": "cpu",
+  "family": "stream",
+  "versions": {
+    "guide": "0ab7de61918fd27fb41edab56a27ad747031b314f60ac3a306b8b760998a752a",
+    "reviewer": "e6053f4959c728ab395ac0368b7bd618ce283a72f3467f33dcfb1f0e9b6b55b3"
+  },
+  "evidence": {
+    "measurement.json": "919793d60aac27b04197b1b9285a3d28fda0a41e16e61e74e5ac8b3b8f746106",
+    "receipt.json": "d4208616703897bc14cf033febae53c684a7aca5dbc81791d5fd26efa83d6994",
+    "runner.json": "44b744d2edb878f3e235838a08884e17215d787ba082462cb1f305d1a198ee59",
+    "source-timings.json": "d4d602db04bf6609ae5050942134ed9b663b3094f4759ab4a4fdf82e2e0dae50"
+  },
+  "authorization": "df2e046858d536121d0dc904836fda1bafefdd5a54c37c5abc67e23781f4a3b6",
+  "scorer": "79fe758ab794127e445092a21ac8fecb4dc195144883e490e0165d08250961d7",
+  "advice": [
+    "expert: 接受已验证的接近结果，检查共同盲区，不为分出胜负改题",
+    "reviewer: 检查定量区间与缺失估计，禁止只扩大区间",
+    "transfer: 不能作为新设备的发布证据"
+  ]
+}

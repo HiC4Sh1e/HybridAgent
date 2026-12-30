@@ -1,0 +1,97 @@
+{
+  "contract_hash": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+  "artifact": "runner.json",
+  "outcomes": {
+    "A": {
+      "status": "ok",
+      "reason": "full validation included in every execution"
+    },
+    "B": {
+      "status": "ok",
+      "reason": "full validation included in every execution"
+    }
+  },
+  "rows": [
+    {
+      "id": "1",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "A": 813.494,
+      "B": 771.4981,
+      "aa": [
+        935.3531,
+        729.1211
+      ]
+    },
+    {
+      "id": "2",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "A": 744.8444,
+      "B": 729.4973,
+      "aa": [
+        720.7482,
+        733.4238
+      ]
+    },
+    {
+      "id": "3",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "A": 737.269,
+      "B": 720.5302,
+      "aa": [
+        745.5058,
+        750.5339
+      ]
+    },
+    {
+      "id": "4",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "A": 847.5829,
+      "B": 825.8227,
+      "aa": [
+        756.6507,
+        750.7339
+      ]
+    },
+    {
+      "id": "5",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "A": 755.0362,
+      "B": 754.2791,
+      "aa": [
+        750.4107,
+        745.2625
+      ]
+    },
+    {
+      "id": "6",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "A": 750.6683,
+      "B": 796.4187,
+      "aa": [
+        819.8147,
+        749.905
+      ]
+    },
+    {
+      "id": "7",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "A": 755.4935,
+      "B": 762.3185,
+      "aa": [
+        747.0963,
+        758.0828
+      ]
+    },
+    {
+      "id": "8",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "A": 752.0023,
+      "B": 739.4742,
+      "aa": [
+        742.0959,
+        744.7001
+      ]
+    }
+  ],
+  "scope": "cpu"
+}

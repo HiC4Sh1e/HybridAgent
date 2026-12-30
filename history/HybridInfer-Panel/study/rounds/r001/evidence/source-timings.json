@@ -1,0 +1,1914 @@
+{
+  "config": {
+    "metric": "lookup_us",
+    "unit": "微秒/次",
+    "direction": "min",
+    "scope": "cpu",
+    "family": "cache-search",
+    "control": "isolated",
+    "contract": "HybridInfer 49f7d15 CPU CPython 3.10.11 torch 2.6.0+cpu T1 共享长前缀下减少 CPU 准入查找成本。独立于设备路径，解码负载输出至少1024。",
+    "min_pairs": 24,
+    "margin": 0.05,
+    "model": "same-default-fresh",
+    "budget": "相同软预算 6次工具 3分钟 1200字符",
+    "policy": {},
+    "allow": [
+      "cache.py",
+      "engine.py",
+      "snapshot.py"
+    ]
+  },
+  "versions": [
+    "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "2.6.0+cpu",
+    ""
+  ],
+  "source": "9fae4873115afcce59c9bd1e6acd49603a2e2a20844d81159e66075381d895e7",
+  "scripts": {
+    "deliverybench.py": "17b045577aa151aa7ff648632426ea6892ec0d6c85fd03a631caab7ef1c79afc",
+    "prefixbench.py": "2873f99b96b3b07ec684c26dca20be430e6a6a6d47b55fb813002edb909a75b0",
+    "streambench.py": "dc05af292426f99c647eb3fb341768f02a18e81b6494bac7196556c0f23f5871",
+    "trial.py": "25d82e7770a19f0d69f1e9af6f0da56de5ddb628ec387c9d6f87adba85de5818"
+  },
+  "receipt": "7a2edecc0242c95124215c7ae9d6c6e25091d6f8674de3f45e866759ad82ddaa",
+  "observations": [
+    {
+      "phase": "warmup",
+      "side": "base",
+      "value": 593.4875000000001,
+      "detail": {
+        "8x6144": 9.809999999999999,
+        "8x65536": 92.0275,
+        "128x6144": 147.01749999999998,
+        "128x65536": 2125.0950000000003
+      }
+    },
+    {
+      "phase": "warmup",
+      "side": "base",
+      "value": 621.7462499999999,
+      "detail": {
+        "8x6144": 8.25,
+        "8x65536": 89.51,
+        "128x6144": 134.42000000000002,
+        "128x65536": 2254.805
+      }
+    },
+    {
+      "phase": "warmup",
+      "side": "A",
+      "value": 24.588125,
+      "detail": {
+        "8x6144": 4.13,
+        "8x65536": 29.622500000000002,
+        "128x6144": 19.5025,
+        "128x65536": 45.097500000000004
+      }
+    },
+    {
+      "phase": "warmup",
+      "side": "A",
+      "value": 25.371875,
+      "detail": {
+        "8x6144": 4.225,
+        "8x65536": 28.922500000000003,
+        "128x6144": 19.9,
+        "128x65536": 48.44
+      }
+    },
+    {
+      "phase": "warmup",
+      "side": "B",
+      "value": 30.590625,
+      "detail": {
+        "8x6144": 4.84,
+        "8x65536": 39.695,
+        "128x6144": 26.439999999999998,
+        "128x65536": 51.3875
+      }
+    },
+    {
+      "phase": "warmup",
+      "side": "B",
+      "value": 29.868125,
+      "detail": {
+        "8x6144": 4.3025,
+        "8x65536": 31.419999999999998,
+        "128x6144": 29.202499999999997,
+        "128x65536": 54.5475
+      }
+    },
+    {
+      "id": "1-base",
+      "pair": "1",
+      "label": "base",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 702.4668750000001,
+      "phase": "measure",
+      "side": "base",
+      "detail": {
+        "8x6144": 12.115,
+        "8x65536": 129.4575,
+        "128x6144": 155.2425,
+        "128x65536": 2513.0525000000002
+      }
+    },
+    {
+      "id": "1-AA1",
+      "pair": "1",
+      "label": "AA1",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 37.539375,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 5.342499999999999,
+        "8x65536": 37.075,
+        "128x6144": 27.4925,
+        "128x65536": 80.2475
+      }
+    },
+    {
+      "id": "1-A",
+      "pair": "1",
+      "label": "A",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 40.129374999999996,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 7.390000000000001,
+        "8x65536": 55.817499999999995,
+        "128x6144": 26.264999999999997,
+        "128x65536": 71.045
+      }
+    },
+    {
+      "id": "1-B",
+      "pair": "1",
+      "label": "B",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 33.79625,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.2625,
+        "8x65536": 38.11,
+        "128x6144": 30.777499999999996,
+        "128x65536": 61.035000000000004
+      }
+    },
+    {
+      "id": "1-AA2",
+      "pair": "1",
+      "label": "AA2",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 29.93625,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.845000000000001,
+        "8x65536": 34.4375,
+        "128x6144": 28.130000000000003,
+        "128x65536": 52.3325
+      }
+    },
+    {
+      "id": "2-AA1",
+      "pair": "2",
+      "label": "AA1",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 31.150625,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.535,
+        "8x65536": 36.6875,
+        "128x6144": 28.905,
+        "128x65536": 54.475
+      }
+    },
+    {
+      "id": "2-B",
+      "pair": "2",
+      "label": "B",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 34.2525,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.285,
+        "8x65536": 30.627499999999998,
+        "128x6144": 35.025,
+        "128x65536": 66.0725
+      }
+    },
+    {
+      "id": "2-A",
+      "pair": "2",
+      "label": "A",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 30.906875,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.9825,
+        "8x65536": 35.1125,
+        "128x6144": 29.365,
+        "128x65536": 54.1675
+      }
+    },
+    {
+      "id": "2-AA2",
+      "pair": "2",
+      "label": "AA2",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 32.606875,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.8549999999999995,
+        "8x65536": 35.055,
+        "128x6144": 36.832499999999996,
+        "128x65536": 53.685
+      }
+    },
+    {
+      "id": "2-base",
+      "pair": "2",
+      "label": "base",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 655.35625,
+      "phase": "measure",
+      "side": "base",
+      "detail": {
+        "8x6144": 11.3825,
+        "8x65536": 111.295,
+        "128x6144": 161.4475,
+        "128x65536": 2337.3
+      }
+    },
+    {
+      "id": "3-base",
+      "pair": "3",
+      "label": "base",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 761.853125,
+      "phase": "measure",
+      "side": "base",
+      "detail": {
+        "8x6144": 16.0025,
+        "8x65536": 114.245,
+        "128x6144": 195.9325,
+        "128x65536": 2721.2325
+      }
+    },
+    {
+      "id": "3-AA1",
+      "pair": "3",
+      "label": "AA1",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 33.91125,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.49,
+        "8x65536": 30.425,
+        "128x6144": 30.244999999999997,
+        "128x65536": 69.485
+      }
+    },
+    {
+      "id": "3-A",
+      "pair": "3",
+      "label": "A",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 36.0625,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 5.175,
+        "8x65536": 33.847500000000004,
+        "128x6144": 26.655,
+        "128x65536": 78.5725
+      }
+    },
+    {
+      "id": "3-B",
+      "pair": "3",
+      "label": "B",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 46.966875,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 8.525,
+        "8x65536": 38.45,
+        "128x6144": 55.760000000000005,
+        "128x65536": 85.13250000000001
+      }
+    },
+    {
+      "id": "3-AA2",
+      "pair": "3",
+      "label": "AA2",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 30.5025,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 7.527500000000001,
+        "8x65536": 30.0725,
+        "128x6144": 28.4575,
+        "128x65536": 55.9525
+      }
+    },
+    {
+      "id": "4-AA1",
+      "pair": "4",
+      "label": "AA1",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 29.4525,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 4.7675,
+        "8x65536": 29.74,
+        "128x6144": 27.9675,
+        "128x65536": 55.335
+      }
+    },
+    {
+      "id": "4-B",
+      "pair": "4",
+      "label": "B",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 29.489375,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 4.7675,
+        "8x65536": 29.380000000000003,
+        "128x6144": 28.514999999999997,
+        "128x65536": 55.295
+      }
+    },
+    {
+      "id": "4-A",
+      "pair": "4",
+      "label": "A",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 41.34,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 9.84,
+        "8x65536": 40.0225,
+        "128x6144": 53.9125,
+        "128x65536": 61.585
+      }
+    },
+    {
+      "id": "4-AA2",
+      "pair": "4",
+      "label": "AA2",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 31.935624999999998,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 4.9799999999999995,
+        "8x65536": 28.0075,
+        "128x6144": 28.2175,
+        "128x65536": 66.5375
+      }
+    },
+    {
+      "id": "4-base",
+      "pair": "4",
+      "label": "base",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 806.171875,
+      "phase": "measure",
+      "side": "base",
+      "detail": {
+        "8x6144": 11.752500000000001,
+        "8x65536": 137.32,
+        "128x6144": 171.8375,
+        "128x65536": 2903.7775
+      }
+    },
+    {
+      "id": "5-base",
+      "pair": "5",
+      "label": "base",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 741.4,
+      "phase": "measure",
+      "side": "base",
+      "detail": {
+        "8x6144": 12.485,
+        "8x65536": 126.30499999999999,
+        "128x6144": 179.81,
+        "128x65536": 2647.0
+      }
+    },
+    {
+      "id": "5-AA1",
+      "pair": "5",
+      "label": "AA1",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 32.191250000000004,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 8.9025,
+        "8x65536": 36.375,
+        "128x6144": 29.7275,
+        "128x65536": 53.760000000000005
+      }
+    },
+    {
+      "id": "5-A",
+      "pair": "5",
+      "label": "A",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 30.862500000000004,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.695,
+        "8x65536": 35.9975,
+        "128x6144": 28.1875,
+        "128x65536": 54.57000000000001
+      }
+    },
+    {
+      "id": "5-B",
+      "pair": "5",
+      "label": "B",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 33.255,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 8.4,
+        "8x65536": 29.4875,
+        "128x6144": 30.817500000000003,
+        "128x65536": 64.315
+      }
+    },
+    {
+      "id": "5-AA2",
+      "pair": "5",
+      "label": "AA2",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 30.585625,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.845000000000001,
+        "8x65536": 32.6825,
+        "128x6144": 29.055,
+        "128x65536": 55.760000000000005
+      }
+    },
+    {
+      "id": "6-AA1",
+      "pair": "6",
+      "label": "AA1",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 36.151250000000005,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 5.0175,
+        "8x65536": 33.5125,
+        "128x6144": 50.4675,
+        "128x65536": 55.6075
+      }
+    },
+    {
+      "id": "6-B",
+      "pair": "6",
+      "label": "B",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 36.031875,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.49,
+        "8x65536": 42.68,
+        "128x6144": 30.93,
+        "128x65536": 65.0275
+      }
+    },
+    {
+      "id": "6-A",
+      "pair": "6",
+      "label": "A",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 39.125625,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 5.2025,
+        "8x65536": 47.3575,
+        "128x6144": 41.9925,
+        "128x65536": 61.95
+      }
+    },
+    {
+      "id": "6-AA2",
+      "pair": "6",
+      "label": "AA2",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 32.766875,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.955,
+        "8x65536": 35.1475,
+        "128x6144": 33.8875,
+        "128x65536": 57.0775
+      }
+    },
+    {
+      "id": "6-base",
+      "pair": "6",
+      "label": "base",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 680.8931249999999,
+      "phase": "measure",
+      "side": "base",
+      "detail": {
+        "8x6144": 11.129999999999999,
+        "8x65536": 118.55,
+        "128x6144": 172.56,
+        "128x65536": 2421.3325
+      }
+    },
+    {
+      "id": "7-base",
+      "pair": "7",
+      "label": "base",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 716.05375,
+      "phase": "measure",
+      "side": "base",
+      "detail": {
+        "8x6144": 10.6325,
+        "8x65536": 115.6425,
+        "128x6144": 167.70250000000001,
+        "128x65536": 2570.2375
+      }
+    },
+    {
+      "id": "7-AA1",
+      "pair": "7",
+      "label": "AA1",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 31.555625,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.3175,
+        "8x65536": 30.605,
+        "128x6144": 30.72,
+        "128x65536": 59.58
+      }
+    },
+    {
+      "id": "7-A",
+      "pair": "7",
+      "label": "A",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 35.03375,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 11.105,
+        "8x65536": 36.635000000000005,
+        "128x6144": 28.095,
+        "128x65536": 64.3
+      }
+    },
+    {
+      "id": "7-B",
+      "pair": "7",
+      "label": "B",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 32.3675,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.5675,
+        "8x65536": 30.5075,
+        "128x6144": 31.8875,
+        "128x65536": 61.50750000000001
+      }
+    },
+    {
+      "id": "7-AA2",
+      "pair": "7",
+      "label": "AA2",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 32.375625,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.2675,
+        "8x65536": 30.405,
+        "128x6144": 30.365,
+        "128x65536": 63.464999999999996
+      }
+    },
+    {
+      "id": "8-AA1",
+      "pair": "8",
+      "label": "AA1",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 32.0275,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.2924999999999995,
+        "8x65536": 32.04,
+        "128x6144": 30.369999999999997,
+        "128x65536": 60.407500000000006
+      }
+    },
+    {
+      "id": "8-B",
+      "pair": "8",
+      "label": "B",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 30.38375,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.0575,
+        "8x65536": 29.547500000000003,
+        "128x6144": 30.95,
+        "128x65536": 55.98
+      }
+    },
+    {
+      "id": "8-A",
+      "pair": "8",
+      "label": "A",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 29.56625,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.7675,
+        "8x65536": 32.915,
+        "128x6144": 26.497500000000002,
+        "128x65536": 54.085
+      }
+    },
+    {
+      "id": "8-AA2",
+      "pair": "8",
+      "label": "AA2",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 30.39125,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 4.9375,
+        "8x65536": 29.165,
+        "128x6144": 28.252499999999998,
+        "128x65536": 59.21
+      }
+    },
+    {
+      "id": "8-base",
+      "pair": "8",
+      "label": "base",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 700.335,
+      "phase": "measure",
+      "side": "base",
+      "detail": {
+        "8x6144": 10.2925,
+        "8x65536": 103.7375,
+        "128x6144": 160.26,
+        "128x65536": 2527.05
+      }
+    },
+    {
+      "id": "9-base",
+      "pair": "9",
+      "label": "base",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 665.01,
+      "phase": "measure",
+      "side": "base",
+      "detail": {
+        "8x6144": 13.64,
+        "8x65536": 129.555,
+        "128x6144": 182.645,
+        "128x65536": 2334.2
+      }
+    },
+    {
+      "id": "9-AA1",
+      "pair": "9",
+      "label": "AA1",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 30.474375,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 5.0649999999999995,
+        "8x65536": 41.910000000000004,
+        "128x6144": 25.2475,
+        "128x65536": 49.675
+      }
+    },
+    {
+      "id": "9-A",
+      "pair": "9",
+      "label": "A",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 27.905,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.2775,
+        "8x65536": 30.4875,
+        "128x6144": 25.285,
+        "128x65536": 51.57000000000001
+      }
+    },
+    {
+      "id": "9-B",
+      "pair": "9",
+      "label": "B",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 30.120625,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 10.057500000000001,
+        "8x65536": 28.05,
+        "128x6144": 27.497500000000002,
+        "128x65536": 54.8775
+      }
+    },
+    {
+      "id": "9-AA2",
+      "pair": "9",
+      "label": "AA2",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 32.918124999999996,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.4525,
+        "8x65536": 39.15,
+        "128x6144": 25.630000000000003,
+        "128x65536": 62.44
+      }
+    },
+    {
+      "id": "10-AA1",
+      "pair": "10",
+      "label": "AA1",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 36.225,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 5.17,
+        "8x65536": 40.6625,
+        "128x6144": 26.580000000000002,
+        "128x65536": 72.4875
+      }
+    },
+    {
+      "id": "10-B",
+      "pair": "10",
+      "label": "B",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 32.081875000000004,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.3375,
+        "8x65536": 33.697500000000005,
+        "128x6144": 29.165,
+        "128x65536": 60.1275
+      }
+    },
+    {
+      "id": "10-A",
+      "pair": "10",
+      "label": "A",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 28.891875,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.615,
+        "8x65536": 32.0475,
+        "128x6144": 25.95,
+        "128x65536": 52.955
+      }
+    },
+    {
+      "id": "10-AA2",
+      "pair": "10",
+      "label": "AA2",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 29.45,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.5075,
+        "8x65536": 34.052499999999995,
+        "128x6144": 27.105,
+        "128x65536": 52.135000000000005
+      }
+    },
+    {
+      "id": "10-base",
+      "pair": "10",
+      "label": "base",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 758.07875,
+      "phase": "measure",
+      "side": "base",
+      "detail": {
+        "8x6144": 9.8275,
+        "8x65536": 114.37,
+        "128x6144": 183.3675,
+        "128x65536": 2724.75
+      }
+    },
+    {
+      "id": "11-base",
+      "pair": "11",
+      "label": "base",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 723.208125,
+      "phase": "measure",
+      "side": "base",
+      "detail": {
+        "8x6144": 10.4,
+        "8x65536": 118.71,
+        "128x6144": 159.185,
+        "128x65536": 2604.5375
+      }
+    },
+    {
+      "id": "11-AA1",
+      "pair": "11",
+      "label": "AA1",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 30.3725,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.2,
+        "8x65536": 30.5875,
+        "128x6144": 29.472500000000004,
+        "128x65536": 56.23
+      }
+    },
+    {
+      "id": "11-A",
+      "pair": "11",
+      "label": "A",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 28.894375,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.5775,
+        "8x65536": 33.665,
+        "128x6144": 26.330000000000002,
+        "128x65536": 51.005
+      }
+    },
+    {
+      "id": "11-B",
+      "pair": "11",
+      "label": "B",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 36.284375,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 4.9825,
+        "8x65536": 26.7425,
+        "128x6144": 28.6175,
+        "128x65536": 84.795
+      }
+    },
+    {
+      "id": "11-AA2",
+      "pair": "11",
+      "label": "AA2",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 37.124375,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 8.025,
+        "8x65536": 33.214999999999996,
+        "128x6144": 52.989999999999995,
+        "128x65536": 54.2675
+      }
+    },
+    {
+      "id": "12-AA1",
+      "pair": "12",
+      "label": "AA1",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 30.35125,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 4.6625,
+        "8x65536": 26.027499999999996,
+        "128x6144": 29.615,
+        "128x65536": 61.1
+      }
+    },
+    {
+      "id": "12-B",
+      "pair": "12",
+      "label": "B",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 34.11375,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 4.970000000000001,
+        "8x65536": 41.595,
+        "128x6144": 28.5425,
+        "128x65536": 61.347500000000004
+      }
+    },
+    {
+      "id": "12-A",
+      "pair": "12",
+      "label": "A",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 30.4775,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.885,
+        "8x65536": 36.6925,
+        "128x6144": 25.68,
+        "128x65536": 54.652499999999996
+      }
+    },
+    {
+      "id": "12-AA2",
+      "pair": "12",
+      "label": "AA2",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 33.369375,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 4.825,
+        "8x65536": 38.495,
+        "128x6144": 28.135,
+        "128x65536": 62.0225
+      }
+    },
+    {
+      "id": "12-base",
+      "pair": "12",
+      "label": "base",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 720.615625,
+      "phase": "measure",
+      "side": "base",
+      "detail": {
+        "8x6144": 11.432500000000001,
+        "8x65536": 115.1475,
+        "128x6144": 148.45,
+        "128x65536": 2607.4325
+      }
+    },
+    {
+      "id": "13-base",
+      "pair": "13",
+      "label": "base",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 737.6118749999999,
+      "phase": "measure",
+      "side": "base",
+      "detail": {
+        "8x6144": 11.0275,
+        "8x65536": 116.41,
+        "128x6144": 159.1875,
+        "128x65536": 2663.8224999999998
+      }
+    },
+    {
+      "id": "13-AA1",
+      "pair": "13",
+      "label": "AA1",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 33.566874999999996,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 5.092499999999999,
+        "8x65536": 43.2275,
+        "128x6144": 28.807499999999997,
+        "128x65536": 57.14
+      }
+    },
+    {
+      "id": "13-A",
+      "pair": "13",
+      "label": "A",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 35.0875,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.7975,
+        "8x65536": 52.1125,
+        "128x6144": 29.060000000000002,
+        "128x65536": 54.379999999999995
+      }
+    },
+    {
+      "id": "13-B",
+      "pair": "13",
+      "label": "B",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 33.3075,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.3075,
+        "8x65536": 31.6975,
+        "128x6144": 31.472500000000004,
+        "128x65536": 64.7525
+      }
+    },
+    {
+      "id": "13-AA2",
+      "pair": "13",
+      "label": "AA2",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 51.90624999999999,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 7.534999999999999,
+        "8x65536": 44.495,
+        "128x6144": 57.864999999999995,
+        "128x65536": 97.72999999999999
+      }
+    },
+    {
+      "id": "14-AA1",
+      "pair": "14",
+      "label": "AA1",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 33.924375,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 8.145,
+        "8x65536": 45.515,
+        "128x6144": 28.1,
+        "128x65536": 53.9375
+      }
+    },
+    {
+      "id": "14-B",
+      "pair": "14",
+      "label": "B",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 33.573750000000004,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.2575,
+        "8x65536": 33.019999999999996,
+        "128x6144": 32.605000000000004,
+        "128x65536": 63.4125
+      }
+    },
+    {
+      "id": "14-A",
+      "pair": "14",
+      "label": "A",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 38.774375,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 5.0649999999999995,
+        "8x65536": 44.53,
+        "128x6144": 29.067500000000003,
+        "128x65536": 76.435
+      }
+    },
+    {
+      "id": "14-AA2",
+      "pair": "14",
+      "label": "AA2",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 35.654375,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 5.16,
+        "8x65536": 36.755,
+        "128x6144": 30.105,
+        "128x65536": 70.5975
+      }
+    },
+    {
+      "id": "14-base",
+      "pair": "14",
+      "label": "base",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 799.5387499999999,
+      "phase": "measure",
+      "side": "base",
+      "detail": {
+        "8x6144": 13.344999999999999,
+        "8x65536": 123.19500000000001,
+        "128x6144": 176.82999999999998,
+        "128x65536": 2884.785
+      }
+    },
+    {
+      "id": "15-base",
+      "pair": "15",
+      "label": "base",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 750.0562500000001,
+      "phase": "measure",
+      "side": "base",
+      "detail": {
+        "8x6144": 11.1975,
+        "8x65536": 120.61749999999999,
+        "128x6144": 174.7775,
+        "128x65536": 2693.6325
+      }
+    },
+    {
+      "id": "15-AA1",
+      "pair": "15",
+      "label": "AA1",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 41.243125,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.79,
+        "8x65536": 32.542500000000004,
+        "128x6144": 59.342499999999994,
+        "128x65536": 67.2975
+      }
+    },
+    {
+      "id": "15-A",
+      "pair": "15",
+      "label": "A",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 50.854375000000005,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 5.4525,
+        "8x65536": 49.5075,
+        "128x6144": 64.745,
+        "128x65536": 83.7125
+      }
+    },
+    {
+      "id": "15-B",
+      "pair": "15",
+      "label": "B",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 35.1875,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.83,
+        "8x65536": 35.695,
+        "128x6144": 32.5625,
+        "128x65536": 66.6625
+      }
+    },
+    {
+      "id": "15-AA2",
+      "pair": "15",
+      "label": "AA2",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 39.390625,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.5200000000000005,
+        "8x65536": 33.245,
+        "128x6144": 52.525,
+        "128x65536": 66.27250000000001
+      }
+    },
+    {
+      "id": "16-AA1",
+      "pair": "16",
+      "label": "AA1",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 33.39625,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.842499999999999,
+        "8x65536": 32.519999999999996,
+        "128x6144": 33.075,
+        "128x65536": 62.1475
+      }
+    },
+    {
+      "id": "16-B",
+      "pair": "16",
+      "label": "B",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 40.114375,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.3975,
+        "8x65536": 31.869999999999997,
+        "128x6144": 55.4775,
+        "128x65536": 67.7125
+      }
+    },
+    {
+      "id": "16-A",
+      "pair": "16",
+      "label": "A",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 39.07625,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 5.2275,
+        "8x65536": 36.3875,
+        "128x6144": 50.1725,
+        "128x65536": 64.5175
+      }
+    },
+    {
+      "id": "16-AA2",
+      "pair": "16",
+      "label": "AA2",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 32.4675,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.5200000000000005,
+        "8x65536": 30.395,
+        "128x6144": 33.6275,
+        "128x65536": 60.3275
+      }
+    },
+    {
+      "id": "16-base",
+      "pair": "16",
+      "label": "base",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 775.248125,
+      "phase": "measure",
+      "side": "base",
+      "detail": {
+        "8x6144": 14.8,
+        "8x65536": 119.215,
+        "128x6144": 182.375,
+        "128x65536": 2784.6025
+      }
+    },
+    {
+      "id": "17-base",
+      "pair": "17",
+      "label": "base",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 743.31375,
+      "phase": "measure",
+      "side": "base",
+      "detail": {
+        "8x6144": 11.6575,
+        "8x65536": 125.70250000000001,
+        "128x6144": 210.205,
+        "128x65536": 2625.69
+      }
+    },
+    {
+      "id": "17-AA1",
+      "pair": "17",
+      "label": "AA1",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 34.582499999999996,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.9174999999999995,
+        "8x65536": 41.0375,
+        "128x6144": 31.2575,
+        "128x65536": 61.11749999999999
+      }
+    },
+    {
+      "id": "17-A",
+      "pair": "17",
+      "label": "A",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 31.670625,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 5.6125,
+        "8x65536": 38.87,
+        "128x6144": 29.105,
+        "128x65536": 53.095000000000006
+      }
+    },
+    {
+      "id": "17-B",
+      "pair": "17",
+      "label": "B",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 36.734375,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.5625,
+        "8x65536": 27.72,
+        "128x6144": 49.1825,
+        "128x65536": 64.4725
+      }
+    },
+    {
+      "id": "17-AA2",
+      "pair": "17",
+      "label": "AA2",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 29.875625,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.7524999999999995,
+        "8x65536": 32.332499999999996,
+        "128x6144": 28.645,
+        "128x65536": 53.7725
+      }
+    },
+    {
+      "id": "18-AA1",
+      "pair": "18",
+      "label": "AA1",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 30.368125,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.8675,
+        "8x65536": 34.545,
+        "128x6144": 29.055,
+        "128x65536": 53.004999999999995
+      }
+    },
+    {
+      "id": "18-B",
+      "pair": "18",
+      "label": "B",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 41.776875,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.0775,
+        "8x65536": 35.955,
+        "128x6144": 53.02,
+        "128x65536": 73.05499999999999
+      }
+    },
+    {
+      "id": "18-A",
+      "pair": "18",
+      "label": "A",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 31.51875,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.904999999999999,
+        "8x65536": 33.705,
+        "128x6144": 27.9675,
+        "128x65536": 59.4975
+      }
+    },
+    {
+      "id": "18-AA2",
+      "pair": "18",
+      "label": "AA2",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 31.6625,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.7275,
+        "8x65536": 34.2025,
+        "128x6144": 28.895,
+        "128x65536": 58.825
+      }
+    },
+    {
+      "id": "18-base",
+      "pair": "18",
+      "label": "base",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 692.0506250000001,
+      "phase": "measure",
+      "side": "base",
+      "detail": {
+        "8x6144": 15.005,
+        "8x65536": 111.6425,
+        "128x6144": 170.88,
+        "128x65536": 2470.675
+      }
+    },
+    {
+      "id": "19-base",
+      "pair": "19",
+      "label": "base",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 779.53125,
+      "phase": "measure",
+      "side": "base",
+      "detail": {
+        "8x6144": 12.7625,
+        "8x65536": 137.4875,
+        "128x6144": 167.04000000000002,
+        "128x65536": 2800.835
+      }
+    },
+    {
+      "id": "19-AA1",
+      "pair": "19",
+      "label": "AA1",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 40.1675,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 6.4975,
+        "8x65536": 34.725,
+        "128x6144": 55.614999999999995,
+        "128x65536": 63.8325
+      }
+    },
+    {
+      "id": "19-A",
+      "pair": "19",
+      "label": "A",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 36.02875,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 5.1875,
+        "8x65536": 34.082499999999996,
+        "128x6144": 47.947500000000005,
+        "128x65536": 56.8975
+      }
+    },
+    {
+      "id": "19-B",
+      "pair": "19",
+      "label": "B",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 33.4425,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.5525,
+        "8x65536": 28.905,
+        "128x6144": 34.6625,
+        "128x65536": 64.65
+      }
+    },
+    {
+      "id": "19-AA2",
+      "pair": "19",
+      "label": "AA2",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 39.526250000000005,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.275,
+        "8x65536": 30.5,
+        "128x6144": 52.1475,
+        "128x65536": 70.1825
+      }
+    },
+    {
+      "id": "20-AA1",
+      "pair": "20",
+      "label": "AA1",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 33.979375,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.6025,
+        "8x65536": 35.57,
+        "128x6144": 31.6175,
+        "128x65536": 63.1275
+      }
+    },
+    {
+      "id": "20-B",
+      "pair": "20",
+      "label": "B",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 34.379999999999995,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.3,
+        "8x65536": 28.807499999999997,
+        "128x6144": 32.9875,
+        "128x65536": 70.425
+      }
+    },
+    {
+      "id": "20-A",
+      "pair": "20",
+      "label": "A",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 29.903125,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 5.025,
+        "8x65536": 33.7975,
+        "128x6144": 27.497500000000002,
+        "128x65536": 53.2925
+      }
+    },
+    {
+      "id": "20-AA2",
+      "pair": "20",
+      "label": "AA2",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 31.002499999999998,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.1525,
+        "8x65536": 30.8,
+        "128x6144": 30.4275,
+        "128x65536": 57.629999999999995
+      }
+    },
+    {
+      "id": "20-base",
+      "pair": "20",
+      "label": "base",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 686.34875,
+      "phase": "measure",
+      "side": "base",
+      "detail": {
+        "8x6144": 10.540000000000001,
+        "8x65536": 107.505,
+        "128x6144": 212.72750000000002,
+        "128x65536": 2414.6225
+      }
+    },
+    {
+      "id": "21-base",
+      "pair": "21",
+      "label": "base",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 714.5262499999999,
+      "phase": "measure",
+      "side": "base",
+      "detail": {
+        "8x6144": 10.4675,
+        "8x65536": 112.03,
+        "128x6144": 161.91,
+        "128x65536": 2573.6974999999998
+      }
+    },
+    {
+      "id": "21-AA1",
+      "pair": "21",
+      "label": "AA1",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 31.028125000000003,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.8675,
+        "8x65536": 37.167500000000004,
+        "128x6144": 29.905,
+        "128x65536": 52.1725
+      }
+    },
+    {
+      "id": "21-A",
+      "pair": "21",
+      "label": "A",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 29.73125,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.4625,
+        "8x65536": 28.5075,
+        "128x6144": 28.902499999999996,
+        "128x65536": 57.052499999999995
+      }
+    },
+    {
+      "id": "21-B",
+      "pair": "21",
+      "label": "B",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 33.653749999999995,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 6.0975,
+        "8x65536": 30.02,
+        "128x6144": 31.705000000000002,
+        "128x65536": 66.79249999999999
+      }
+    },
+    {
+      "id": "21-AA2",
+      "pair": "21",
+      "label": "AA2",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 29.128124999999997,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.805,
+        "8x65536": 33.72,
+        "128x6144": 26.47,
+        "128x65536": 51.5175
+      }
+    },
+    {
+      "id": "22-AA1",
+      "pair": "22",
+      "label": "AA1",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 30.39375,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.6525,
+        "8x65536": 34.415,
+        "128x6144": 29.555,
+        "128x65536": 52.9525
+      }
+    },
+    {
+      "id": "22-B",
+      "pair": "22",
+      "label": "B",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 29.066875,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.0075,
+        "8x65536": 26.735000000000003,
+        "128x6144": 28.85,
+        "128x65536": 55.675
+      }
+    },
+    {
+      "id": "22-A",
+      "pair": "22",
+      "label": "A",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 28.248124999999998,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.295,
+        "8x65536": 30.419999999999998,
+        "128x6144": 25.375,
+        "128x65536": 52.902499999999996
+      }
+    },
+    {
+      "id": "22-AA2",
+      "pair": "22",
+      "label": "AA2",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 41.038125,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.59,
+        "8x65536": 41.445,
+        "128x6144": 40.9525,
+        "128x65536": 77.16499999999999
+      }
+    },
+    {
+      "id": "22-base",
+      "pair": "22",
+      "label": "base",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 681.37125,
+      "phase": "measure",
+      "side": "base",
+      "detail": {
+        "8x6144": 11.4525,
+        "8x65536": 130.45999999999998,
+        "128x6144": 176.97750000000002,
+        "128x65536": 2406.5950000000003
+      }
+    },
+    {
+      "id": "23-base",
+      "pair": "23",
+      "label": "base",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 649.174375,
+      "phase": "measure",
+      "side": "base",
+      "detail": {
+        "8x6144": 10.4,
+        "8x65536": 106.3,
+        "128x6144": 155.29500000000002,
+        "128x65536": 2324.7025000000003
+      }
+    },
+    {
+      "id": "23-AA1",
+      "pair": "23",
+      "label": "AA1",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 30.82625,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 5.11,
+        "8x65536": 31.577499999999997,
+        "128x6144": 29.392500000000002,
+        "128x65536": 57.225
+      }
+    },
+    {
+      "id": "23-A",
+      "pair": "23",
+      "label": "A",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 25.590625,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.5475,
+        "8x65536": 28.097500000000004,
+        "128x6144": 23.23,
+        "128x65536": 46.4875
+      }
+    },
+    {
+      "id": "23-B",
+      "pair": "23",
+      "label": "B",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 26.428124999999998,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 4.515,
+        "8x65536": 23.259999999999998,
+        "128x6144": 25.3975,
+        "128x65536": 52.54
+      }
+    },
+    {
+      "id": "23-AA2",
+      "pair": "23",
+      "label": "AA2",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 26.351875,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 4.2025,
+        "8x65536": 24.3475,
+        "128x6144": 27.2875,
+        "128x65536": 49.57
+      }
+    },
+    {
+      "id": "24-AA1",
+      "pair": "24",
+      "label": "AA1",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 27.284375,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 4.295,
+        "8x65536": 28.017500000000002,
+        "128x6144": 25.4675,
+        "128x65536": 51.3575
+      }
+    },
+    {
+      "id": "24-B",
+      "pair": "24",
+      "label": "B",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 31.756875,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 4.11,
+        "8x65536": 23.3675,
+        "128x6144": 40.935,
+        "128x65536": 58.614999999999995
+      }
+    },
+    {
+      "id": "24-A",
+      "pair": "24",
+      "label": "A",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 28.013125000000002,
+      "phase": "measure",
+      "side": "A",
+      "detail": {
+        "8x6144": 4.745,
+        "8x65536": 34.5075,
+        "128x6144": 25.177500000000002,
+        "128x65536": 47.6225
+      }
+    },
+    {
+      "id": "24-AA2",
+      "pair": "24",
+      "label": "AA2",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 30.060000000000002,
+      "phase": "measure",
+      "side": "B",
+      "detail": {
+        "8x6144": 4.2225,
+        "8x65536": 23.7075,
+        "128x6144": 43.667500000000004,
+        "128x65536": 48.6425
+      }
+    },
+    {
+      "id": "24-base",
+      "pair": "24",
+      "label": "base",
+      "workload": "eb63ecc47c77e7f506ae16b104affa0cc708d14eaa45205ff5973c3de5a619ab",
+      "value": 576.80875,
+      "phase": "measure",
+      "side": "base",
+      "detail": {
+        "8x6144": 12.01,
+        "8x65536": 110.7125,
+        "128x6144": 161.26500000000001,
+        "128x65536": 2023.2475
+      }
+    }
+  ],
+  "started": 1798550618.7959268,
+  "finished": 1798550625.5284898,
+  "outcomes": {
+    "A": {
+      "status": "ok",
+      "reason": "1302 identity/order checks + 3 concurrent 1024-token streams & snapshot equality"
+    },
+    "B": {
+      "status": "ok",
+      "reason": "1302 identity/order checks + 3 concurrent 1024-token streams & snapshot equality"
+    }
+  }
+}

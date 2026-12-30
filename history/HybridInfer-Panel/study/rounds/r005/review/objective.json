@@ -1,0 +1,29 @@
+{
+  "metric": "host_ttft_ms",
+  "unit": "毫秒/请求",
+  "direction": "min",
+  "scope": "cpu",
+  "family": "prefill",
+  "control": "isolated",
+  "contract": "HybridInfer 49f7d15 CPU CPython 3.10.11 torch 2.6.0+cpu T1 CPU 模型侧最后一段预填的块大小选择。独立于设备路径，解码负载输出至少1024。",
+  "min_pairs": 16,
+  "margin": 0.05,
+  "model": "same-default-fresh",
+  "budget": "相同软预算 6次工具 3分钟 1200字符",
+  "policy": {
+    "chunk": [
+      "64",
+      "128",
+      "256",
+      "512",
+      "1024",
+      "2048",
+      "4096"
+    ]
+  },
+  "allow": [
+    "engine.py",
+    "cache.py",
+    "local.py"
+  ]
+}

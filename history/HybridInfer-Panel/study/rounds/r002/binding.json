@@ -1,0 +1,46 @@
+{
+  "freeze": "dcfcc655ff1a516641fe80c34021402d3163135e2e3f9e1cd0df1585260cdee3",
+  "tickets": {
+    "Tce58f9d5/cache.py": "8d8bba86701eff926a49f67ce7e69c9fc93df197b17b665a989758fdb612f5d6",
+    "Tce58f9d5/engine.py": "b96969293f18a42e4920ac840b02e9553128984c060c697f4515d8089f20fd8c",
+    "Tce58f9d5/instructions.md": "1c3f5c91d590eee8bfd881f85c327c7db205851f7f02fbf8b72ded933e7330f0",
+    "Tce58f9d5/local.py": "0ea8606dc00eeba1beb54479b7e05f361d1126b4167d88e06beac1116e2eabd7",
+    "Tce58f9d5/objective.json": "009282de128d2214a69712d077c1f9f7ff4c27842c30094a586faef075f588ac",
+    "Tce58f9d5/proposal.json": "98fa934b9267caa360ef15d14f1745433d1a90eb995975bc19b8727c9a0d41c6",
+    "Tce58f9d5/scheduler.py": "d795eb7a9433233a90a671463bc089cfd5f5480f6db28263039e982117d81738",
+    "Tce58f9d5/task.md": "88ba93a3fe481cfbc4f86a52cfba274110769a394f3ad3bcc9b704f9fe12e006",
+    "Tea16525a/cache.py": "8d8bba86701eff926a49f67ce7e69c9fc93df197b17b665a989758fdb612f5d6",
+    "Tea16525a/engine.py": "b96969293f18a42e4920ac840b02e9553128984c060c697f4515d8089f20fd8c",
+    "Tea16525a/guide/agents/openai.yaml": "3df640f104f2e2346a85dacea6f7e9e13c8bbcd81629b3e772968e8e13bbf2ad",
+    "Tea16525a/guide/references/protocol.md": "a22e29bf8379a7d4d0f315bb71d616eb681328600ceecc99068f7fcaa585459d",
+    "Tea16525a/guide/references/questions.json": "31b9b311492aa04c841fa46775091c1538c5f98cc2545a11c2c81b1be40a4420",
+    "Tea16525a/guide/scripts/bench.py": "534c43a4b595ae144a7589a39f524268fa36c1431d3c0458d258e6648a1e72db",
+    "Tea16525a/guide/scripts/commit_log.py": "df9a7dccefe6c4a11f7faafad189457033a0ada34d2d16016ff51247bff1ee64",
+    "Tea16525a/guide/SKILL.md": "f2666ad291b2a0ffbd6ef5fc7be0009cc7ab2f3078f1af931053debe451d907f",
+    "Tea16525a/instructions.md": "1c3f5c91d590eee8bfd881f85c327c7db205851f7f02fbf8b72ded933e7330f0",
+    "Tea16525a/local.py": "0ea8606dc00eeba1beb54479b7e05f361d1126b4167d88e06beac1116e2eabd7",
+    "Tea16525a/objective.json": "009282de128d2214a69712d077c1f9f7ff4c27842c30094a586faef075f588ac",
+    "Tea16525a/proposal.json": "18bfd59e29fa582456f93a6c8f423bb0f8d045e23765424f79df19965e6f9dfc",
+    "Tea16525a/scheduler.py": "d795eb7a9433233a90a671463bc089cfd5f5480f6db28263039e982117d81738",
+    "Tea16525a/task.md": "88ba93a3fe481cfbc4f86a52cfba274110769a394f3ad3bcc9b704f9fe12e006"
+  },
+  "sides": {
+    "A": "Tea16525a",
+    "B": "Tce58f9d5"
+  },
+  "review": {
+    "A.json": "0e6241fc78e496581f2d76421fb82194cf61da79d7296b493fe124fd0cb1c35e",
+    "B.json": "9c55d69078353658cd1534be886c138978b2d3e04dc5c6e03f00ee520414e7f4",
+    "cache.py": "8d8bba86701eff926a49f67ce7e69c9fc93df197b17b665a989758fdb612f5d6",
+    "engine.py": "b96969293f18a42e4920ac840b02e9553128984c060c697f4515d8089f20fd8c",
+    "local.py": "0ea8606dc00eeba1beb54479b7e05f361d1126b4167d88e06beac1116e2eabd7",
+    "objective.json": "009282de128d2214a69712d077c1f9f7ff4c27842c30094a586faef075f588ac",
+    "rubric/agents/openai.yaml": "8ad991e54f3f82f9c5bd0e087fa31b109775b37662ef1889e9b2c42e3375d17b",
+    "rubric/references/calibration.md": "92b756cb534ceeb5c3f8b8bc63d5ee026acf7fc225d242778b3284c05c5d6027",
+    "rubric/references/verdict.md": "9c886af8074ae8e9f5d39aeda2aa388fc6c0f6e947817273d74bdd5029a56788",
+    "rubric/SKILL.md": "bb67b6fb529bb7a6da0c580a7a4f516f21e1e7400d24ad6b367a0a4f2f57829c",
+    "scheduler.py": "d795eb7a9433233a90a671463bc089cfd5f5480f6db28263039e982117d81738",
+    "task.md": "88ba93a3fe481cfbc4f86a52cfba274110769a394f3ad3bcc9b704f9fe12e006"
+  },
+  "at": 1798550770.1482966
+}

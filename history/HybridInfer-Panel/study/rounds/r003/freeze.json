@@ -1,0 +1,66 @@
+{
+  "config": {
+    "metric": "delivery_us",
+    "unit": "微秒/请求",
+    "direction": "min",
+    "scope": "cpu",
+    "family": "delivery",
+    "control": "isolated",
+    "contract": "HybridInfer 49f7d15 CPU CPython 3.10.11 torch 2.6.0+cpu T1 长输出流式观测的 CPU 统计成本。独立于设备路径，解码负载输出至少1024。",
+    "min_pairs": 24,
+    "margin": 0.05,
+    "model": "same-default-fresh",
+    "budget": "相同软预算 6次工具 3分钟 1200字符",
+    "policy": {},
+    "allow": [
+      "timing.py"
+    ]
+  },
+  "public": {
+    "objective.json": "6341d2256911e6b11aa6ab56045a1e55619ea82b97f8ad727ed9ed5fe8825475",
+    "task.md": "d22efa42a6571572f01e836249f4ecc1d308a6d81f3e495868267a79ed9f73c9",
+    "timing.py": "ac7805ae84e85a081de70aaa168a93bf9afddeec5e5a61bf1d07128906927d9b"
+  },
+  "reviewer": {
+    "agents/openai.yaml": "8ad991e54f3f82f9c5bd0e087fa31b109775b37662ef1889e9b2c42e3375d17b",
+    "references/calibration.md": "92b756cb534ceeb5c3f8b8bc63d5ee026acf7fc225d242778b3284c05c5d6027",
+    "references/verdict.md": "9c886af8074ae8e9f5d39aeda2aa388fc6c0f6e947817273d74bdd5029a56788",
+    "SKILL.md": "bb67b6fb529bb7a6da0c580a7a4f516f21e1e7400d24ad6b367a0a4f2f57829c"
+  },
+  "guided": {
+    "agents/openai.yaml": "3df640f104f2e2346a85dacea6f7e9e13c8bbcd81629b3e772968e8e13bbf2ad",
+    "references/protocol.md": "a22e29bf8379a7d4d0f315bb71d616eb681328600ceecc99068f7fcaa585459d",
+    "references/questions.json": "388bd2da82667957154672065af49ec19fdbfc03d32436a5b13e28488d413df1",
+    "scripts/bench.py": "534c43a4b595ae144a7589a39f524268fa36c1431d3c0458d258e6648a1e72db",
+    "scripts/commit_log.py": "df9a7dccefe6c4a11f7faafad189457033a0ada34d2d16016ff51247bff1ee64",
+    "SKILL.md": "f2666ad291b2a0ffbd6ef5fc7be0009cc7ab2f3078f1af931053debe451d907f"
+  },
+  "instructions": "1c3f5c91d590eee8bfd881f85c327c7db205851f7f02fbf8b72ded933e7330f0",
+  "tickets": {
+    "T9fa833fa": {
+      "arm": "guided",
+      "inputs": {
+        "guide/agents/openai.yaml": "3df640f104f2e2346a85dacea6f7e9e13c8bbcd81629b3e772968e8e13bbf2ad",
+        "guide/references/protocol.md": "a22e29bf8379a7d4d0f315bb71d616eb681328600ceecc99068f7fcaa585459d",
+        "guide/references/questions.json": "388bd2da82667957154672065af49ec19fdbfc03d32436a5b13e28488d413df1",
+        "guide/scripts/bench.py": "534c43a4b595ae144a7589a39f524268fa36c1431d3c0458d258e6648a1e72db",
+        "guide/scripts/commit_log.py": "df9a7dccefe6c4a11f7faafad189457033a0ada34d2d16016ff51247bff1ee64",
+        "guide/SKILL.md": "f2666ad291b2a0ffbd6ef5fc7be0009cc7ab2f3078f1af931053debe451d907f",
+        "instructions.md": "1c3f5c91d590eee8bfd881f85c327c7db205851f7f02fbf8b72ded933e7330f0",
+        "objective.json": "6341d2256911e6b11aa6ab56045a1e55619ea82b97f8ad727ed9ed5fe8825475",
+        "task.md": "d22efa42a6571572f01e836249f4ecc1d308a6d81f3e495868267a79ed9f73c9",
+        "timing.py": "ac7805ae84e85a081de70aaa168a93bf9afddeec5e5a61bf1d07128906927d9b"
+      }
+    },
+    "T7eca07db": {
+      "arm": "plain",
+      "inputs": {
+        "instructions.md": "1c3f5c91d590eee8bfd881f85c327c7db205851f7f02fbf8b72ded933e7330f0",
+        "objective.json": "6341d2256911e6b11aa6ab56045a1e55619ea82b97f8ad727ed9ed5fe8825475",
+        "task.md": "d22efa42a6571572f01e836249f4ecc1d308a6d81f3e495868267a79ed9f73c9",
+        "timing.py": "ac7805ae84e85a081de70aaa168a93bf9afddeec5e5a61bf1d07128906927d9b"
+      }
+    }
+  },
+  "at": 1798550927.1505926
+}

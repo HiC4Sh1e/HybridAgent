@@ -1,0 +1,242 @@
+{
+  "receipt_sha256": "d4208616703897bc14cf033febae53c684a7aca5dbc81791d5fd26efa83d6994",
+  "outcomes": {
+    "A": {
+      "status": "ok",
+      "reason": "full validation included in every execution"
+    },
+    "B": {
+      "status": "ok",
+      "reason": "full validation included in every execution"
+    }
+  },
+  "samples": [
+    {
+      "id": "1-AA1",
+      "pair": "1",
+      "label": "AA1",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 935.3531
+    },
+    {
+      "id": "1-A",
+      "pair": "1",
+      "label": "A",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 813.494
+    },
+    {
+      "id": "1-B",
+      "pair": "1",
+      "label": "B",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 771.4981
+    },
+    {
+      "id": "1-AA2",
+      "pair": "1",
+      "label": "AA2",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 729.1211
+    },
+    {
+      "id": "2-AA1",
+      "pair": "2",
+      "label": "AA1",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 720.7482
+    },
+    {
+      "id": "2-B",
+      "pair": "2",
+      "label": "B",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 729.4973
+    },
+    {
+      "id": "2-A",
+      "pair": "2",
+      "label": "A",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 744.8444
+    },
+    {
+      "id": "2-AA2",
+      "pair": "2",
+      "label": "AA2",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 733.4238
+    },
+    {
+      "id": "3-AA1",
+      "pair": "3",
+      "label": "AA1",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 745.5058
+    },
+    {
+      "id": "3-A",
+      "pair": "3",
+      "label": "A",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 737.269
+    },
+    {
+      "id": "3-B",
+      "pair": "3",
+      "label": "B",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 720.5302
+    },
+    {
+      "id": "3-AA2",
+      "pair": "3",
+      "label": "AA2",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 750.5339
+    },
+    {
+      "id": "4-AA1",
+      "pair": "4",
+      "label": "AA1",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 756.6507
+    },
+    {
+      "id": "4-B",
+      "pair": "4",
+      "label": "B",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 825.8227
+    },
+    {
+      "id": "4-A",
+      "pair": "4",
+      "label": "A",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 847.5829
+    },
+    {
+      "id": "4-AA2",
+      "pair": "4",
+      "label": "AA2",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 750.7339
+    },
+    {
+      "id": "5-AA1",
+      "pair": "5",
+      "label": "AA1",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 750.4107
+    },
+    {
+      "id": "5-A",
+      "pair": "5",
+      "label": "A",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 755.0362
+    },
+    {
+      "id": "5-B",
+      "pair": "5",
+      "label": "B",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 754.2791
+    },
+    {
+      "id": "5-AA2",
+      "pair": "5",
+      "label": "AA2",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 745.2625
+    },
+    {
+      "id": "6-AA1",
+      "pair": "6",
+      "label": "AA1",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 819.8147
+    },
+    {
+      "id": "6-B",
+      "pair": "6",
+      "label": "B",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 796.4187
+    },
+    {
+      "id": "6-A",
+      "pair": "6",
+      "label": "A",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 750.6683
+    },
+    {
+      "id": "6-AA2",
+      "pair": "6",
+      "label": "AA2",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 749.905
+    },
+    {
+      "id": "7-AA1",
+      "pair": "7",
+      "label": "AA1",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 747.0963
+    },
+    {
+      "id": "7-A",
+      "pair": "7",
+      "label": "A",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 755.4935
+    },
+    {
+      "id": "7-B",
+      "pair": "7",
+      "label": "B",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 762.3185
+    },
+    {
+      "id": "7-AA2",
+      "pair": "7",
+      "label": "AA2",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 758.0828
+    },
+    {
+      "id": "8-AA1",
+      "pair": "8",
+      "label": "AA1",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 742.0959
+    },
+    {
+      "id": "8-B",
+      "pair": "8",
+      "label": "B",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 739.4742
+    },
+    {
+      "id": "8-A",
+      "pair": "8",
+      "label": "A",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 752.0023
+    },
+    {
+      "id": "8-AA2",
+      "pair": "8",
+      "label": "AA2",
+      "workload": "07bf5fd59198a4f56f18f42f88055ad61b68d84bccc3d1b2c580d123531fd86b",
+      "value": 744.7001
+    }
+  ],
+  "sources": {
+    "source-timings.json": "d4d602db04bf6609ae5050942134ed9b663b3094f4759ab4a4fdf82e2e0dae50"
+  }
+}

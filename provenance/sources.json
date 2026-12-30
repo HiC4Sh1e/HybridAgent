@@ -70,5 +70,25 @@
     "label": "design",
     "location": "packages/Ascend-Panel-Skills.zip",
     "edited_reports": []
+  },
+  {
+    "original": "HybridInfer-Panel.zip",
+    "sha256": "1d07c0ebf845cfcaa6a7688fe9b2570f8751b0f3816fb3ddcae9f9dead5b4cd8",
+    "count": 605,
+    "label": "benchrsi-panel1",
+    "location": "history",
+    "edited_reports": [
+      "HybridInfer-Panel/report/end.md",
+      "HybridInfer-Panel/report/index.html",
+      "HybridInfer-Panel/report/REPORT.md"
+    ]
+  },
+  {
+    "original": "HybridInfer-Panel-Skills.zip",
+    "sha256": "1ce47cd60586b7d910d5c2609b199569e3a4870e5c5fd78f4ed0a049e12c1d99",
+    "count": 34,
+    "label": "benchrsi-panel1",
+    "location": "packages/HybridInfer-Panel-Skills.zip",
+    "edited_reports": []
   }
 ]

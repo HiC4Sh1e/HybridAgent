@@ -1,0 +1,28 @@
+test_pinned_source_and_ragged_batch (test_bench.TestAgentX) ... ok
+test_cache_reuse_and_token_accounting (test_bench.TestBench) ... ok
+test_cold_vs_primed_and_streaming_vs_block (test_bench.TestBench) ... ok
+test_detect_mismatch (test_bench.TestBench) ... ok
+test_matrix_and_cli (test_bench.TestBench) ... ok
+test_cancel_and_partial_restart (test_chunked_prefill.ChunkedTests) ... ok
+test_existing_decode_keeps_moving_and_new_row_waits (test_chunked_prefill.ChunkedTests) ... ok
+test_hits_are_free_and_partial_kv_survives_cache_eviction (test_chunked_prefill.ChunkedTests) ... ok
+test_reject_non_boolean (test_chunked_prefill.ChunkedTests) ... ok
+test_checkpoint_and_adapter (test_engine.TestEngine) ... ok
+test_continuous_batch (test_engine.TestEngine) ... ok
+test_dense_reference (test_engine.TestEngine) ... ok
+test_failed_scheduler_import_preserves_active_session (test_engine.TestEngine) ... ok
+test_limits_and_errors (test_engine.TestEngine) ... ok
+test_multi_step_graph_contract (test_engine.TestEngine) ... ok
+test_only_prefill_is_serial (test_engine.TestEngine) ... ok
+test_ragged_prefix_hits_and_misses (test_engine.TestEngine) ... ok
+test_restart_continuous_batch (test_engine.TestEngine) ... ok
+test_restart_snapshot_with_shared_pages (test_engine.TestEngine) ... ok
+test_shared_window_evict_while_referenced (test_engine.TestEngine) ... ok
+test_cache_survives_reset (test_packed.PackedTests) ... ok
+test_mixed_rows_and_reuse (test_packed.PackedTests) ... ok
+test_restore_pending_and_active (test_packed.PackedTests) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 54.346s
+
+OK

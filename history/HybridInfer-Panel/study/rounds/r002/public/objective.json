@@ -1,0 +1,35 @@
+{
+  "metric": "makespan_ms",
+  "unit": "毫秒/批",
+  "direction": "min",
+  "scope": "cpu",
+  "family": "stream",
+  "control": "isolated",
+  "contract": "HybridInfer 49f7d15 CPU CPython 3.10.11 torch 2.6.0+cpu T1 流式请求错峰进入和换行时的 CPU 部署选择。独立于设备路径，解码负载输出至少1024。",
+  "min_pairs": 8,
+  "margin": 0.05,
+  "model": "same-default-fresh",
+  "budget": "相同软预算 6次工具 3分钟 1200字符",
+  "policy": {
+    "batch": [
+      "2",
+      "4"
+    ],
+    "packed": [
+      "on",
+      "off"
+    ],
+    "chunk": [
+      "blocking",
+      "128",
+      "512",
+      "1024"
+    ]
+  },
+  "allow": [
+    "scheduler.py",
+    "engine.py",
+    "local.py",
+    "cache.py"
+  ]
+}

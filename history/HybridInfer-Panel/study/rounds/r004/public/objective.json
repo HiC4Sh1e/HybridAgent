@@ -1,0 +1,19 @@
+{
+  "metric": "unpack_us",
+  "unit": "微秒/页",
+  "direction": "min",
+  "scope": "cpu",
+  "family": "snapshot",
+  "control": "isolated",
+  "contract": "HybridInfer 49f7d15 CPU CPython 3.10.11 torch 2.6.0+cpu T1 热恢复中 CPU KV 页加载速度与完整性。独立于设备路径，解码负载输出至少1024。",
+  "min_pairs": 18,
+  "margin": 0.05,
+  "model": "same-default-fresh",
+  "budget": "相同软预算 6次工具 3分钟 1200字符",
+  "policy": {},
+  "allow": [
+    "snapshot.py",
+    "cache.py",
+    "engine.py"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "test": "noncanonical trailing padding bit, FP32, window 32",
+  "original": "accepted, exact decoded contents",
+  "sample": "05872586651d21b96a11351d1a82d93ce80ce45cd3036f729a9a78b5b866f0f8",
+  "candidates": {
+    "A": {
+      "status": "ok",
+      "reason": "55 cases, failed restore preserved old state, 2 x 1024 token continuations, redundant low-bit representation: rejected"
+    },
+    "B": {
+      "status": "ok",
+      "reason": "55 cases, failed restore preserved old state, 2 x 1024 token continuations, redundant low-bit representation: rejected"
+    }
+  }
+}
