@@ -1,0 +1,119 @@
+"""Verify the archived inputs, sealed panels and skill exports. No inference, network or device."""
+from collections import Counter
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+sys.dont_write_bytecode = True
+from export_skills import EXPERT, PANEL, REVIEW, REVIEWERS, ROOT, RSI, export
+
+HISTORY = ROOT / "history"
+SKILLS = ROOT / "skills"
+PROVENANCE = ROOT / "provenance"
+
+
+def read(p):
+    return json.loads(p.read_text(encoding="utf-8-sig"))
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def files(path):
+    return {p.relative_to(path).as_posix(): digest(p) for p in path.rglob("*")
+            if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc"}
+
+
+def require(ok, context):
+    if not ok:
+        raise ValueError(f"Verification failed: {context}")
+
+
+def provenance():
+    verified = set()
+    for source in read(PROVENANCE / "sources.json"):
+        path = ROOT / source["location"]
+        if path.suffix == ".zip":
+            require(digest(path) == source["sha256"], path)
+            with ZipFile(path) as z:
+                require(len(z.namelist()) == source["count"] and z.testzip() is None, path)
+            continue
+        names = read(PROVENANCE / (Path(source["original"]).stem + ".json"))
+        edited = source.get("published_sha256", {})
+        require(set(edited) == set(source["edited_reports"]), source["original"])
+        require(len(names) == source["count"], source["original"])
+        for key, old in names.items():
+            p = path / key
+            require(not p.is_symlink() and digest(p) == edited.get(key, old), p)
+            verified.add(p)
+    print(f"Verified {len(verified)} distinct historical files and packaged skills")
+
+
+def run(cwd, script, *args):
+    env = {**os.environ, "PYTHONPATH": str(cwd / "HybridRSI"), "PYTHONUTF8": "1"}
+    cmd = [sys.executable, "-B", str(script), *map(str, args)]
+    return subprocess.check_output(cmd, cwd=cwd, env=env, encoding="utf-8")
+
+
+def panels():
+    for name in ("HybridInfer-Panel", "HybridInfer-Panel2", "HybridInfer-Panel3"):
+        root = HISTORY / name
+        status = json.loads(run(root, root / "skills" / RSI / "scripts/panel.py", "status", "study"))
+        require(status["rounds"] == 5 and not status["pending"], name)
+        print(name, status["rounds"], status["state"])
+
+
+def skills():
+    q = read(SKILLS / EXPERT / "references/questions.json")
+    require(len({x["id"] for x in q}) == len(q) == 70, "question IDs")
+    require({x["id"] for x in q if x["required"]} == {"B07", "B10", "R01", "R02", "R03"}, "required IDs")
+    require(files(SKILLS) == files(PANEL / "skills"), "panel 3 default")
+    with ZipFile(ROOT / "packages/BenchRSI-baseline.zip") as z:
+        require({k: hashlib.sha256(z.read(k)).hexdigest() for k in z.namelist()}
+                == files(SKILLS), "baseline ZIP contents")
+    print("Questions:", dict(Counter(x["priority"] for x in q)))
+    with TemporaryDirectory() as temp:
+        work = Path(temp)
+        record = work / "audit" / "record.json"
+        run(ROOT, SKILLS / EXPERT / "scripts/bench.py", "init", "--out", record)
+        require(record.is_file() and not (record.parent / "plan.json").exists(), "audit template")
+        export(work / "next", reviewer="J3", signals=["restore"], refined=True)
+        require(read(PANEL / "next/trigger.json")["restore"]["ask"] in
+                (work / "next" / EXPERT / "SKILL.md").read_text(encoding="utf-8"), "refined export")
+        export(work / "base")
+        require(files(work / "base") == files(SKILLS), "default export")
+        for label, src in REVIEWERS.items():
+            target = work / label
+            export(target, method="old", reviewer=label, signals=["delivery", "delivery"])
+            require(files(target / REVIEW) == files(src), label)
+            text = (target / EXPERT / "SKILL.md").read_text(encoding="utf-8")
+            rules = read(PANEL / "trigger.json")
+            for key, rule in rules.items():
+                require(text.count(rule["ask"]) == int(key == "delivery"), key)
+        # Create a disposable campaign and check the two designer tickets differ only by guide.
+        study = work / "study"
+        cmd = SKILLS / RSI / "scripts/panel.py"
+        run(PANEL, cmd, "create", study)
+        run(PANEL, cmd, "start", study, PANEL / "inputs/1", work / "base")
+        tickets = list((study / "rounds/r001/tickets").iterdir())
+        require(len(tickets) == 2, "ticket count")
+        guided, plain = sorted(tickets, key=lambda p: not (p / "guide").is_dir())
+        require(files(guided / "guide") == files(SKILLS / EXPERT), "expert guide")
+        require({k: v for k, v in files(guided).items() if not k.startswith("guide/")}
+                == files(plain), "common material")
+        require(files(study / "rounds/r001/reviewer") == files(SKILLS / REVIEW), "reviewer")
+    print("Verified skill exports and isolated ticket contents")
+
+
+if __name__ == "__main__":
+    provenance()
+    skills()
+    panels()
+    if "--all-guides" in sys.argv:
+        print(run(PANEL, PANEL / "check_guides.py").strip())

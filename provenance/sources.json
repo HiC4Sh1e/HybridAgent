@@ -81,7 +81,12 @@
       "HybridInfer-Panel/report/end.md",
       "HybridInfer-Panel/report/index.html",
       "HybridInfer-Panel/report/REPORT.md"
-    ]
+    ],
+    "published_sha256": {
+      "HybridInfer-Panel/report/end.md": "66deaf74533097018fc843eacc4a1451685baf5f6eb274f4331c6cdb56b3ea0a",
+      "HybridInfer-Panel/report/index.html": "97d76fc644218ad3edc75e8b9bbae5f78459c0a20b204426600da4c8d4346a0f",
+      "HybridInfer-Panel/report/REPORT.md": "64a35ba6da842c5ea4198116985a8f8772ec1905dec350d124d5eb45b7d131b3"
+    }
   },
   {
     "original": "HybridInfer-Panel-Skills.zip",
@@ -100,7 +105,11 @@
     "edited_reports": [
       "HybridInfer-Panel2/report/index.html",
       "HybridInfer-Panel2/report/REPORT.md"
-    ]
+    ],
+    "published_sha256": {
+      "HybridInfer-Panel2/report/index.html": "3cef773d95af02caaa9ce7a93d4f0b9b6639bce7a2404b09f70307d0a4058e4b",
+      "HybridInfer-Panel2/report/REPORT.md": "ea120e10d0d640d227bad06fbfc1dde795fc2013f11b73513e835ade99d0a0e8"
+    }
   },
   {
     "original": "HybridInfer-Panel3.zip",
@@ -111,7 +120,11 @@
     "edited_reports": [
       "HybridInfer-Panel3/report/index.html",
       "HybridInfer-Panel3/report/REPORT.md"
-    ]
+    ],
+    "published_sha256": {
+      "HybridInfer-Panel3/report/index.html": "b9b5e30c3a1b16ec8c34674082c587425a9ea186a771dd998643b417780201a4",
+      "HybridInfer-Panel3/report/REPORT.md": "aaabbcf4e06b3be03962e77d5d6c9248a8657bafab0f1b0ba19024660df6af61"
+    }
   },
   {
     "original": "HybridInfer-Panel3-Skills.zip",
