@@ -1,0 +1,19 @@
+{
+  "metric": "op_us",
+  "unit": "us/call",
+  "direction": "min",
+  "scope": "cpu",
+  "family": "load",
+  "control": "isolated",
+  "contract": "CPU 98e1ef0 批量 KV 恢复的临时存储架构，仅本地隔离验证，正确性先于计时",
+  "min_pairs": 24,
+  "margin": 0.05,
+  "model": "same-default-fresh",
+  "budget": "相同软预算，约 3 分钟，6 次工具，1000 中文字",
+  "policy": {},
+  "allow": [
+    "snapshot.py",
+    "cache.py",
+    "cost.json"
+  ]
+}

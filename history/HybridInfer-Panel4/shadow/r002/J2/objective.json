@@ -1,0 +1,19 @@
+{
+  "metric": "op_us",
+  "unit": "us/call",
+  "direction": "min",
+  "scope": "cpu",
+  "family": "fanout",
+  "control": "isolated",
+  "contract": "CPU 98e1ef0 共享长提示的成组准入，仅本地隔离验证，正确性先于计时",
+  "min_pairs": 24,
+  "margin": 0.05,
+  "model": "same-default-fresh",
+  "budget": "相同软预算，约 3 分钟，6 次工具，1000 中文字",
+  "policy": {},
+  "allow": [
+    "scheduler.py",
+    "cache.py",
+    "cost.json"
+  ]
+}

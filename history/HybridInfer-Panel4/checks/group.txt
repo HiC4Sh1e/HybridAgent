@@ -1,0 +1,49 @@
+
+    def test_submit_group_rollback_and_mutable_input(self):
+        for chunk in (False, True):
+            q = ContinuousBatcher(self.make_engine(prefill_chunk=4), chunked_prefill=chunk)
+            control = ContinuousBatcher(self.make_engine(prefill_chunk=4), chunked_prefill=chunk)
+            q.submit(1, [5] * 17, 1024)
+            q.tick()
+            before = q.export_state()
+            control.import_state(before)
+
+            def bad():
+                yield (2, [5], 1024, None)
+                yield (3, [6], 1024, None)
+                raise RuntimeError("last row")
+
+            def nested():
+                yield (2, [5], 1024, None)
+                q.submit_group([])
+
+            for it in (bad(), nested()):
+                with self.assertRaises(RuntimeError):
+                    q.submit_group(it)
+                self.assertEqual(q.export_state(), before)
+            for row in ((1, [2], 1024, None), (3, [True], 1024, None),
+                        (3, [2], False, None), (3, [2], 1024, 256)):
+                with self.assertRaises((ValueError, TypeError)):
+                    q.submit_group([(2, [2], 1024, None), row])
+                self.assertEqual(q.export_state(), before)
+
+            def stream():
+                x = [3]
+                yield (2, x, 1024, None)
+                x.append(4)
+                yield ("2", x, 1024, None)
+                x.clear()
+
+            q.submit_group(stream())
+            control.submit(2, [3], 1024)
+            control.submit("2", [3, 4], 1024)
+            x = [6, 8]
+            q.submit_group([(i, x, 1024, None) for i in (4, 5)])
+            for i in (4, 5):
+                control.submit(i, x, 1024)
+            x.clear()
+            self.assertEqual(q.export_state(), control.export_state())
+            q.import_state(q.export_state())
+            for _ in range(10):
+                self.assertEqual(q.tick(), control.tick())
+            self.assertTrue(q.engine.health())

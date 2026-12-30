@@ -1,0 +1,54 @@
+"""Public CPU interfaces introduced by the fourth BenchRSI study."""
+from copy import deepcopy
+from itertools import combinations
+import random
+import unittest
+
+from hybridinfer import ContinuousBatcher, Engine, EngineConfig
+from hybridinfer.core.cache import encode_ids
+
+
+class ServingPolicies(unittest.TestCase):
+    def make_engine(self, **kwargs):
+        e = Engine(EngineConfig(**kwargs), packed_decode=True)
+        self.addCleanup(e.close)
+        return e
+
+    def test_invalidate_retains_active_cursor_and_surviving_lru(self):
+        for reverse in (False, True):
+            e = self.make_engine(prefix_capacity=5)
+            for k in ([2], [2, 3], [2, 4], [7], [8]):
+                e.prime(k)
+            e.admit([[2, 3]], ["a"])
+            a, b, c = (encode_ids(x, e.config) for x in ([2], [7], [8]))
+            for key in ([b, c, b] if reverse else [c, b, c]):
+                e.prefixes.match(key)
+            state = e.export_state()
+            expected = e.decode(1024)
+            e.import_state(state)
+            for wrong in ([a, b""], [a, b"x"], [a, bytearray(a)], (a,)):
+                with self.assertRaises(ValueError):
+                    e.prefixes.invalidate(wrong)
+                self.assertEqual(state, e.export_state())
+            keys = [k for k in e.prefixes.entries if k.startswith(a)]
+            removed = e.prefixes.invalidate([a, a, encode_ids([2, 4], e.config)])
+            self.assertEqual(removed, keys)
+            self.assertEqual(e.prefixes.invalidate([a]), [])
+            self.assertTrue(e.health())
+            e.import_state(e.export_state())
+            for n in range(10, 14):
+                e.prime([n])
+            self.assertNotIn(c if reverse else b, e.prefixes.entries)
+            self.assertEqual(e.decode(1024), expected)
+            self.assertTrue(e.health())
+
+    def test_invalidate_probe_collisions_and_mixed_lengths(self):
+        e = self.make_engine(prefix_capacity=20)
+        for i in range(16):
+            e.prime([7, i // 2, i % 2, 3])
+        roots = [encode_ids([7, i, 0], e.config) for i in range(8)]
+        before = list(e.prefixes.entries)
+        self.assertEqual(e.prefixes.invalidate(roots), before[::2])
+        self.assertEqual(list(e.prefixes.entries), before[1::2])
+        self.assertEqual(e.prefixes.invalidate(roots + [encode_ids([7], e.config)]), before[1::2])
+        self.assertTrue(e.health())

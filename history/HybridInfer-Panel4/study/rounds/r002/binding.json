@@ -1,0 +1,43 @@
+{
+  "freeze": "7c4e334f5c63e8657f885c38e566fde5ca06ff3725f465ba7e0c7fb4646514c6",
+  "tickets": {
+    "T6aca50ca/cache.py": "88007de833b337a2292f8e432f277aec0023a4004d3a57ef471ad551ab89daa3",
+    "T6aca50ca/cost.json": "04c74e8197c1cb695fd37f75a60bf0995e06bf688cbaa735e9d8b4a4c9253540",
+    "T6aca50ca/guide/agents/openai.yaml": "3df640f104f2e2346a85dacea6f7e9e13c8bbcd81629b3e772968e8e13bbf2ad",
+    "T6aca50ca/guide/references/protocol.md": "a22e29bf8379a7d4d0f315bb71d616eb681328600ceecc99068f7fcaa585459d",
+    "T6aca50ca/guide/references/questions.json": "31b9b311492aa04c841fa46775091c1538c5f98cc2545a11c2c81b1be40a4420",
+    "T6aca50ca/guide/scripts/bench.py": "534c43a4b595ae144a7589a39f524268fa36c1431d3c0458d258e6648a1e72db",
+    "T6aca50ca/guide/scripts/commit_log.py": "df9a7dccefe6c4a11f7faafad189457033a0ada34d2d16016ff51247bff1ee64",
+    "T6aca50ca/guide/SKILL.md": "d4e25b7d20989f99d342cf60774892f45f7d78c6a30c4db354c399124b2a6a07",
+    "T6aca50ca/instructions.md": "1c3f5c91d590eee8bfd881f85c327c7db205851f7f02fbf8b72ded933e7330f0",
+    "T6aca50ca/objective.json": "3cc0b06926eee8cc506c5c878e019c3c3b19deff88ef9f8ec730287fd725b422",
+    "T6aca50ca/proposal.json": "2b12129df895f89a82fed19743fac62bb1afa156d58094d3968567cfb51a9ead",
+    "T6aca50ca/scheduler.py": "fdc1e2ab07275246b9faac19eca043550a761b5508fdde72d078d47233f3400a",
+    "T6aca50ca/task.md": "6447963d076060671884252039e4d5533d76556dc4eeb3c41f4746518908d952",
+    "Td6410809/cache.py": "88007de833b337a2292f8e432f277aec0023a4004d3a57ef471ad551ab89daa3",
+    "Td6410809/cost.json": "04c74e8197c1cb695fd37f75a60bf0995e06bf688cbaa735e9d8b4a4c9253540",
+    "Td6410809/instructions.md": "1c3f5c91d590eee8bfd881f85c327c7db205851f7f02fbf8b72ded933e7330f0",
+    "Td6410809/objective.json": "3cc0b06926eee8cc506c5c878e019c3c3b19deff88ef9f8ec730287fd725b422",
+    "Td6410809/proposal.json": "12fc6ba0e8ae524ea42af816fdbafb7c998f91244989c7799c5989cf405d425f",
+    "Td6410809/scheduler.py": "fdc1e2ab07275246b9faac19eca043550a761b5508fdde72d078d47233f3400a",
+    "Td6410809/task.md": "6447963d076060671884252039e4d5533d76556dc4eeb3c41f4746518908d952"
+  },
+  "sides": {
+    "A": "Td6410809",
+    "B": "T6aca50ca"
+  },
+  "review": {
+    "A.json": "6c868d36e1c06c7902d6044fc914830076b5737862a84522179f05f7162a22b6",
+    "B.json": "c14bb3e019777538b4db38700a24f7c68e1c315e1dac91324fc07b3d97a76e77",
+    "cache.py": "88007de833b337a2292f8e432f277aec0023a4004d3a57ef471ad551ab89daa3",
+    "cost.json": "04c74e8197c1cb695fd37f75a60bf0995e06bf688cbaa735e9d8b4a4c9253540",
+    "objective.json": "3cc0b06926eee8cc506c5c878e019c3c3b19deff88ef9f8ec730287fd725b422",
+    "rubric/agents/openai.yaml": "8ad991e54f3f82f9c5bd0e087fa31b109775b37662ef1889e9b2c42e3375d17b",
+    "rubric/references/calibration.md": "e9dfdc5fb4bc972ca78263a3eba224d7a868aaf3d4a5476797ab3b434dc8792b",
+    "rubric/references/verdict.md": "9c886af8074ae8e9f5d39aeda2aa388fc6c0f6e947817273d74bdd5029a56788",
+    "rubric/SKILL.md": "bb67b6fb529bb7a6da0c580a7a4f516f21e1e7400d24ad6b367a0a4f2f57829c",
+    "scheduler.py": "fdc1e2ab07275246b9faac19eca043550a761b5508fdde72d078d47233f3400a",
+    "task.md": "6447963d076060671884252039e4d5533d76556dc4eeb3c41f4746518908d952"
+  },
+  "at": 1798616958.7080839
+}

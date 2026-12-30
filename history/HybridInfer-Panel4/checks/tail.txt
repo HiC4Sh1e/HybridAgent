@@ -1,0 +1,34 @@
+
+    def test_packet_contract_and_precision(self):
+        from hybridinfer.core.timing import batch_gaps
+
+        self.assertEqual(batch_gaps([[(100, 1)], [(0, 1)]]), (None,) * 4)
+        self.assertEqual(batch_gaps([[(100, 2)], [(0, 1)]]), (0,) * 4)
+        for n, p99 in ((98, 7), (99, 0)):
+            traces = [[(4, n), (4, 1), (11, 1)], [(0, 1)]]
+            self.assertEqual(batch_gaps(traces), (0, 0, p99, 7))
+        for n in (99, 100, 101, 10**400):
+            self.assertEqual(batch_gaps([[(0, n), (2**60 - 1, 2)]]), (0, 0, 0, 2**60 - 1))
+        for bad in ((0, True), (2**60, 128), (0, 0), (-1, 128), [1, 128]):
+            with self.assertRaises(ValueError):
+                batch_gaps([[(0, 128), (0, 128), bad]])
+        self.assertEqual(batch_gaps([[(0, 128), (7, 128)]]), (0, 0, 0, 7))
+
+    def test_gaps_match_token_expansion_in_one_request_at_a_time(self):
+        from hybridinfer.core.timing import batch_gaps
+
+        rng = random.Random(438)
+        for n in [10, 256, 1024, 2048, 4096]:
+            rows, gaps = [], []
+            for _ in range(3):
+                row, delivered, t = [], [], 0
+                for _ in range(n):
+                    t += rng.choice((0, 1, 3, 12))
+                    k = rng.randint(1, 4)
+                    delivered.extend([t] * k)
+                    row.append((t, k))
+                gaps.extend(b - a for a, b in zip(delivered, delivered[1:]))
+                rows.append(row)
+            gaps.sort()
+            self.assertEqual(batch_gaps(rows), tuple(
+                gaps[(p * len(gaps) - 1) // 100] for p in (50, 90, 99, 100)))

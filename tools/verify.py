@@ -53,18 +53,22 @@ def provenance():
             require(not p.is_symlink() and digest(p) == edited.get(key, old), p)
             verified.add(p)
     print(f"Verified {len(verified)} distinct historical files and packaged skills")
+    fourth = read(PROVENANCE / "HybridInfer-Panel4.json")
+    require(files(HISTORY / "HybridInfer-Panel4") == fourth, "Panel 4 file inventory")
+    print("Verified Panel 4 files:", len(fourth))
 
 
 def run(cwd, script, *args):
-    env = {**os.environ, "PYTHONPATH": str(cwd / "HybridRSI"), "PYTHONUTF8": "1"}
+    env = {**os.environ, "PYTHONPATH": str((PANEL if cwd.name == "HybridInfer-Panel4" else cwd) / "HybridRSI"), "PYTHONUTF8": "1"}
     cmd = [sys.executable, "-B", str(script), *map(str, args)]
     return subprocess.check_output(cmd, cwd=cwd, env=env, encoding="utf-8")
 
 
 def panels():
-    for name in ("HybridInfer-Panel", "HybridInfer-Panel2", "HybridInfer-Panel3"):
+    for name in ("HybridInfer-Panel", "HybridInfer-Panel2", "HybridInfer-Panel3", "HybridInfer-Panel4"):
         root = HISTORY / name
-        status = json.loads(run(root, root / "skills" / RSI / "scripts/panel.py", "status", "study"))
+        runtime = SKILLS if name == "HybridInfer-Panel4" else root / "skills"
+        status = json.loads(run(root, runtime / RSI / "scripts/panel.py", "status", "study"))
         require(status["rounds"] == 5 and not status["pending"], name)
         print(name, status["rounds"], status["state"])
 
@@ -86,6 +90,11 @@ def skills():
         export(work / "next", reviewer="J3", signals=["restore"], refined=True)
         require(read(PANEL / "next/trigger.json")["restore"]["ask"] in
                 (work / "next" / EXPERT / "SKILL.md").read_text(encoding="utf-8"), "refined export")
+        export(work / "challenge", reviewer="J4", signals=["restore", "restore"], challenge=True)
+        rules = read(REVIEWERS["J4"].parent / "trigger.json")
+        text = (work / "challenge" / EXPERT / "SKILL.md").read_text(encoding="utf-8")
+        for key, rule in rules.items():
+            require(text.count(rule["ask"]) == int(key == "restore"), key)
         export(work / "base")
         require(files(work / "base") == files(SKILLS), "default export")
         for label, src in REVIEWERS.items():

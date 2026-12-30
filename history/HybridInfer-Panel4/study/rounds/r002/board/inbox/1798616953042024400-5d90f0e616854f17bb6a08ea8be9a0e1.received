@@ -1,0 +1,7 @@
+{
+  "id": "5d90f0e616854f17bb6a08ea8be9a0e1",
+  "op": "try",
+  "revision": 1,
+  "candidate": "panel",
+  "why": "预先封存成本与反例，正确性先验，逐档复算"
+}

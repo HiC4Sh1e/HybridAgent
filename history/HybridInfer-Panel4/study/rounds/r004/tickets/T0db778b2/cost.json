@@ -1,0 +1,74 @@
+{
+  "dict_hit": {
+    "us": 0.01976,
+    "n": 5000,
+    "setup": "table={i:i for i in range(100)}",
+    "stmt": "table.get(61)"
+  },
+  "encode_ids_16k": {
+    "us": 167.025001,
+    "n": 12,
+    "setup": "from array import array; a=[13]*16384",
+    "stmt": "b=array('I',a);max(b);b.tobytes()"
+  },
+  "validate_list_16k": {
+    "us": 708.750013,
+    "n": 8,
+    "setup": "a=[13]*16384",
+    "stmt": "all(type(x) is int and 0<=x<256 for x in a)"
+  },
+  "bytes_prefix_16k": {
+    "us": 1.8562,
+    "n": 500,
+    "setup": "a=bytes(65536);b=bytes(65540)",
+    "stmt": "b.startswith(a)"
+  },
+  "tuple_match_miss_16k_8_last": {
+    "us": 14.090625,
+    "n": 128,
+    "setup": "a=bytes(65536);b=(a[:-1]+b'x',)*8",
+    "stmt": "a.startswith(b)"
+  },
+  "bytes_slice_hash_16k": {
+    "us": 20.051,
+    "n": 100,
+    "setup": "a=bytes(65540)",
+    "stmt": "hash(a[:65536])"
+  },
+  "base64_decode_16KiB": {
+    "us": 39.248436,
+    "n": 128,
+    "setup": "from base64 import b64decode,b64encode; a=b64encode(bytes(16384)).decode()",
+    "stmt": "b64decode(a,validate=True)"
+  },
+  "sort_4k_ints": {
+    "us": 294.170005,
+    "n": 20,
+    "setup": "from random import Random; a=Random(5).sample(range(1000000),4096)",
+    "stmt": "sorted(a)"
+  },
+  "scan_sum_4k": {
+    "us": 12.558,
+    "n": 200,
+    "setup": "a=list(range(4096))",
+    "stmt": "sum(a)"
+  },
+  "scan_python_pairs_4k": {
+    "us": 126.827502,
+    "n": 40,
+    "setup": "a=list(enumerate(range(4096)))",
+    "stmt": "sum(x+y for x,y in a)"
+  },
+  "make_dict_4k_pairs": {
+    "us": 127.250003,
+    "n": 60,
+    "setup": "a=list(enumerate(range(4096)))",
+    "stmt": "dict(a)"
+  },
+  "copy_64KiB": {
+    "us": 1.211,
+    "n": 200,
+    "setup": "a=bytes(65536)",
+    "stmt": "bytearray(a)"
+  }
+}

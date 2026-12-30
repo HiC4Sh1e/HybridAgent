@@ -1,0 +1,18 @@
+{
+  "metric": "op_us",
+  "unit": "us/call",
+  "direction": "min",
+  "scope": "cpu",
+  "family": "plan",
+  "control": "isolated",
+  "contract": "CPU 98e1ef0 长短混排下的有界准入规划，仅本地隔离验证，正确性先于计时",
+  "min_pairs": 24,
+  "margin": 0.05,
+  "model": "same-default-fresh",
+  "budget": "相同软预算，约 3 分钟，6 次工具，1000 中文字",
+  "policy": {},
+  "allow": [
+    "scheduler.py",
+    "cost.json"
+  ]
+}

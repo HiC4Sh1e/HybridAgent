@@ -1,0 +1,54 @@
+{
+  "pid": 47004,
+  "deadline": 1798621519.496557,
+  "backend": "proposal-review",
+  "revision": 1,
+  "head": "incumbent",
+  "rejected": 1,
+  "rounds": 1,
+  "stage": "finished",
+  "heartbeat": 1798618313.6696687,
+  "progress_at": 1798618313.6696687,
+  "options": [
+    "panel"
+  ],
+  "reply_by": 1798621519.496557,
+  "plan_digest": "e24dec2b1ca700d003919e0db1667e8f449e08cd8862ec8b823fca0c46cae4f9",
+  "scenarios": [
+    "plan"
+  ],
+  "target": "op_us",
+  "request": {
+    "id": "1ef514aa49034b44984221629c0cfebc",
+    "op": "try",
+    "revision": 1,
+    "candidate": "panel",
+    "why": "预先封存成本与反例，正确性先验，逐档复算"
+  },
+  "collected": 2,
+  "total": 2,
+  "last": {
+    "guidance": {
+      "state": "unresolved",
+      "acceptable": false,
+      "design_close": true,
+      "gain_observed": false,
+      "improvement_claim": false,
+      "model_limit": "unproven",
+      "next_step": "不改变题目，检查测量精度或保留未定"
+    },
+    "preferred": "tie",
+    "measured": "uncertain",
+    "outcome": "uncertain",
+    "advice": [
+      "evidence: 不能把噪声范围当成等价范围，优先改善测量精度",
+      "evidence: 缺少可判配对，保持未定，不给评审员记正确",
+      "transfer: 不能作为新设备的发布证据"
+    ],
+    "result": "caa64ed00977b40f086afb66b60850f74292d74e43f0c63a48e205a993b6cbed"
+  },
+  "accepted": false,
+  "advice": "review evidence",
+  "refresh": false,
+  "adopted": false
+}

@@ -1,0 +1,105 @@
+{
+  "files": {
+    "read.md": "2a63e84d856621fde1266e399bed4bb05188b5b17fdff1d9f109a6528beffffd",
+    "X01.json": "0ae1b6d8ae3215275d970c5e8a20944796c4773b984c8f6cc190af35e233ef7c",
+    "X02.json": "b807309d24c5856a9172cc9b49061135c1877e9c169ac28a05081eba05fe7351",
+    "X03.json": "0cd1bc6fad523d403129e2e92ca8ca8f6e0a37cfa27b92069faa3af08c01f559",
+    "X04.json": "0acdc22c4c113ba9756b2213f7f2af64ac9bf5b4749622dee1e924e113f1adc6",
+    "X05.json": "844ef36cf45197771d09db218a622aee2563ba22a3ac1835e586c275259faf27",
+    "X06.json": "7f9fa3a5a0dfd58c9393f3e5377b6cd4d41dbb16a995888f025c5053156dbb2d",
+    "X07.json": "bae71723eccf04442e6539c1910030af2b81c60aee5c150c3647322565d5fd48",
+    "X08.json": "cf64ef2c9e51718c1f2552296d161134615096d9e5ad6d167cb51db98de5b1b9",
+    "X09.json": "48b22913254f19a349556e4282a58b3481aaf9b13823c21f2feb280dc8ba8d8f",
+    "X10.json": "d7bf73eb0a1fb8e16019e84127f458335062e0e06d8387ac712838f3095f1ba9",
+    "X11.json": "6268a1bf26ce03708cfdb319c75f870a979224b9f5e8765923a396f69c562293",
+    "X12.json": "bec53c01861b584897f334df04fa5c7485dd0e21d313cce561a6734451b52667",
+    "X13.json": "f7eaca55ea787e3a8db887bcd664594ba6c3a238dc385348bdc5364f496ab350",
+    "X14.json": "2bb57bbe58ffeebdd52eb91196ec10b885353eb852cc74fb3f55a53b1f773ca8"
+  },
+  "mapping": {
+    "X01": {
+      "role": "M1",
+      "n": 5,
+      "path": "extra/r005/Tc4179be0/proposal.json",
+      "sha": "600f1354c906174f112a8a5afa613ce7ef54ce55b0a72261a95fa9ac0299ccd2"
+    },
+    "X02": {
+      "role": "P",
+      "n": 4,
+      "path": "study/rounds/r004/review/A.json",
+      "sha": "20e9ce921449820d826452f7328749ca5b6573aaed5231e577b7ed831106ba0b"
+    },
+    "X03": {
+      "role": "J0",
+      "n": 4,
+      "path": "shadow/r004/J0/verdict.json",
+      "sha": "c4fb560612478e9c0d9c94a875c833edd2f70ca88e4b5260fa72c538836aafec"
+    },
+    "X04": {
+      "role": "J3",
+      "n": 5,
+      "path": "study/rounds/r005/review/verdict.json",
+      "sha": "7c846ea0294e6a06384ae39042e0a5904bfa5310b69538d1d065aa3c5574f0b3"
+    },
+    "X05": {
+      "role": "M0",
+      "n": 5,
+      "path": "extra/r005/T71a96a09/proposal.json",
+      "sha": "93a03bf2bb18c27a0841f2f86f34956adf9905622d6fd218725b7c1131980a83"
+    },
+    "X06": {
+      "role": "J2",
+      "n": 4,
+      "path": "shadow/r004/J2/verdict.json",
+      "sha": "07345f69dba336534a0d7a0c7c76c714f1ab1a559a59954652024008e9162ab5"
+    },
+    "X07": {
+      "role": "M2",
+      "n": 5,
+      "path": "study/rounds/r005/review/B.json",
+      "sha": "cc5ce58b05266d180d73109ce0c777536a34444a3107133c0bd0e42af92b7cff"
+    },
+    "X08": {
+      "role": "M2",
+      "n": 4,
+      "path": "study/rounds/r004/review/B.json",
+      "sha": "3c8ff47dffce6f8db7563f498383462ea95b975ceb9ada2a083a81d476f866b3"
+    },
+    "X09": {
+      "role": "M0",
+      "n": 4,
+      "path": "extra/r004/Tb1144c0f/proposal.json",
+      "sha": "20bfd2b781cd9b351b809d0eae7d6c83557d27fc5d9769f6c1f4cdbc00b4b59d"
+    },
+    "X10": {
+      "role": "J2",
+      "n": 5,
+      "path": "shadow/r005/J2/verdict.json",
+      "sha": "24a2f4da8f268015d115bffd60c62d8723c3e74351024a1d17c9a4be60713b76"
+    },
+    "X11": {
+      "role": "M1",
+      "n": 4,
+      "path": "extra/r004/T22b584a1/proposal.json",
+      "sha": "8c0385602c784630849df52165491186338d8dda8ca177d7e4461b7e8bb1d7eb"
+    },
+    "X12": {
+      "role": "J3",
+      "n": 4,
+      "path": "study/rounds/r004/review/verdict.json",
+      "sha": "c452fff87aac4d9b011f96ed3e135bbb35107ea30c32e239d9e79455a2944c22"
+    },
+    "X13": {
+      "role": "P",
+      "n": 5,
+      "path": "study/rounds/r005/review/A.json",
+      "sha": "242e52fa931832ab80100674d8c7863f490fb1bed63ccdd36bfa2fa0d2fdd625"
+    },
+    "X14": {
+      "role": "J0",
+      "n": 5,
+      "path": "shadow/r005/J0/verdict.json",
+      "sha": "304c40b5b88e5e90d48a4b8314bda2693396418cb739d1ff42a7389864e8b7b3"
+    }
+  }
+}

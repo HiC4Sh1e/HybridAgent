@@ -1,0 +1,23 @@
+
+    def test_wave_order_against_exhaustive_subsets(self):
+        from hybridinfer.core.scheduler import plan_wave
+
+        rng = random.Random(773)
+        for _ in range(800):
+            slots = rng.randrange(1, 9)
+            budget = rng.randrange(20)
+            costs = [rng.randrange(7) for _ in range(rng.randrange(1, 12))]
+            valid = [(0, *tail) for k in range(min(slots, len(costs)))
+                     for tail in combinations(range(1, len(costs)), k)
+                     if costs[0] + sum(costs[j] for j in tail) <= budget]
+            want = min(valid, key=lambda v: (-len(v), v), default=())
+            before = costs.copy()
+            self.assertEqual(plan_wave(costs, slots, budget), want)
+            self.assertEqual(costs, before)
+        self.assertEqual(plan_wave([1, 5, 3, 2, 0], 4, 6), (0, 2, 3, 4))
+        self.assertEqual(plan_wave([1, 5] + [2] * 4094, 8, 6), (0, 2, 3))
+        self.assertEqual(plan_wave([2, 0, 0], 3, 2), (0, 1, 2))
+        self.assertEqual(plan_wave([3, 0, 0], 3, 2), ())
+        for args in (([9, True], 1, 2), ([0, 1, False], 1, 2), ([], True, 4), ([], 1, -1)):
+            with self.assertRaises(ValueError):
+                plan_wave(*args)

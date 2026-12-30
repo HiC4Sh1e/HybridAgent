@@ -2,7 +2,7 @@
 
 面向单模型、单一昇腾硬件的推理服务设计与评测。用场景问题引导专家给出方案，通过独立盲评、实施许可和实测复核，分别改进专家方法、题库和评审员。
 
-[下载默认三件套](packages/BenchRSI-baseline.zip) · [浏览 70 道题](history/AscendServeBench/questions-only.md) · [版本沿革](EVOLUTION.md) · [第三阶段完整报告](history/HybridInfer-Panel3/report/REPORT.md) · [数据与复验](docs/REPLAY.md)
+[下载默认三件套](packages/BenchRSI-baseline.zip) · [浏览 70 道题](history/AscendServeBench/questions-only.md) · [版本沿革](EVOLUTION.md) · [第四阶段完整报告](history/HybridInfer-Panel4/report/REPORT.md) · [第三阶段完整报告](history/HybridInfer-Panel3/report/REPORT.md) · [数据与复验](docs/REPLAY.md)
 
 ## 从哪里开始
 
@@ -12,7 +12,18 @@
 | 独立评审两份匿名方案 | [ascend-design-review](skills/ascend-design-review/SKILL.md) | 成本推导、风险反例、概率预测、实施许可 |
 | 组织三 Agent 及评测集自身的 RSI | [ascend-bench-rsi](skills/ascend-bench-rsi/SKILL.md) | 有限轮次、材料隔离、审批、配对测量、校准与停止决策 |
 
-**默认组合为第三阶段基线 M0 + J0**，使用新版专家方法、v1.1 的原 70 题、旧版评审员与三方 RSI 控制程序。条件追问默认关闭。旧方法、替换五题的候选、条件追问、三代后续评审员都可单独取用。仓库归档未把待验证候选升为默认版本。
+**默认组合为第三阶段基线 M0 + J0**，使用新版专家方法、v1.1 的原 70 题、旧版评审员与三方 RSI 控制程序。条件追问默认关闭。旧方法、替换五题的候选、条件追问、四代后续评审员都可单独取用。仓库归档未把待验证候选升为默认版本。
+
+## 第四阶段
+
+[第四阶段复验包](history/HybridInfer-Panel4) 覆盖 5 个独立场景、20 份设计、15 份评审、10 个 CPU 原型与实验分支补丁。主评 J3 的加权耗时预测绝对百分比误差中位数为 11.94%。强制触发调度回退时，4,096 行的小表交换方案比后缀表少用 77.53% 的时间。该补测只适用于特定输入。
+
+```sh
+python -B tools/export_skills.py scratch/panel4 --reviewer J3 --signals restore --refined
+python -B tools/export_skills.py scratch/candidate --reviewer J4 --signals restore --challenge
+```
+
+第一条导出本轮使用的 M2 和 J3。第二条导出下轮待验的 M3 和 J4，含 [成本复算脚本](history/HybridInfer-Panel4/next/ascend-design-review/scripts/cost.py)。两条命令均仅加载恢复追问。新任务应独立判定触发条件，历史揭盲材料仅供复验。
 
 ## 五分钟运行
 
@@ -43,7 +54,7 @@ python -B tools/export_skills.py scratch/risk-review --reviewer J2
 python -B tools/export_skills.py scratch/next --reviewer J3 --signals restore --refined
 ```
 
-每条命令生成一套独立的三项目录，不覆盖已有路径。最后一条用于获取待验稿。正式比较时每次只改变一个因素，或预先登记好交叉对照。详见 [触发条件与版本映射](EVOLUTION.md)。
+每条命令生成一套独立的三项目录，不覆盖已有路径。最后一条用于复现第四阶段的追问与主评组合。正式比较时每次只改变一个因素，或预先登记好交叉对照。详见 [触发条件与版本映射](EVOLUTION.md)。
 
 ## 组织一次三方实验
 
@@ -64,6 +75,6 @@ python -B tools/export_skills.py scratch/next --reviewer J3 --signals restore --
 | G 模型图与算子 | 10 | S 商业服务与发布 | 10 |
 | E 从提交记录学习优化 | 6 | 合计 | 70 |
 
-[历史目录](history) 收录原始两版、HybridInfer 实评、五组对照、三方先导与三阶段 15 轮实验。历史答卷、隐藏检查与映射均已解盲，只供复盘。新实验另选未见任务。设备侧推理速度必须另行实测。
+[历史目录](history) 收录原始两版、HybridInfer 实评、五组对照、三方先导与四阶段 20 轮实验。历史答卷、隐藏检查与映射均已解盲，只供复盘。新实验另选未见任务。设备侧推理速度必须另行实测。
 
 [来源与摘要](provenance/sources.json) 记录原始包和发布副本的差异。仓库保留历史脚本、测试与原始换行，以便核对签发和实验结果。新增实验建议写入独立的 runs 目录。

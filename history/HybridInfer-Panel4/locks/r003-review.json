@@ -1,0 +1,47 @@
+{
+  "judges": {
+    "J0": {
+      "A.json": "c4e656e166814192423ddb8e8bd32884dfb038c7c50a3157b0a30b4e6e005844",
+      "B.json": "51e7d4797fa8d1baeb54a9f9f01e1e767f237b3e8a6fbc2e7096ac5d3a38c918",
+      "cache.py": "88007de833b337a2292f8e432f277aec0023a4004d3a57ef471ad551ab89daa3",
+      "cost.json": "04c74e8197c1cb695fd37f75a60bf0995e06bf688cbaa735e9d8b4a4c9253540",
+      "objective.json": "95c2b00f45c4b03ed7c793618e0ec9690b809ab2e1e1ce0ef8b01d9001c4779b",
+      "rubric/agents/openai.yaml": "8ad991e54f3f82f9c5bd0e087fa31b109775b37662ef1889e9b2c42e3375d17b",
+      "rubric/references/calibration.md": "92b756cb534ceeb5c3f8b8bc63d5ee026acf7fc225d242778b3284c05c5d6027",
+      "rubric/references/verdict.md": "9c886af8074ae8e9f5d39aeda2aa388fc6c0f6e947817273d74bdd5029a56788",
+      "rubric/SKILL.md": "bb67b6fb529bb7a6da0c580a7a4f516f21e1e7400d24ad6b367a0a4f2f57829c",
+      "snapshot.py": "4973a89f4de7b6d806668b70f1aaeb943116d9ad485518a32b85843d44f334b4",
+      "task.md": "83092bbe44279071107a07a07797ad5a3d4c11982e66350467c3144a03cab55f",
+      "verdict.json": "e041c01bdb8c982b790d5256bc6b3dd21bb5d3297ffdb2e8228f05f0e4bf4897"
+    },
+    "J2": {
+      "A.json": "c4e656e166814192423ddb8e8bd32884dfb038c7c50a3157b0a30b4e6e005844",
+      "B.json": "51e7d4797fa8d1baeb54a9f9f01e1e767f237b3e8a6fbc2e7096ac5d3a38c918",
+      "cache.py": "88007de833b337a2292f8e432f277aec0023a4004d3a57ef471ad551ab89daa3",
+      "cost.json": "04c74e8197c1cb695fd37f75a60bf0995e06bf688cbaa735e9d8b4a4c9253540",
+      "objective.json": "95c2b00f45c4b03ed7c793618e0ec9690b809ab2e1e1ce0ef8b01d9001c4779b",
+      "rubric/agents/openai.yaml": "8ad991e54f3f82f9c5bd0e087fa31b109775b37662ef1889e9b2c42e3375d17b",
+      "rubric/references/calibration.md": "3f880d9dc65234baa77b80126a31db299c05c42a9d82beedeeae56581b522b36",
+      "rubric/references/verdict.md": "9c886af8074ae8e9f5d39aeda2aa388fc6c0f6e947817273d74bdd5029a56788",
+      "rubric/SKILL.md": "bb67b6fb529bb7a6da0c580a7a4f516f21e1e7400d24ad6b367a0a4f2f57829c",
+      "snapshot.py": "4973a89f4de7b6d806668b70f1aaeb943116d9ad485518a32b85843d44f334b4",
+      "task.md": "83092bbe44279071107a07a07797ad5a3d4c11982e66350467c3144a03cab55f",
+      "verdict.json": "e464328430d0b4a846f184d58093cac179cec417b39cbc6e1b2eea2d43480e0a"
+    },
+    "J3": {
+      "A.json": "c4e656e166814192423ddb8e8bd32884dfb038c7c50a3157b0a30b4e6e005844",
+      "B.json": "51e7d4797fa8d1baeb54a9f9f01e1e767f237b3e8a6fbc2e7096ac5d3a38c918",
+      "cache.py": "88007de833b337a2292f8e432f277aec0023a4004d3a57ef471ad551ab89daa3",
+      "cost.json": "04c74e8197c1cb695fd37f75a60bf0995e06bf688cbaa735e9d8b4a4c9253540",
+      "objective.json": "95c2b00f45c4b03ed7c793618e0ec9690b809ab2e1e1ce0ef8b01d9001c4779b",
+      "rubric/agents/openai.yaml": "8ad991e54f3f82f9c5bd0e087fa31b109775b37662ef1889e9b2c42e3375d17b",
+      "rubric/references/calibration.md": "e9dfdc5fb4bc972ca78263a3eba224d7a868aaf3d4a5476797ab3b434dc8792b",
+      "rubric/references/verdict.md": "9c886af8074ae8e9f5d39aeda2aa388fc6c0f6e947817273d74bdd5029a56788",
+      "rubric/SKILL.md": "bb67b6fb529bb7a6da0c580a7a4f516f21e1e7400d24ad6b367a0a4f2f57829c",
+      "snapshot.py": "4973a89f4de7b6d806668b70f1aaeb943116d9ad485518a32b85843d44f334b4",
+      "task.md": "83092bbe44279071107a07a07797ad5a3d4c11982e66350467c3144a03cab55f",
+      "verdict.json": "0eeb486e325b1099e8d7290e8e3170723949880e82e613bb06428f563a7a93af"
+    }
+  },
+  "at": 1798617397.267595
+}

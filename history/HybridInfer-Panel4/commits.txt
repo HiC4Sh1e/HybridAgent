@@ -1,0 +1,5 @@
+4e787437fcfb8f0ab223e37c98ab97e225a74804 Invalidate prefix families without releasing active owners and freeze subclass inputs
+c5e6e1bb44484fe407372ba33ee17644b24c79d0 Stage group admission with adjacent prompt reuse and reject reentrant scheduler writes
+859765aaeebad8a347469f1d03a74dcd3e0ccdd8 Validate unique KV pages once per bounded representative table in unpublished CPU pools
+aeee6f645ac050d05c5073456b617960b8d24bb5 Compute exact batched delivery quantiles and simulate fair bounded admission without changing FIFO
+3be08b820a663cdb641d7dd79938fdbf65d4955a Document experimental CPU serving contracts, limits and rollback

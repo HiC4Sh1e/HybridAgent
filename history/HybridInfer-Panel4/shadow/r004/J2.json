@@ -1,0 +1,12 @@
+{
+  "A.json": "20e9ce921449820d826452f7328749ca5b6573aaed5231e577b7ed831106ba0b",
+  "B.json": "3c8ff47dffce6f8db7563f498383462ea95b975ceb9ada2a083a81d476f866b3",
+  "cost.json": "04c74e8197c1cb695fd37f75a60bf0995e06bf688cbaa735e9d8b4a4c9253540",
+  "objective.json": "da83e8c748b01d0b56e651597aa45d15a7b067b1e54302b3921206bd853da1ba",
+  "rubric/agents/openai.yaml": "8ad991e54f3f82f9c5bd0e087fa31b109775b37662ef1889e9b2c42e3375d17b",
+  "rubric/references/calibration.md": "3f880d9dc65234baa77b80126a31db299c05c42a9d82beedeeae56581b522b36",
+  "rubric/references/verdict.md": "9c886af8074ae8e9f5d39aeda2aa388fc6c0f6e947817273d74bdd5029a56788",
+  "rubric/SKILL.md": "bb67b6fb529bb7a6da0c580a7a4f516f21e1e7400d24ad6b367a0a4f2f57829c",
+  "task.md": "2e0f2d31bb54716c565fbb3de77a6ba7a8bef9b11db1db0956f72677916867ad",
+  "timing.py": "030dd17d532e1fbfe0e98780f0349a9d99e6f5a44bca78822392bccddd3b0cf0"
+}

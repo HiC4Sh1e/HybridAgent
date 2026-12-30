@@ -1,0 +1,732 @@
+diff --git a/EVOLUTION.md b/EVOLUTION.md
+index 6fd0859..20106d4 100644
+--- a/EVOLUTION.md
++++ b/EVOLUTION.md
+@@ -1,5 +1,9 @@
+ # HybridInfer 演进记录
+ 
++## 2026-12-30 · BenchRSI 第四阶段
++
++在本地 CPU 实验分支增加按根撤销、成组准入、暂存池内页复用、跨请求交付间隔分位数和独立的整行规划器。补测覆盖生成器回调、活动页引用、异常快照和长尾回退。默认调度方式未变。原型的性能对照以第四阶段独立记录为准，未做设备推断。
++
+ ## 2026-12-30 · 本地 CPU 服务实验分支
+ 
+ 从 49f7d157 分出 bench/panel3-cpu-serving。批量准入按请求顺序回放前缀访问，批量撤销在提交前验证全部标识，CPU 恢复保留原有可读页编码并检查版本的原生整数类型。交付统计按正间隔求秩，不展开同包的零间隔。分块调度保存校验后的编码，预算耗尽仍可接纳连续全命中的队首。遇到未全中的请求立即停止。
+diff --git a/README.md b/README.md
+index 05c8daf..04275cb 100644
+--- a/README.md
++++ b/README.md
+@@ -118,3 +118,35 @@ python -m hybridrsi optimize ../trial/optimization.json
+ [适配器](hybridinfer/adapter.py) 支持本地请求、健康检查和状态交接。可在实验副本中改变实现并按相同输入和精度复测。不要将热更新控制通道暴露到公网。
+ 
+ 在已分配的 NPU 上，可将实验副本 `service.json` 中的 `config` 设为 `{"device":"npu:0","graph":true,"packed_decode":true}`，再执行 `smoke`。重启传递模型兼容的 KV 与游标，新进程自行捕获设备图。
++
++## BenchRSI 第四阶段 CPU 实验分支
++
++下面的扩展适用于单所有者本地参考引擎，仅用于实验。现有 FIFO、分块预填和首 token 后按轮 ITL 的口径保持原样。
++
++```python
++from hybridinfer import ContinuousBatcher, Engine, EngineConfig
++from hybridinfer.core.cache import encode_ids
++from hybridinfer.core.scheduler import plan_wave
++from hybridinfer.core.timing import batch_gaps
++
++e = Engine(EngineConfig(prefill_chunk=4), packed_decode=True)
++try:
++    e.prime([1, 2])
++    q = ContinuousBatcher(e, chunked_prefill=True)
++    prompt = [1, 2, 3]
++    q.submit_group([(1, prompt, 1024, None), (2, prompt, 1024, None)])
++    q.tick()
++    q.import_state(q.export_state())
++    removed = e.prefixes.invalidate([encode_ids([1], e.config)])
++    assert e.health()
++finally:
++    e.close()
++
++assert plan_wave([1, 5, 3, 2, 0], 4, 6) == (0, 2, 3, 4)
++assert batch_gaps([[(4, 98), (4, 1), (11, 1)], [(0, 1)]]) == (0, 0, 7, 7)
++```
++
++- 组提交先在本地暂存全部行，合法才发布。生成器每行按当时内容编码，不得在迭代期间通过调度器回调写操作或直接改底层引擎。稳定列表或元组里的相邻同对象可复用编码。每项是请求标识、原生整型列表或元组、输出上限、结束标识或 None。
++- 前缀失效按 LRU 旧到新返回移除键，释放缓存引用。它不会取消请求、抹除仍在使用的物理页或删除已经导出的副本。重启时只在未发布的页池复用至多八种编码，错误会中止安装。输入限定为可信同构快照。
++- plan_wave 只做整行模拟。保留首行、最大化行数，再按队列下标选择字典序最早的解。batch_gaps 输入每请求的纳秒时间与包内 token 数，返回逐 token P50、P90、P99、最大间隔。不会跨请求作差。无间隔时四项都为 None。
++- 执行 `python -B -m unittest discover -s tests -p test_panel4.py` 验证这五个接口。撤回实验可回到本分支基点 98e1ef0。
+diff --git a/hybridinfer/core/cache.py b/hybridinfer/core/cache.py
+index 882dee3..f90b27d 100644
+--- a/hybridinfer/core/cache.py
++++ b/hybridinfer/core/cache.py
+@@ -149,6 +149,49 @@ class PrefixStore:
+                 hits[i] = entries[key]
+         return hits
+ 
++    def invalidate(self, roots):
++        """Remove cached descendants, in LRU order. Active references stay valid."""
++        if type(roots) is not list:
++            if not issubclass(type(roots), list):
++                raise ValueError("expected a prefix list")
++            roots = list.copy(roots)
++        if any(
++                type(k) is not bytes or not k or len(k) % 4 for k in roots):
++            raise ValueError("expected a list of nonempty encoded prefixes")
++        entries = self.entries
++        if not entries or not roots:
++            return []
++        first = roots[0]
++        other = None
++        if len(roots) >= 2 and all(len(r) == len(first) for r in roots):
++            other = next((r for r in roots if r != first), first)
++        if other is None or other == first:
++            prefix = first if len(roots) == 1 or other == first else tuple(roots)
++            removed = [key for key in entries if key.startswith(prefix)]
++        else:
++            offset = 0 if first[:4] != other[:4] else _probe_offset(first, other)
++            buckets = {}
++            for root in roots:
++                token = root[offset:offset + 4]
++                seen = buckets.get(token)
++                if seen is None:
++                    buckets[token] = root
++                elif type(seen) is bytes:
++                    buckets[token] = [seen, root]
++                else:
++                    seen.append(root)
++            for token, bucket in buckets.items():
++                if type(bucket) is list:
++                    buckets[token] = tuple(bucket)
++            removed = []
++            for key in entries:
++                bucket = buckets.get(key[offset:offset + 4])
++                if bucket and key.startswith(bucket):
++                    removed.append(key)
++        for key in removed:
++            self.pages.drop(entries.pop(key).page)
++        return removed
++
+     def _make_room(self):
+         if len(self.entries) >= self.capacity:
+             _, old = self.entries.popitem(last=False)
+diff --git a/hybridinfer/core/scheduler.py b/hybridinfer/core/scheduler.py
+index 1da013f..842e80b 100644
+--- a/hybridinfer/core/scheduler.py
++++ b/hybridinfer/core/scheduler.py
+@@ -1,6 +1,9 @@
+ """FIFO admission and immediate slot reuse at token boundaries."""
+ from collections import OrderedDict
++from bisect import insort
+ from dataclasses import dataclass
++from itertools import repeat
++from operator import is_
+ 
+ from .cache import decode_ids, encode_ids
+ from .engine import PartialPrefill
+@@ -42,6 +45,7 @@ class ContinuousBatcher:
+             raise ValueError("attach to an idle engine")
+         if type(chunked_prefill) is not bool:
+             raise ValueError("chunked_prefill must be a boolean")
++        self._submitting = False
+         self.engine = engine
+         self.chunked_prefill = chunked_prefill
+         self._partial = None
+@@ -53,6 +57,8 @@ class ContinuousBatcher:
+         return bool(self.pending or self.running)
+ 
+     def submit(self, request_id, token_ids, max_new_tokens=1, eos_token_id=None):
++        if self._submitting:
++            raise RuntimeError("write during group submission")
+         if type(request_id) not in (int,str):
+             raise TypeError("request ID must be an integer or string")
+         if request_id in self.pending or request_id in self.running:
+@@ -60,7 +66,42 @@ class ContinuousBatcher:
+         self.pending[request_id] = _pending_request(
+             self.engine.config, token_ids, max_new_tokens, eos_token_id, self.chunked_prefill)
+ 
++    def submit_group(self, rows):
++        """Validate an iterable before publishing any new requests. No reentrant writes."""
++        if self._submitting:
++            raise RuntimeError("recursive group submission")
++        self._submitting = True
++        try:
++            cfg = self.engine.config
++            staged = {}
++            stable = (type(rows) is list or type(rows) is tuple) and all(
++                type(row) is tuple and len(row) == 4 for row in rows)
++            previous = None
++            for rid, prompt, count, stop in rows:
++                if type(rid) is not int and type(rid) is not str:
++                    raise TypeError("invalid request ID")
++                if rid in self.pending or rid in self.running or rid in staged:
++                    raise ValueError("duplicate request ID")
++                if type(prompt) is not list and type(prompt) is not tuple:
++                    raise ValueError("expected a list or tuple")
++                length = len(prompt)
++                if not 0 < length <= cfg.max_seq_len:
++                    raise ValueError("invalid prompt length")
++                if not stable or prompt is not previous:
++                    if not all(map(is_, map(type, prompt), repeat(int))):
++                        raise ValueError("expected integer token IDs")
++                    key = encode_ids(prompt, cfg)
++                    previous = prompt
++                _check_limits(cfg, count, stop, cfg.max_seq_len - length + 1)
++                ids = key if self.chunked_prefill else decode_ids(key)
++                staged[rid] = _Request(ids, count, stop)
++            self.pending.update(staged)
++        finally:
++            self._submitting = False
++
+     def cancel(self, request_id):
++        if self._submitting:
++            raise RuntimeError("write during group submission")
+         if type(request_id) is not int and type(request_id) is not str:
+             raise TypeError("request ID must be an integer or string")
+         return self._cancel_checked(request_id)
+@@ -79,6 +120,8 @@ class ContinuousBatcher:
+ 
+     def cancel_many(self, request_ids):
+         """Cancel in order after validating every ID. Only input failures are atomic."""
++        if self._submitting:
++            raise RuntimeError("write during group submission")
+         if type(request_ids) is not list and type(request_ids) is not tuple:
+             request_ids = [rid for rid in request_ids]
+         for rid in request_ids:
+@@ -132,6 +175,8 @@ class ContinuousBatcher:
+ 
+     def import_state(self, state):
+         """Validate both queues and staged KV before replacing any live objects."""
++        if self._submitting:
++            raise RuntimeError("write during group submission")
+         from .snapshot import prepare_state, unpack_page
+ 
+         self._check_ownership()
+@@ -209,6 +254,8 @@ class ContinuousBatcher:
+             free -= 1
+ 
+     def tick(self):
++        if self._submitting:
++            raise RuntimeError("write during group submission")
+         self._check_ownership()
+         free = self.engine.config.max_batch_size - len(self.running)
+         if self.chunked_prefill:
+@@ -234,3 +281,66 @@ class ContinuousBatcher:
+             if reason:
+                 self.cancel(key)
+         return events
++
++
++def plan_wave(costs, slots, budget):
++    """Simulate whole-row admission with mandatory head and earliest optimal indices."""
++    kind, integer = type, int
++    if (kind(costs) is not list or kind(slots) is not integer or not 1 <= slots <= 8
++            or kind(budget) is not integer or budget < 0):
++        raise ValueError("invalid planning input")
++    for cost in costs:
++        if kind(cost) is not integer or cost < 0:
++            raise ValueError("invalid token cost")
++    if not costs or costs[0] > budget:
++        return ()
++    n = len(costs)
++    k = min(slots - 1, n - 1)
++    if not k:
++        return (0,)
++    remaining = budget - costs[0]
++    chosen = [0]
++    if not remaining:
++        start = 1
++        for _ in range(k):
++            try:
++                index = costs.index(0, start)
++            except ValueError:
++                break
++            chosen.append(index)
++            start = index + 1
++        return tuple(chosen)
++    for i in range(1, n):
++        if costs[i] <= remaining:
++            chosen.append(i)
++            remaining -= costs[i]
++            if len(chosen) == k + 1:
++                return tuple(chosen)
++
++    remaining = budget - costs[0]
++    chosen = [0]
++    cheapest = []
++    for i in range(1, n):
++        item = (costs[i], i)
++        if len(cheapest) < k or item < cheapest[-1]:
++            insort(cheapest, item)
++            if len(cheapest) > k:
++                cheapest.pop()
++    total = sum(x for x, i in cheapest)
++    while total > remaining:
++        total -= cheapest.pop()[0]
++    # The witness contains the cheapest feasible completion of the current prefix.
++    for i in range(1, n):
++        if not cheapest:
++            break
++        item = (costs[i], i)
++        if item in cheapest:
++            cheapest.remove(item)
++            total -= costs[i]
++        elif costs[i] + total - cheapest[-1][0] <= remaining:
++            total -= cheapest.pop()[0]
++        else:
++            continue
++        remaining -= costs[i]
++        chosen.append(i)
++    return tuple(chosen)
+diff --git a/hybridinfer/core/snapshot.py b/hybridinfer/core/snapshot.py
+index 1699d62..1725e05 100644
+--- a/hybridinfer/core/snapshot.py
++++ b/hybridinfer/core/snapshot.py
+@@ -49,6 +49,65 @@ def unpack_page(data, template):
+     return page
+ 
+ 
++def _stable_pages(encoded):
++    if type(encoded) is list:
++        return encoded
++    if not issubclass(type(encoded), list):
++        raise ValueError("invalid page list")
++    return list.copy(encoded)
++
++
++def load_pages(encoded, pool):
++    """Populate unpublished page slots. Discard this pool on any error."""
++    encoded = _stable_pages(encoded)
++    if len(encoded) > pool.capacity:
++        raise ValueError("invalid page list")
++    if not encoded:
++        return
++    data = pool.data
++    size = data[0].nbytes
++    dtype = data.dtype
++    if (data.device.type != "cpu" or not data.is_contiguous() or not size
++            or dtype not in (torch.float32, torch.float16, torch.bfloat16)):
++        for i, text in enumerate(encoded):
++            if type(text) is not str and type(text) is not bytes:
++                raise ValueError("invalid page type")
++            data[i].copy_(unpack_page(text, data[i]))
++        return
++    if dtype == torch.float32:
++        word, mask = np.uint32, np.uint32(0x7f800000)
++    else:
++        word = np.uint16
++        mask = word(0x7c00 if dtype == torch.float16 else 0x7f80)
++    dst = data.view(torch.uint8).numpy().reshape(pool.capacity, size)
++    reps = []
++    start = 0
++    for i, text in enumerate(encoded):
++        if type(text) is not str and type(text) is not bytes:
++            raise ValueError("invalid page type")
++        count = len(reps)
++        found = False
++        for offset in range(count):
++            pos = (start + offset) % count
++            key, slot = reps[pos]
++            if type(key) is type(text) and key == text:
++                dst[i] = dst[slot]
++                start = pos + 1
++                found = True
++                break
++        if found:
++            continue
++        raw = b64decode(text, validate=True)
++        if len(raw) != size:
++            raise ValueError("corrupt KV page")
++        if (np.frombuffer(raw, dtype=word) & mask).max() == mask:
++            raise ValueError("non-finite KV page")
++        dst[i] = np.frombuffer(raw, dtype=np.uint8)
++        if count < 8:
++            reps.append((text, i))
++            start = count + 1
++
++
+ @torch.inference_mode()
+ def export_state(engine):
+     """Export only referenced pages, including unconsumed anchors."""
+@@ -100,14 +159,12 @@ def prepare_state(engine, state):
+     if type(state["serial"]) is not int or state["serial"] < 0:
+         raise ValueError("invalid request counter")
+     pool = WindowPages(cfg, engine.device, engine.dtype)
+-    if len(state["pages"]) > pool.capacity:
+-        raise ValueError("invalid page count")
+-    for i, data in enumerate(state["pages"]):
+-        pool.data[i].copy_(unpack_page(data, pool.data[i]))
++    page_blobs = _stable_pages(state["pages"])
++    load_pages(page_blobs, pool)
+ 
+     def restore(fields):
+         page, length, token, fresh = fields
+-        if (type(page) is not int or not 0 <= page < len(state["pages"]) or
++        if (type(page) is not int or not 0 <= page < len(page_blobs) or
+                 type(length) is not int or not 1 <= length <= cfg.max_seq_len or
+                 type(token) is not int or not 0 <= token < cfg.vocab_size or
+                 type(fresh) is not bool):
+@@ -131,7 +188,7 @@ def prepare_state(engine, state):
+             raise ValueError("invalid request ID")
+         active[rid] = restore(fields)
+ 
+-    if not all(pool.refs[:len(state["pages"])]):
++    if not all(pool.refs[:len(page_blobs)]):
+         raise ValueError("unreferenced restart page")
+     pool.free = [i for i in pool.free if not pool.refs[i]]
+     engine.synchronize()
+diff --git a/hybridinfer/core/timing.py b/hybridinfer/core/timing.py
+index 04430a9..c3949b9 100644
+--- a/hybridinfer/core/timing.py
++++ b/hybridinfer/core/timing.py
+@@ -1,6 +1,8 @@
+ """Host-side token delivery metrics."""
+ from math import isfinite
+ 
++import numpy as np
++
+ 
+ def round_timing(packets, speculative=None, *, engine=False):
+     """Mean first-to-last delivery time per decode round, excluding prefill.
+@@ -101,3 +103,90 @@ def delivery_stats(deliveries, start, end, tokens):
+                 max_gap_ms=stats[100],
+                 **{f"{name}_p{q}_ms": stats[q] for name in ("token_gap", "itl")
+                    for q in (50, 90, 95, 99)})
++
++
++def batch_gaps(traces):
++    """Pooled within-request token gap p50, p90, p99 and max, in integer ns."""
++    if type(traces) is not list or not traces:
++        raise ValueError("empty or malformed traces")
++    c = None
++    high = 0
++    for row in traces:
++        if type(row) is not list or not row:
++            raise ValueError("empty or malformed row")
++        it = iter(row)
++        first = next(it)
++        if type(first) is not tuple or len(first) != 2:
++            raise ValueError("bad packet")
++        prev, count = first
++        if type(prev) is not int or prev < 0 or type(count) is not int or count <= 0:
++            raise ValueError("bad fields")
++        if c is None:
++            c = count
++        if count < 100:
++            break
++        for pair in it:
++            if type(pair) is not tuple or len(pair) != 2:
++                raise ValueError("bad packet")
++            stamp, count = pair
++            if type(stamp) is not int or stamp < prev:
++                raise ValueError("bad timestamp")
++            if count is not c:
++                if type(count) is not int or count <= 0:
++                    raise ValueError("bad count")
++                if count < 100:
++                    break
++            diff = stamp - prev
++            if diff > high:
++                high = diff
++            prev = stamp
++        else:
++            if prev >= 2**60:
++                raise ValueError("timestamp overflow")
++            continue
++        break
++    else:
++        return 0, 0, 0, high
++
++    positive = []
++    add = positive.append
++    total = -len(traces)
++    for row in traces:
++        if type(row) is not list or not row:
++            raise ValueError("bad row")
++        it = iter(row)
++        first = next(it)
++        if type(first) is not tuple or len(first) != 2:
++            raise ValueError("bad packet")
++        prev, base = first
++        if type(prev) is not int or prev < 0 or type(base) is not int or base <= 0:
++            raise ValueError("bad fields")
++        total += len(row) * base
++        for pair in it:
++            if type(pair) is not tuple or len(pair) != 2:
++                raise ValueError("bad packet")
++            stamp, count = pair
++            if type(stamp) is not int or stamp < prev:
++                raise ValueError("bad timestamp")
++            if count is not base:
++                if type(count) is not int or count <= 0:
++                    raise ValueError("bad count")
++                total += count - base
++            if stamp > prev:
++                add(stamp - prev)
++            prev = stamp
++        if prev >= 2**60:
++            raise ValueError("timestamp overflow")
++    if total == 0:
++        return (None,) * 4
++    m = len(positive)
++    indices = [m - 1 - d * total // 100 for d in (50, 10, 1, 0)]
++    if indices[2] < 0:
++        return 0, 0, 0, max(positive, default=0)
++    if m < 2048:
++        positive.sort()
++        values = positive
++    else:
++        values = np.asarray(positive, dtype=np.int64)
++        values.partition(sorted({i for i in indices if i >= 0}))
++    return tuple(int(values[i]) if i >= 0 else 0 for i in indices)
+diff --git a/tests/test_panel4.py b/tests/test_panel4.py
+new file mode 100644
+index 0000000..dca64ef
+--- /dev/null
++++ b/tests/test_panel4.py
+@@ -0,0 +1,249 @@
++"""Public CPU interfaces introduced by the fourth BenchRSI study."""
++from copy import deepcopy
++from itertools import combinations
++import random
++import unittest
++
++from hybridinfer import ContinuousBatcher, Engine, EngineConfig
++from hybridinfer.core.cache import encode_ids
++
++
++class ServingPolicies(unittest.TestCase):
++    def make_engine(self, **kwargs):
++        e = Engine(EngineConfig(**kwargs), packed_decode=True)
++        self.addCleanup(e.close)
++        return e
++
++    def test_invalidate_retains_active_cursor_and_surviving_lru(self):
++        for reverse in (False, True):
++            e = self.make_engine(prefix_capacity=5)
++            for k in ([2], [2, 3], [2, 4], [7], [8]):
++                e.prime(k)
++            e.admit([[2, 3]], ["a"])
++            a, b, c = (encode_ids(x, e.config) for x in ([2], [7], [8]))
++            for key in ([b, c, b] if reverse else [c, b, c]):
++                e.prefixes.match(key)
++            state = e.export_state()
++            expected = e.decode(1024)
++            e.import_state(state)
++            for wrong in ([a, b""], [a, b"x"], [a, bytearray(a)], (a,)):
++                with self.assertRaises(ValueError):
++                    e.prefixes.invalidate(wrong)
++                self.assertEqual(state, e.export_state())
++            keys = [k for k in e.prefixes.entries if k.startswith(a)]
++            removed = e.prefixes.invalidate([a, a, encode_ids([2, 4], e.config)])
++            self.assertEqual(removed, keys)
++            self.assertEqual(e.prefixes.invalidate([a]), [])
++            self.assertTrue(e.health())
++            e.import_state(e.export_state())
++            for n in range(10, 14):
++                e.prime([n])
++            self.assertNotIn(c if reverse else b, e.prefixes.entries)
++            self.assertEqual(e.decode(1024), expected)
++            self.assertTrue(e.health())
++
++    def test_invalidate_probe_collisions_and_mixed_lengths(self):
++        e = self.make_engine(prefix_capacity=20)
++        for i in range(16):
++            e.prime([7, i // 2, i % 2, 3])
++        roots = [encode_ids([7, i, 0], e.config) for i in range(8)]
++        before = list(e.prefixes.entries)
++        self.assertEqual(e.prefixes.invalidate(roots), before[::2])
++        self.assertEqual(list(e.prefixes.entries), before[1::2])
++        self.assertEqual(e.prefixes.invalidate(roots + [encode_ids([7], e.config)]), before[1::2])
++        self.assertTrue(e.health())
++
++    def test_invalidate_reads_same_roots_it_validates(self):
++        class Shifted(list):
++            def __getitem__(self, i):
++                return b""
++
++        e = self.make_engine()
++        e.prime([7])
++        e.prime([8])
++        key = encode_ids([7], e.config)
++        self.assertEqual(e.prefixes.invalidate(Shifted([key])), [key])
++        self.assertEqual(list(e.prefixes.entries), [encode_ids([8], e.config)])
++
++    def test_submit_group_rollback_and_mutable_input(self):
++        for chunk in (False, True):
++            q = ContinuousBatcher(self.make_engine(prefill_chunk=4), chunked_prefill=chunk)
++            control = ContinuousBatcher(self.make_engine(prefill_chunk=4), chunked_prefill=chunk)
++            q.submit(1, [5] * 17, 1024)
++            q.tick()
++            before = q.export_state()
++            control.import_state(before)
++
++            def bad():
++                yield (2, [5], 1024, None)
++                yield (3, [6], 1024, None)
++                raise RuntimeError("last row")
++
++            def nested():
++                yield (2, [5], 1024, None)
++                q.submit_group([])
++
++            for it in (bad(), nested()):
++                with self.assertRaises(RuntimeError):
++                    q.submit_group(it)
++                self.assertEqual(q.export_state(), before)
++            for row in ((1, [2], 1024, None), (3, [True], 1024, None),
++                        (3, [2], False, None), (3, [2], 1024, 256)):
++                with self.assertRaises((ValueError, TypeError)):
++                    q.submit_group([(2, [2], 1024, None), row])
++                self.assertEqual(q.export_state(), before)
++
++            def stream():
++                x = [3]
++                yield (2, x, 1024, None)
++                x.append(4)
++                yield ("2", x, 1024, None)
++                x.clear()
++
++            q.submit_group(stream())
++            control.submit(2, [3], 1024)
++            control.submit("2", [3, 4], 1024)
++            x = [6, 8]
++            q.submit_group([(i, x, 1024, None) for i in (4, 5)])
++            for i in (4, 5):
++                control.submit(i, x, 1024)
++            x.clear()
++            self.assertEqual(q.export_state(), control.export_state())
++            q.import_state(q.export_state())
++            for _ in range(10):
++                self.assertEqual(q.tick(), control.tick())
++            self.assertTrue(q.engine.health())
++
++    def test_group_iterator_cannot_write_through_scheduler(self):
++        q = ContinuousBatcher(self.make_engine())
++        q.submit(3, [3], 1024)
++        q.tick()
++        state = q.export_state()
++        for write in (lambda: q.submit(4, [3], 1024), lambda: q.cancel(3),
++                      lambda: q.cancel_many([3]), q.tick, lambda: q.import_state(state)):
++            def rows():
++                yield (4, [4], 1024, None)
++                write()
++            with self.assertRaisesRegex(RuntimeError, "write during"):
++                q.submit_group(rows())
++            self.assertEqual(q.export_state(), state)
++        q.submit_group([(4, [4], 1024, None)])
++        self.assertIn(4, q.pending)
++
++    def test_restore_repeated_pages_and_last_failure(self):
++        import torch
++        from hybridinfer.core.snapshot import load_pages, pack_page
++        from hybridinfer.core.cache import WindowPages
++
++        e = self.make_engine()
++        for dtype in (torch.float16, torch.bfloat16, torch.float32, torch.float64):
++            pages = WindowPages(e.config, torch.device("cpu"), dtype)
++            a, b = [pack_page(pages.data[0] + i) for i in (1, 2)]
++            load_pages([a, a, b, b, a.encode()], pages)
++            pages.data[0].zero_()
++            for slot, val in enumerate((0, 1, 2, 2, 1, 0)):
++                self.assertTrue((pages.data[slot] == val).all())
++            bad = pack_page(pages.data[0] + float("inf"))
++            for last in (bad, False, "!", a[:-4], a + "!", bytearray(a.encode())):
++                with self.assertRaises(ValueError):
++                    load_pages([a, b, last], pages)
++            self.assertFalse(any(pages.refs))
++        q = ContinuousBatcher(e, chunked_prefill=True)
++        q.submit(1, [3, 4], 1024)
++        q.tick()
++        original = q.export_state()
++        expected = q.tick()
++        q.import_state(original)
++        current = e.pages
++        invalid = deepcopy(original)
++        invalid["engine"]["pages"][-1] = "!"
++        with self.assertRaises(ValueError):
++            q.import_state(invalid)
++        self.assertIs(e.pages, current)
++        self.assertEqual(q.export_state(), original)
++        self.assertEqual(q.tick(), expected)
++        q.import_state(original)
++        self.assertEqual(q.tick(), expected)
++        self.assertTrue(e.health())
++
++    def test_page_exact_type_and_capacity(self):
++        import torch
++        from hybridinfer.core.snapshot import load_pages, pack_page
++        from hybridinfer.core.cache import WindowPages
++
++        class Pretend(type):
++            def __eq__(cls, other):
++                return True
++
++        class Bad(bytes, metaclass=Pretend):
++            pass
++
++        class Hidden(list):
++            def __len__(self):
++                return 0
++
++        e = self.make_engine()
++        for dtype in (torch.float32, torch.float64):
++            pool = WindowPages(e.config, torch.device("cpu"), dtype)
++            x = pack_page(pool.data[0])
++            self.assertIsNone(load_pages([], pool))
++            for pages in ([Bad(x.encode())], Hidden([x] * (pool.capacity + 1))):
++                with self.assertRaises(ValueError):
++                    load_pages(pages, pool)
++
++    def test_packet_contract_and_precision(self):
++        from hybridinfer.core.timing import batch_gaps
++
++        self.assertEqual(batch_gaps([[(100, 1)], [(0, 1)]]), (None,) * 4)
++        self.assertEqual(batch_gaps([[(100, 2)], [(0, 1)]]), (0,) * 4)
++        for n, p99 in ((98, 7), (99, 0)):
++            traces = [[(4, n), (4, 1), (11, 1)], [(0, 1)]]
++            self.assertEqual(batch_gaps(traces), (0, 0, p99, 7))
++        for n in (99, 100, 101, 10**400):
++            self.assertEqual(batch_gaps([[(0, n), (2**60 - 1, 2)]]), (0, 0, 0, 2**60 - 1))
++        for bad in ((0, True), (2**60, 128), (0, 0), (-1, 128), [1, 128]):
++            with self.assertRaises(ValueError):
++                batch_gaps([[(0, 128), (0, 128), bad]])
++        self.assertEqual(batch_gaps([[(0, 128), (7, 128)]]), (0, 0, 0, 7))
++
++    def test_gaps_match_token_expansion_in_one_request_at_a_time(self):
++        from hybridinfer.core.timing import batch_gaps
++
++        rng = random.Random(438)
++        for n in [10, 256, 1024, 2048, 4096]:
++            rows, gaps = [], []
++            for _ in range(3):
++                row, delivered, t = [], [], 0
++                for _ in range(n):
++                    t += rng.choice((0, 1, 3, 12))
++                    k = rng.randint(1, 4)
++                    delivered.extend([t] * k)
++                    row.append((t, k))
++                gaps.extend(b - a for a, b in zip(delivered, delivered[1:]))
++                rows.append(row)
++            gaps.sort()
++            self.assertEqual(batch_gaps(rows), tuple(
++                gaps[(p * len(gaps) - 1) // 100] for p in (50, 90, 99, 100)))
++
++    def test_wave_order_against_exhaustive_subsets(self):
++        from hybridinfer.core.scheduler import plan_wave
++
++        rng = random.Random(773)
++        for _ in range(800):
++            slots = rng.randrange(1, 9)
++            budget = rng.randrange(20)
++            costs = [rng.randrange(7) for _ in range(rng.randrange(1, 12))]
++            valid = [(0, *tail) for k in range(min(slots, len(costs)))
++                     for tail in combinations(range(1, len(costs)), k)
++                     if costs[0] + sum(costs[j] for j in tail) <= budget]
++            want = min(valid, key=lambda v: (-len(v), v), default=())
++            before = costs.copy()
++            self.assertEqual(plan_wave(costs, slots, budget), want)
++            self.assertEqual(costs, before)
++        self.assertEqual(plan_wave([1, 5, 3, 2, 0], 4, 6), (0, 2, 3, 4))
++        self.assertEqual(plan_wave([1, 5] + [2] * 4094, 8, 6), (0, 2, 3))
++        self.assertEqual(plan_wave([2, 0, 0], 3, 2), (0, 1, 2))
++        self.assertEqual(plan_wave([3, 0, 0], 3, 2), ())
++        for args in (([9, True], 1, 2), ([0, 1, False], 1, 2), ([], True, 4), ([], 1, -1)):
++            with self.assertRaises(ValueError):
++                plan_wave(*args)

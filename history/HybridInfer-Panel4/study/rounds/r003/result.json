@@ -1,0 +1,46 @@
+{
+  "outcome": "uncertain",
+  "stats": {
+    "winner": "uncertain",
+    "noise_screen": "tie",
+    "ci": [
+      -0.057472758857463044,
+      0.07684709053000373
+    ],
+    "margin": 0.21614707445999437,
+    "noise": 0.21614707445999437,
+    "values": {
+      "A": 351.89322916666663,
+      "B": 353.0763541666667
+    },
+    "n": 24
+  },
+  "brier": null,
+  "correct_choice": null,
+  "regret": null,
+  "coverage": {
+    "A": true,
+    "B": true
+  },
+  "preferred": "tie",
+  "measured": "uncertain",
+  "scope": "cpu",
+  "family": "load",
+  "versions": {
+    "guide": "5edccf180a1f7141a389dd0328c8a2fc8720b4b6379fd224018d350bd41d470e",
+    "reviewer": "abb35e0f034ced2999659083f7713bb12ba48b7600be97645683aee9a28a2de3"
+  },
+  "evidence": {
+    "measurement.json": "d5c26388c8bb89c4a5ce244bf5c85805c13dc08cf1444fcfdff8dbd3d575d35b",
+    "receipt.json": "562670e72d4397b09926938de80e3f7c6296fef0264f1b13cfbf222e311f0c98",
+    "runner.json": "5929f660249d5b60d70f56493ad969d06a0b1adfc2e841604262252ef53dec38",
+    "source-log.json": "96b40e1fd73649dce27aaacbe5c80b64f04fc2448c27ad3ab3304faed0806d3b"
+  },
+  "authorization": "2fd0a46517d874a21e99334a9b066a151b88bce411802664e0176856b77365c3",
+  "scorer": "79fe758ab794127e445092a21ac8fecb4dc195144883e490e0165d08250961d7",
+  "advice": [
+    "evidence: 不能把噪声范围当成等价范围，优先改善测量精度",
+    "evidence: 缺少可判配对，保持未定，不给评审员记正确",
+    "transfer: 不能作为新设备的发布证据"
+  ]
+}
