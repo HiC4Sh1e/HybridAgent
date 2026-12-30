@@ -82,7 +82,7 @@ caption{font-weight:600;text-align:left;padding-bottom:8px}
 <p>2026-12-30  ·  HybridInfer 单所有者 CPU 执行路径  ·  5 轮到限停止</p>
 <p><a href="#evidence" rel="noopener noreferrer">逐题查看原稿、双读评分和逐档预测</a> · <a href="../README.md" target="_blank" rel="noopener noreferrer">复验说明</a> · <a href="../plan.md" target="_blank" rel="noopener noreferrer">预登记</a> · <a href="../branch.patch" target="_blank" rel="noopener noreferrer">实验分支补丁</a></p>
 <h2 id="section-6">结论与决策</h2>
-<p><strong>保留默认 M0 + J0。</strong> 修订追问 M2 在十个预设风险点上覆盖 7 个，旧追问 M1 覆盖 5 个，无追问 M0 覆盖 6 个。M2 的六项总分和 M0 同为 25/30。M2 能引出具体反例，但有时挤掉失败后重试。仅凭这五题无法证明每个场景都应追加追问。</p>
+<p><strong>本轮沿用 M0 + J0 作为历史对照。</strong> 本轮开始后远端主线并入了 74 题 ITL 版。新实验默认继续使用该版本及 J0-ITL。本报告评估的是原有 70 题组合，未评价新增 ITL 题目的引导效果。 修订追问 M2 在十个预设风险点上覆盖 7 个，旧追问 M1 覆盖 5 个，无追问 M0 覆盖 6 个。M2 的六项总分和 M0 同为 25/30。M2 能引出具体反例，但有时挤掉失败后重试。仅凭这五题无法证明每个场景都应追加追问。</p>
 <p><strong>J3 更适合继续验证风险推演，暂不升级为唯一性能裁判。</strong> 对两案相对差的平均绝对误差从 J2 的 2.25 个百分点降至 2.16 个百分点。单案绝对耗时预测误差中位数从 11.07% 升至 11.94%。三版都答对所有独立算量题，实际速度判断仍受单价、输入分布、计时漂移和阈值分母影响。</p>
 <p>最有价值的发现来自 J3 提出的回退反例。常规四档下两种有界规划器都走相同的快速路径。强制触发回退后，4,096 行的小表交换只需 425.4 μs，后缀表需要 1,916.3 μs，前者节省 77.53%。这项补测支持在独立实验分支保留小表方案。正式成绩仍为未定。</p>
 <p><strong>交付范围。</strong> 本轮在本地 HybridInfer 的 <code>bench/panel3-cpu-serving</code> 实验分支新增 5 个提交，基点 <code>98e1ef0</code>，终点 <code>3be08b8</code>。全量回归 285 项中 282 项通过，1 项要求已分配的 NPU，2 项要求可选 Triton 解释器，合计跳过 3 项。未合并 HybridInfer 主线。HybridAgent 保存可运行子集、增量补丁、评审原稿、原始观测、校准工具和待验技能。没有测量 NPU 算子、端到端 TTFT、TPOT、轮次 ITL 或服务吞吐。</p>
@@ -206,7 +206,7 @@ caption{font-weight:600;text-align:left;padding-bottom:8px}
 <li><strong>评测集与专家引导 M3。</strong> 保留 70 道原题和触发项编号。五个追问在当前入口保留单因素对照、合法重试及继续交付。撤回任务追问拒绝后活跃所有权，成组任务追问迭代期间另一个写入口，恢复任务追问异码与独立修改，统计任务追问同刻与超大计数，准入任务追问回退路径和最早可行解。只深入最能推翻当前方案的一项。触发仍由主持者按实际场景声明。</li>
 <li><strong>评审员 J4。</strong> 加入公共项与独有项的成本账、对称优势双向临界点、同时段公共原语、快路失效与容量边界检查。评审员需区分绝对量级、相对差、故障链和置信度。建议在下轮对每份预测单独检查可能改变排序的边界，避免出现盲读满分但阈值口径错误。</li>
 <li><strong>BenchRSI 复验方法。</strong> 保留原三方实施许可与五轮停止规则。新增材料重建、映射校验、双人盲核、计数题与真实耗时分开核算、同窗原语及跨题敏感性脚本。与历史版本共存，通过导出参数选择。J4 和 M3 只完成工具与导出验证，没有在新一轮独立设计任务上证明领先。</li>
-<li><strong>后续准入条件。</strong> 保留 M0/J0 默认组和 M2/J3 复验组。新题事先登记一个普遍工作负载和一个合法的分歧路径，单列回退概率、峰值与逐档退化。只采用计时前可得信息评估正式预测。按任务报告样本量，增加独立题目和可判输赢的样本。接近或共同受限都可接受。需要设备特性时另开真实硬件测试。</li>
+<li><strong>后续准入条件。</strong> 保留 M0/J0 历史对照组和 M2/J3 复验组。新题事先登记一个普遍工作负载和一个合法的分歧路径，单列回退概率、峰值与逐档退化。只采用计时前可得信息评估正式预测。按任务报告样本量，增加独立题目和可判输赢的样本。接近或共同受限都可接受。需要设备特性时另开真实硬件测试。</li>
 </ul>
 <p><a href="../commits.txt" target="_blank" rel="noopener noreferrer">实验分支提交清单</a> · <a href="../integrated.zip" target="_blank" rel="noopener noreferrer">集成模块快照</a> · <a href="../next/ascend-design-review/references/ledger.md" target="_blank" rel="noopener noreferrer">J4 说明</a> · <a href="../../../EVOLUTION.md" target="_blank" rel="noopener noreferrer">版本与导出</a></p>
 <section id="evidence"><h2>逐题案卷</h2>

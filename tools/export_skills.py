@@ -15,12 +15,23 @@ REVIEWERS = {"J0": ROOT / "skills" / REVIEW, "J1": PANEL / "previous",
              "J4": PANEL.parent / "HybridInfer-Panel4" / "next" / REVIEW}
 SIGNALS = ("row_change", "prefix_fork", "delivery", "variable_shape", "restore")
 
+# Preserve the published reviewer IDs while switching the installed skills to ITL.
+DEFAULT_REVIEWER = "J0-ITL"
+REVIEWERS[DEFAULT_REVIEWER] = REVIEWERS["J0"]
+REVIEWERS["J0"] = PANEL / "skills" / REVIEW
+OVERLAYS = {name + "-ITL": REVIEWERS[name] for name in ("J3", "J4") if name in REVIEWERS}
+REVIEWERS.update(OVERLAYS)
 
-def export(target, method="new", reviewer="J0", signals=(), refined=False, challenge=False):
+
+def export(target, method=None, reviewer=DEFAULT_REVIEWER, signals=(), refined=False, challenge=False):
+    # Frozen Panel 4 scripts explicitly requested J3 without a method. Rebuild
+    # the entire original bundle, including the archived host documentation.
+    if method is None:
+        method = "baseline" if reviewer == "J3" else "new"
     target = Path(target).resolve()
     if target.exists():
         raise FileExistsError(f"Choose a new directory: {target}")
-    if method not in ("old", "new") or reviewer not in REVIEWERS or set(signals) - set(SIGNALS):
+    if method not in ("old", "baseline", "new") or reviewer not in REVIEWERS or set(signals) - set(SIGNALS):
         raise ValueError("Unknown skill version or signal")
     if challenge and (refined or not signals):
         raise ValueError("--challenge needs signals and cannot be combined with --refined")
@@ -34,11 +45,23 @@ def export(target, method="new", reviewer="J0", signals=(), refined=False, chall
         from followup import apply
     finally:
         sys.path.pop(0)
-    source = (PANEL / "old" if method == "old" else ROOT / "skills") / EXPERT
+    source = {"old": PANEL / "old", "baseline": PANEL / "skills", "new": ROOT / "skills"}[method] / EXPERT
+    host = PANEL / "skills" if method == "baseline" else ROOT / "skills"
     target.mkdir(parents=True, exist_ok=False)
-    for name, src in ((EXPERT, source), (RSI, ROOT / "skills" / RSI),
+    for name, src in ((EXPERT, source), (RSI, host / RSI),
                       (REVIEW, REVIEWERS[reviewer])):
         shutil.copytree(src, target / name, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    if reviewer in OVERLAYS:
+        current = REVIEWERS["J0-ITL"]
+        note = (current / "SKILL.md").read_text(encoding="utf-8")
+        section = note[note.index("## 解码的三项独立判断"):note.index("## 量级与共同盲区")]
+        guide = target / REVIEW / "SKILL.md"
+        original = guide.read_text(encoding="utf-8")
+        if "## 量级与共同盲区" not in original:
+            raise ValueError(f"Missing {reviewer} review section")
+        guide.write_text(original.replace("## 量级与共同盲区", section + "## 量级与共同盲区"),
+                         encoding="utf-8", newline="\n")
+        shutil.copyfile(current / "references/itl.md", target / REVIEW / "references/itl.md")
     if challenge:
         src = REVIEWERS['J4'].parent / "trigger.json"
         rules = json.loads(src.read_text(encoding="utf-8"))
@@ -55,8 +78,9 @@ def export(target, method="new", reviewer="J0", signals=(), refined=False, chall
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("target", type=Path)
-    parser.add_argument("--method", choices=("old", "new"), default="new")
-    parser.add_argument("--reviewer", choices=REVIEWERS, default="J0")
+    parser.add_argument("--method", choices=("old", "baseline", "new"), default="new",
+                        help="Default new. Use baseline for frozen Panel 3/4 materials")
+    parser.add_argument("--reviewer", choices=REVIEWERS, default=DEFAULT_REVIEWER)
     parser.add_argument("--signals", nargs="+", choices=SIGNALS, default=[])
     parser.add_argument("--refined", action="store_true", help="Use Panel 4 revised follow-ups")
     parser.add_argument("--challenge", action="store_true", help="Use Panel 4 follow-up candidates for future studies")

@@ -48,4 +48,4 @@ py -3.10 -B fallback.py
 
 ## 下一次实验
 
-从仓库根目录运行 `python -B tools/export_skills.py scratch/p4 --reviewer J3 --signals delivery --refined` 可复现本轮交付追问。运行 `python -B tools/export_skills.py scratch/p5 --reviewer J4 --signals delivery --challenge` 可导出下一版。复测时分别交换一个因素，另预登记正常负载和必须回退的合法输入。新信号按业务场景选取，不向专家发布答案或解盲材料。
+从仓库根目录运行 `python -B tools/export_skills.py scratch/p4 --method baseline --reviewer J3 --signals delivery --refined` 可复现本轮交付追问。运行 `python -B tools/export_skills.py scratch/p5 --method baseline --reviewer J4 --signals delivery --challenge` 可导出下一版。复测时分别交换一个因素，另预登记正常负载和必须回退的合法输入。新信号按业务场景选取，不向专家发布答案或解盲材料。

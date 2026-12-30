@@ -1,10 +1,14 @@
 # BenchRSI 版本沿革
 
+这是从当时交付的归档依次导入的 Git 历史。标签标识可复核的材料快照，提交时间是本次归档时间。每个标签根目录的 skills 保存当时的组合。旧阶段的提案和候选会一起归档，不能从提交顺序推断正式发布资格。
+
 ## 2026-12-30 · benchrsi-panel4
 
-完成[第四阶段五轮实验](history/HybridInfer-Panel4/report/REPORT.md)。首次将同机公开原语、每案四档预测、独立算量题和配对实测并列。受控实现暴露了列表子类、写入口重入和类型判等风险，修复保留在独立 CPU 实验分支。保留 M0、J0 默认值，开放 M2 与 J3 复验及 M3 与 J4 候选导出。对照预测、补充消融和只有快路失败时才出现的成本分别归档。
+完成[第四阶段五轮实验](history/HybridInfer-Panel4/report/REPORT.md)。首次将同机公开原语、每案四档预测、独立算量题和配对实测并列。受控实现暴露了列表子类、写入口重入和类型判等风险，修复保留在独立 CPU 实验分支。实验复验保留 M0、J0 历史基线，新实验继续默认采用 ITL 版，开放 M2 与 J3 复验及 M3 与 J4 候选导出。对照预测、补充消融和只有快路失败时才出现的成本分别归档。
 
-这是从当时交付的归档依次导入的 Git 历史。标签标识可复核的材料快照，提交时间是本次归档时间。每个标签根目录的 skills 保存当时的组合。旧阶段的提案和候选会一起归档，不能从提交顺序推断正式发布资格。
+## ITL 独立优化目标
+
+从 c95fbf9 增加 R13 至 R16，原 70 题逐项保留。新增每轮必答 R13、R14，以及逐轮证据复算、J0-ITL 和可选的 J3-ITL 与 J4-ITL。默认导出使用更新后的专家与 J0-ITL。历史版本通过 `--method baseline --reviewer J0` 复原历史三件套，历史主持脚本仍使用归档目录。参见[引导验证协议](skills/ascend-bench-rsi/references/itl-study.md)。未用构造测试判定技能效果。
 
 ## 可复核的阶段
 
@@ -20,16 +24,16 @@
 
 ## 版本对应
 
-- [v1.1 原题](skills/ascend-serving-eval/references/questions.json) 是默认题库。历史候选包括 [r01 联合版](history/BenchRSI/versions/joint)、[r02 联合版](history/BenchRSI-r02/versions/joint)、[先导候选](history/BenchRSI-Design/candidates/expert) 和 [第一、二阶段共用版](history/HybridInfer-Panel2/skills)。各自相对 v1.1 的题面变化为 12、8、3、5 道。
-- 搭配原题时，[旧专家方法](history/HybridInfer-Panel3/old/ascend-serving-eval/SKILL.md) 与 [新专家方法](skills/ascend-serving-eval/SKILL.md) 对应 O0、M0。按已声明的场景追加 [第三阶段实际追问](history/HybridInfer-Panel3/trigger.json) 得到 O1、M1。P 表示完全无技能的基础专家，不能用旧专家方法代替。
-- [J0](skills/ascend-design-review) 为默认评审。[J1](history/HybridInfer-Panel3/previous) 是上阶段候选，[J2](history/HybridInfer-Panel3/challenger) 加强成本与故障链复核。[J3](history/HybridInfer-Panel3/next/ascend-design-review) 与 [收窄后的追问](history/HybridInfer-Panel3/next/trigger.json) 在第四阶段用五个新任务验证。M3 和 J4 为待验版本。
+- [v1.1 原题](history/HybridInfer-Panel3/skills/ascend-serving-eval/references/questions.json) 是第三阶段默认题库。历史候选包括 [r01 联合版](history/BenchRSI/versions/joint)、[r02 联合版](history/BenchRSI-r02/versions/joint)、[先导候选](history/BenchRSI-Design/candidates/expert) 和 [第一、二阶段共用版](history/HybridInfer-Panel2/skills)。各自相对 v1.1 的题面变化为 12、8、3、5 道。
+- 搭配原题时，[旧专家方法](history/HybridInfer-Panel3/old/ascend-serving-eval/SKILL.md) 与 [新专家方法](history/HybridInfer-Panel3/skills/ascend-serving-eval/SKILL.md) 对应 O0、M0。按已声明的场景追加 [第三阶段实际追问](history/HybridInfer-Panel3/trigger.json) 得到 O1、M1。P 表示完全无技能的基础专家，不能用旧专家方法代替。
+- [J0](history/HybridInfer-Panel3/skills/ascend-design-review) 为第三阶段默认评审。[J1](history/HybridInfer-Panel3/previous) 是上阶段候选，[J2](history/HybridInfer-Panel3/challenger) 加强成本与故障链复核。[J3](history/HybridInfer-Panel3/next/ascend-design-review) 与 [收窄后的追问](history/HybridInfer-Panel3/next/trigger.json) 已在第四阶段验证。M3 和 J4 为待验版本。
 - [旧维护协议](history/BenchRSI/ascend-bench-rsi) 与 [三方 RSI](skills/ascend-bench-rsi) 有不同的输入、授权和统计口径。原始历史实验必须使用对应目录中的控制脚本复核。
 
-第三阶段五题的双人评分中，M0 得 25.5/30，M1 得 23/30。J2 提出了更多可验证的风险链，但仅两轮有明确的配对性能结果，概率预测未优于 J0。因而默认仍采用 M0 + J0，不能从这五题推断对其他模型与硬件的普遍排序。
+第三阶段五题的双人评分中，M0 得 25.5/30，M1 得 23/30。J2 提出了更多可验证的风险链，但仅两轮有明确的配对性能结果，概率预测未优于 J0。因而第三阶段默认采用 M0 + J0，不能从这五题推断对其他模型与硬件的普遍排序。
 
 ## 追问路由
 
-工具 [export_skills.py](tools/export_skills.py) 在发卷之前接受任务方声明的事实。不传条件则保持原 70 题和方法不变。可重复传递多个不同条件，重复值只追加一次。
+工具 [export_skills.py](tools/export_skills.py) 在发卷之前接受任务方声明的事实。不传条件则保持所选题库和方法不变。可重复传递多个不同条件，重复值只追加一次。
 
 | 负载事实 | --signals 选项 | 关联原题 |
 |---|---|---|
@@ -48,4 +52,4 @@ git diff benchrsi-design benchrsi-panel3 -- skills
 git show benchrsi-panel2:skills/ascend-design-review/references/calibration.md
 ```
 
-[独立包](packages) 中 BenchRSI-baseline.zip 是当前默认三件套。ascend-bench-rsi-skill.zip 对应早期五组协议，Ascend-Panel-Skills.zip 对应三方先导，HybridInfer-Panel-Skills.zip 是第一阶段候选，HybridInfer-Panel3-Skills.zip 同时包含基线、对照、待验稿和生成器。只有各自的技能子目录适合交给相应角色。
+[独立包](packages) 中 BenchRSI-ITL.zip 是默认三件套，BenchRSI-baseline.zip 是第三阶段基线。ascend-bench-rsi-skill.zip 对应早期五组协议，Ascend-Panel-Skills.zip 对应三方先导，HybridInfer-Panel-Skills.zip 是第一阶段候选，HybridInfer-Panel3-Skills.zip 同时包含基线、对照、待验稿和生成器。只有各自的技能子目录适合交给相应角色。
