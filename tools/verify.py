@@ -56,18 +56,21 @@ def provenance():
     fourth = read(PROVENANCE / "HybridInfer-Panel4.json")
     require(files(HISTORY / "HybridInfer-Panel4") == fourth, "Panel 4 file inventory")
     print("Verified Panel 4 files:", len(fourth))
+    fifth = read(PROVENANCE / "HybridInfer-Panel5.json")
+    require(files(HISTORY / "HybridInfer-Panel5") == fifth, "Panel 5 file inventory")
+    print("Verified Panel 5 files:", len(fifth))
 
 
 def run(cwd, script, *args):
-    env = {**os.environ, "PYTHONPATH": str((PANEL if cwd.name == "HybridInfer-Panel4" else cwd) / "HybridRSI"), "PYTHONUTF8": "1"}
+    env = {**os.environ, "PYTHONPATH": str((PANEL if cwd.name in ("HybridInfer-Panel4", "HybridInfer-Panel5") else cwd) / "HybridRSI"), "PYTHONUTF8": "1"}
     cmd = [sys.executable, "-B", str(script), *map(str, args)]
     return subprocess.check_output(cmd, cwd=cwd, env=env, encoding="utf-8")
 
 
 def panels():
-    for name in ("HybridInfer-Panel", "HybridInfer-Panel2", "HybridInfer-Panel3", "HybridInfer-Panel4"):
+    for name in ("HybridInfer-Panel", "HybridInfer-Panel2", "HybridInfer-Panel3", "HybridInfer-Panel4", "HybridInfer-Panel5"):
         root = HISTORY / name
-        runtime = SKILLS if name == "HybridInfer-Panel4" else root / "skills"
+        runtime = SKILLS if name in ("HybridInfer-Panel4", "HybridInfer-Panel5") else root / "skills"
         status = json.loads(run(root, runtime / RSI / "scripts/panel.py", "status", "study"))
         require(status["rounds"] == 5 and not status["pending"], name)
         print(name, status["rounds"], status["state"])
@@ -112,6 +115,18 @@ def skills():
         guide = work / "p4-itl" / EXPERT
         require("## R14 " in run(ROOT, guide / "scripts/bench.py", "ask", "--required"), "ITL preserved")
         require((work / "p4-itl" / REVIEW / "scripts/cost.py").is_file(), "J4 ledger preserved")
+        export(work / "p5", method="baseline", reviewer="J5", signals=["restore"], recheck=True)
+        p5 = PANEL.parent / "HybridInfer-Panel5"
+        require(read(p5 / "next/trigger.json")["restore"]["ask"] in
+                (work / "p5" / EXPERT / "SKILL.md").read_text(encoding="utf8"), "M4 export")
+        require((work / "p5" / REVIEW / "scripts/window.py").is_file(), "J5 cost transfer")
+        for bad in (dict(), dict(signals=["restore"], refined=True),
+                    dict(signals=["delivery"], challenge=True)):
+            try:
+                export(work / "bad", recheck=True, **bad)
+            except ValueError:
+                continue
+            raise AssertionError(bad)
         export(work / "base")
         require(files(work / "base") == files(SKILLS), "default export")
         run(ROOT, ROOT / "tools/export_skills.py", work / "cli")

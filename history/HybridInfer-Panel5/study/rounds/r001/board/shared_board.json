@@ -1,0 +1,53 @@
+{
+  "pid": 25296,
+  "deadline": 1798627118.6425629,
+  "backend": "proposal-review",
+  "revision": 1,
+  "head": "incumbent",
+  "rejected": 0,
+  "rounds": 1,
+  "stage": "finished",
+  "heartbeat": 1798620548.3231351,
+  "progress_at": 1798620548.3231351,
+  "options": [
+    "panel"
+  ],
+  "reply_by": 1798627118.6425629,
+  "plan_digest": "55647ee63d92e80fef1506fe27f83f9dbb3affc6aecd4e7ebe2d400e514e031f",
+  "scenarios": [
+    "roots"
+  ],
+  "target": "op_us",
+  "request": {
+    "id": "6871eafd23154145b4ebd9c06648469d",
+    "op": "try",
+    "revision": 1,
+    "candidate": "panel",
+    "why": "预先封存成本与反例，正确性先验，逐档复算"
+  },
+  "collected": 2,
+  "total": 2,
+  "last": {
+    "guidance": {
+      "state": "close",
+      "acceptable": true,
+      "design_close": true,
+      "gain_observed": false,
+      "improvement_claim": false,
+      "model_limit": "unproven",
+      "next_step": "接受接近，保留低成本路径，检查共同盲区后停止该题追优"
+    },
+    "preferred": "tie",
+    "measured": "tie",
+    "outcome": "tie",
+    "advice": [
+      "expert: 接受已验证的接近结果，检查共同盲区，不为分出胜负改题",
+      "transfer: 不能作为新设备的发布证据"
+    ],
+    "result": "c8353216f98f7b17756e5089359bc421aeb33741d0b262ee64f50d312e3b6e2e"
+  },
+  "accepted": true,
+  "advice": "review evidence",
+  "refresh": true,
+  "adopted": false
+}

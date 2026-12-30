@@ -1,0 +1,15 @@
+{
+  "metric": "tpot_ms",
+  "unit": "ms/token",
+  "direction": "min",
+  "scope": "npu",
+  "family": "decode-latency",
+  "control": "isolated",
+  "contract": "填写模型、版本、卡型、目标、负载、时钟和质检合同",
+  "min_pairs": 12,
+  "margin": 0.03,
+  "model": "same-session-default",
+  "budget": "10次工具、6分钟、3000字符。软预算。",
+  "policy": {},
+  "allow": []
+}

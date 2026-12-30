@@ -1,0 +1,18 @@
+{
+  "authorization": "586bef0d17374f6eafbccdca5e62e452b3d12ff4958c4d036377e627f364b94f",
+  "contract_hash": "e07912673b4a8aba9347a2f0db9c8cbdc4239daa2e335704ee649a453d77fc6a",
+  "implementation": {
+    "A/objective.json": "5385ca9cabc104b413d106d91c4c03cc1915d44c7edad0f784de95d92cdb417b",
+    "A/price.json": "5cd5c7b321e849e2eafd8c5f28278d93653b9b534ca3dea83be6d97ce7f800a5",
+    "A/proposal.json": "5028d4b9c152b1c5e8d4814cbb3d940745e281ef3275da138482dccc200013ab",
+    "A/route.json": "371e4cf3548aa04f2e50251d16d61c448fb6562dc65a04693e12391364f22efe",
+    "A/scheduler.py": "8373fef0a118d608101ba9dbde6ecbcc251480f51b2eb56d4fe1403cabf461d7",
+    "A/task.md": "6ea4a99343c74e5de9d4c0f4a4a6777dc6dff57cd19b94181428a49d7a28ab74",
+    "B/objective.json": "5385ca9cabc104b413d106d91c4c03cc1915d44c7edad0f784de95d92cdb417b",
+    "B/price.json": "5cd5c7b321e849e2eafd8c5f28278d93653b9b534ca3dea83be6d97ce7f800a5",
+    "B/proposal.json": "7f54d15b567cf1b20d713cb7032efdd74ab42fcd8ddec12637c34cb957c8d73e",
+    "B/route.json": "371e4cf3548aa04f2e50251d16d61c448fb6562dc65a04693e12391364f22efe",
+    "B/scheduler.py": "8373fef0a118d608101ba9dbde6ecbcc251480f51b2eb56d4fe1403cabf461d7",
+    "B/task.md": "6ea4a99343c74e5de9d4c0f4a4a6777dc6dff57cd19b94181428a49d7a28ab74"
+  }
+}

@@ -1,5 +1,9 @@
 # 运行与复验
 
+## 第五阶段
+
+按[第五阶段复验](../history/HybridInfer-Panel5/README.md)核对两组专家配对、20 份评审、同窗价格、AA 和各轮实现。可单独复算 320 条四点预测，再打开[交互案卷](../history/HybridInfer-Panel5/report/index.html)逐题比较。补测重新计时应使用副本。
+
 ## 环境
 
 在克隆后的仓库根目录启动。历史验证使用 CPython 3.10.11。题库和三方看板使用标准库与已附带的 HybridRSI 控制模块。部分补测和第三阶段 effects.py 还需 Torch 与 NumPy，原实验为 Torch 2.6.0+cpu、NumPy 2.2.4。未附模型权重、账户配置或设备使用规则。

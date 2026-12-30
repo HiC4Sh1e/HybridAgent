@@ -1,0 +1,59 @@
+{
+  "revision": "NEXT",
+  "purpose": "主比较为联合候选和现行版，按场景族配对",
+  "development": "填写开发集的版本和来源",
+  "target": "填写目标部署、范围与权益边界",
+  "hypothesis": "",
+  "topics": {},
+  "arms": {
+    "free": [
+      null,
+      null
+    ],
+    "base": [
+      "base",
+      "base"
+    ],
+    "q": [
+      "joint",
+      "base"
+    ],
+    "s": [
+      "base",
+      "joint"
+    ],
+    "joint": [
+      "joint",
+      "joint"
+    ]
+  },
+  "seed": 261229,
+  "repeats": 2,
+  "budget": {
+    "claims": 4,
+    "tool_calls": 8,
+    "minutes": 4,
+    "runtime": "独立新上下文，默认相同模型，不联网、禁其他资料，仅本地 CPU。工具次数与时间是软预算。"
+  },
+  "scoring": {
+    "unit": "场景族内的独立缺陷机制。相同根因计一次。人工按密封 match 规则匹配，按物证区分 verified/seen/miss。",
+    "verified": "答卷定位故障合同、触发与反例且独立脚本实际重放符合预期。缺脚本或只静态命中计 seen。",
+    "negative": "对照项判 alarm、cleared 或 silent。未覆盖不记正确。额外指控需裁定 false、duplicate、valid_extra 或 unknown，额外真发现另入库，不提高本轮召回。",
+    "primary": "按场景族等权的可实验证实召回差 joint−base。其余为诊断，冻结前指定 joint。",
+    "interval": "以场景族为簇做配对 bootstrap 95% 区间，重复共享同族不增加簇数。样本不足只展示，另列双侧配对符号检验。"
+  },
+  "gates": {
+    "min_families": 8,
+    "min_repeats": 2,
+    "min_gain": 0.05,
+    "max_extra_false": 0,
+    "no_new_p0_miss": true,
+    "min_negative_coverage": 0.8,
+    "max_prompt_ratio": 1.35,
+    "alpha": 0.05,
+    "min_confirmations": 2,
+    "approval": "独立新留出集两轮达标后才可建议采用，禁止自动覆盖本地基线、推送或合入。"
+  },
+  "stop": "缺工件、裁决或隔离失效时停止。退化或不确定时保留基线。连续三轮无改善重定问题，五轮停止自动尝试。",
+  "execution_id": "填写模型版本、运行环境与预算档位"
+}

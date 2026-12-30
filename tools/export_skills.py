@@ -12,18 +12,19 @@ EXPERT = "ascend-serving-eval"
 RSI = "ascend-bench-rsi"
 REVIEWERS = {"J0": ROOT / "skills" / REVIEW, "J1": PANEL / "previous",
              "J2": PANEL / "challenger", "J3": PANEL / "next" / REVIEW,
-             "J4": PANEL.parent / "HybridInfer-Panel4" / "next" / REVIEW}
+             "J4": PANEL.parent / "HybridInfer-Panel4" / "next" / REVIEW,
+             "J5": PANEL.parent / "HybridInfer-Panel5" / "next" / REVIEW}
 SIGNALS = ("row_change", "prefix_fork", "delivery", "variable_shape", "restore")
 
 # Preserve the published reviewer IDs while switching the installed skills to ITL.
 DEFAULT_REVIEWER = "J0-ITL"
 REVIEWERS[DEFAULT_REVIEWER] = REVIEWERS["J0"]
 REVIEWERS["J0"] = PANEL / "skills" / REVIEW
-OVERLAYS = {name + "-ITL": REVIEWERS[name] for name in ("J3", "J4") if name in REVIEWERS}
+OVERLAYS = {name + "-ITL": REVIEWERS[name] for name in ("J3", "J4", "J5") if name in REVIEWERS}
 REVIEWERS.update(OVERLAYS)
 
 
-def export(target, method=None, reviewer=DEFAULT_REVIEWER, signals=(), refined=False, challenge=False):
+def export(target, method=None, reviewer=DEFAULT_REVIEWER, signals=(), refined=False, challenge=False, recheck=False):
     # Frozen Panel 4 scripts explicitly requested J3 without a method. Rebuild
     # the entire original bundle, including the archived host documentation.
     if method is None:
@@ -33,6 +34,8 @@ def export(target, method=None, reviewer=DEFAULT_REVIEWER, signals=(), refined=F
         raise FileExistsError(f"Choose a new directory: {target}")
     if method not in ("old", "baseline", "new") or reviewer not in REVIEWERS or set(signals) - set(SIGNALS):
         raise ValueError("Unknown skill version or signal")
+    if recheck and (challenge or refined or not signals):
+        raise ValueError("--recheck needs signals and excludes --refined and --challenge")
     if challenge and (refined or not signals):
         raise ValueError("--challenge needs signals and cannot be combined with --refined")
     if refined and not signals:
@@ -62,12 +65,15 @@ def export(target, method=None, reviewer=DEFAULT_REVIEWER, signals=(), refined=F
         guide.write_text(original.replace("## 量级与共同盲区", section + "## 量级与共同盲区"),
                          encoding="utf-8", newline="\n")
         shutil.copyfile(current / "references/itl.md", target / REVIEW / "references/itl.md")
-    if challenge:
-        src = REVIEWERS['J4'].parent / "trigger.json"
+    if challenge or recheck:
+        src = REVIEWERS['J5' if recheck else 'J4'].parent / "trigger.json"
         rules = json.loads(src.read_text(encoding="utf-8"))
         with (target / EXPERT / "SKILL.md").open("a", encoding="utf-8", newline="\n") as out:
             out.write("\n## 条件追问\n\n保留原场景和单因素对照。只深入最能推翻设计的一项，说明为何适用。"
                       "不适用时据实跳过。用实际入口描述失败后的合法重试和继续交付。\n")
+            if recheck:
+                out.write("\n分别列出成功路径、失败后的下一次可见结果与只改一个条件就应切换决策的输入。"
+                          "写出预期输出和观测点。不能构造时记录原因。\n")
             for signal in dict.fromkeys(signals):
                 r = rules[signal]
                 out.write(f"\n- 出现{r['title']}时，在{r['id']}后继续考虑。{r['ask']}\n")
@@ -84,6 +90,7 @@ if __name__ == "__main__":
     parser.add_argument("--signals", nargs="+", choices=SIGNALS, default=[])
     parser.add_argument("--refined", action="store_true", help="Use Panel 4 revised follow-ups")
     parser.add_argument("--challenge", action="store_true", help="Use Panel 4 follow-up candidates for future studies")
+    parser.add_argument("--recheck", action="store_true", help="Use Panel 5 experimental follow-ups")
     args = parser.parse_args()
     export(**vars(args))
     print(f"Exported {args.method} / {args.reviewer} to {args.target}")

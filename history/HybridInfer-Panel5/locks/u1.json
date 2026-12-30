@@ -1,0 +1,112 @@
+{
+  "inputs": {
+    "read.md": "3d64a9253ee663ee77ba9d05fb6c861702114221c7e76a96c1595d6491a4f165",
+    "X01.json": "81fc07e61aedb04f720a7b89a103046fe87348edde1ea429426be2620a87d611",
+    "X02.json": "8c644529b0e38b9306142d33dec001a7943368e4c13649750aa97fd4bd481f19",
+    "X03.json": "e6fc2632c8ffe0137d18abcab281c9913b9161b7653723562b71b28e2aeaa758",
+    "X04.json": "ac5c66721b74fcb78b7641e046b104e0adaf834d5f9c5041087229c5159d2dcd",
+    "X05.json": "236454e508d17c47fb1242a7461191cb5c9f1d3ec3d129d601bab98c844d9c71",
+    "X06.json": "987c6f5958cec64e88d8eefb44c9f5e060a0d7153a27a3936df7e6457f305b76",
+    "X07.json": "0109f088049a46e00f4c9fbea0bf70b27b68aa16e41d9bfd37ca12ba558bdf01",
+    "X08.json": "2c44f65e5199cdd6f5e7ddaef3abdeaee41a4a2146514ed151d1389fe0532deb",
+    "X09.json": "0495952c009eea1e0e23c1b2d8cb7a256fd9c0e222880c9413adf0244be1b67f",
+    "X10.json": "36f1a940bb3ad8851947ee1978d205104603fb725790609f348ff56ca60dd0c6",
+    "X11.json": "22f450998bfbd4a4ef33c028d03b464ba9acb0e78f27066facc6f7bea459a907",
+    "X12.json": "4a6e54cddf69f11e643935db0ba44f4f06feda31cd4ea83713bc5f23f8316262",
+    "X13.json": "3dcee37951aeaf02b1a3baba5826c06aef73a1b46fd8ec640b542cfb7f4e2515",
+    "X14.json": "70863ca4de831463a84919fdc67e469d6897d1e7739f2628204202d3a2d0ea2e",
+    "X15.json": "e13b4a4902946d196cc68fcf1e43df3db7ea71c16b43d9d68b115ae3889a1094"
+  },
+  "mapping": {
+    "X01": {
+      "n": 2,
+      "role": "M3",
+      "path": "drafts/r002/current/tickets/T829bcfa8/proposal.json",
+      "hash": "b3db888187fd0caf8c2eb66b81d495dfabf898602001ef1717b3fab06dfea8e8"
+    },
+    "X02": {
+      "n": 4,
+      "role": "M2",
+      "path": "drafts/r004/prior/tickets/T10d6bf72/proposal.json",
+      "hash": "3dada7d5849c0c7a7f7ddc44d7ec6367c05e78e9d9bc3b817fd819330a242900"
+    },
+    "X03": {
+      "n": 3,
+      "role": "M3",
+      "path": "drafts/r003/current/tickets/Tca93dbef/proposal.json",
+      "hash": "69daf0775c027c75a0913f5f4c958d7a3fd303522bc17a69d1cc12707ff43cfe"
+    },
+    "X04": {
+      "n": 2,
+      "role": "P",
+      "path": "drafts/r002/current/tickets/T4eca9870/proposal.json",
+      "hash": "fb500d25ef007bf93d767a53f5088b61dce0e2c6a02497838edf544aaea1aab3"
+    },
+    "X05": {
+      "n": 4,
+      "role": "M3",
+      "path": "drafts/r004/current/tickets/T650b9f50/proposal.json",
+      "hash": "d7bcf945690e341ca6719d4bfb2beb581760ad7f2e0df85633558debf7ef4df6"
+    },
+    "X06": {
+      "n": 5,
+      "role": "M3",
+      "path": "drafts/r005/current/tickets/Td477caca/proposal.json",
+      "hash": "3677698c7d2f6efe7808527ea4c8fdc5a975ab7bafa46cd9c6ab2af52dd36efc"
+    },
+    "X07": {
+      "n": 3,
+      "role": "M2",
+      "path": "drafts/r003/prior/tickets/T4a7c7c0e/proposal.json",
+      "hash": "c307bf2bc2793c2388b3c1b6ec54ba1bf548c48ddb4ca967540b073a17b5d859"
+    },
+    "X08": {
+      "n": 5,
+      "role": "P",
+      "path": "drafts/r005/current/tickets/Ta6d6abe9/proposal.json",
+      "hash": "d573498cac04f510292f1ca9402cf67586b4ff70dbb9306e4383e090c5a7326d"
+    },
+    "X09": {
+      "n": 1,
+      "role": "M2",
+      "path": "drafts/r001/prior/tickets/Tfbf460a2/proposal.json",
+      "hash": "034c237a39173da466a56723653057d84cbdb11962741308c48d59d14aa954fe"
+    },
+    "X10": {
+      "n": 3,
+      "role": "P",
+      "path": "drafts/r003/current/tickets/T4b2bb443/proposal.json",
+      "hash": "10dcc89f79cf103138415dcd295d559b5f38eddf1f733e316c56c24e725baf6a"
+    },
+    "X11": {
+      "n": 2,
+      "role": "M2",
+      "path": "drafts/r002/prior/tickets/Tadaa8622/proposal.json",
+      "hash": "cf421198bba1d59eb880d9808c7eaddd9819f0e061d1bf2cda476b6a17989bae"
+    },
+    "X12": {
+      "n": 5,
+      "role": "M2",
+      "path": "drafts/r005/prior/tickets/T558dd690/proposal.json",
+      "hash": "82c2e23e29506dbe389dc5ab8591c115aed0f36dffc63f71f1a10f38fa89ffd6"
+    },
+    "X13": {
+      "n": 1,
+      "role": "P",
+      "path": "drafts/r001/current/tickets/T4ecd4aa3/proposal.json",
+      "hash": "aaabf3e97ec999df78e3ba3c4b09e5bd20f2cabc6b1d479394eb7c494af599a0"
+    },
+    "X14": {
+      "n": 4,
+      "role": "P",
+      "path": "drafts/r004/current/tickets/Tbc3df18d/proposal.json",
+      "hash": "2b0883f55c0a5240d69b91e1728a83dd6fe06fb5bc4c33a0920f6220c6a0e8b9"
+    },
+    "X15": {
+      "n": 1,
+      "role": "M3",
+      "path": "drafts/r001/current/tickets/Te49c8d7d/proposal.json",
+      "hash": "2cebab38600b20e4fa5802888f2bbe8983057a9c4574f5f521fbcaa797ce87a0"
+    }
+  }
+}

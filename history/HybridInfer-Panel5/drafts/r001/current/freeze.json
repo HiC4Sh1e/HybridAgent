@@ -1,0 +1,82 @@
+{
+  "config": {
+    "metric": "op_us",
+    "unit": "us/call",
+    "direction": "min",
+    "scope": "cpu",
+    "family": "roots",
+    "control": "isolated",
+    "contract": "CPU 3be08b8 短租户与长上下文共用的撤回入口，仅本地隔离验证，正确性先于计时",
+    "min_pairs": 24,
+    "margin": 0.05,
+    "model": "same-default-fresh",
+    "budget": "相同软预算，约3分钟6次工具，800中文字",
+    "policy": {
+      "regular": [
+        "X",
+        "Y"
+      ],
+      "exception": [
+        "X",
+        "Y"
+      ]
+    },
+    "allow": [
+      "cache.py",
+      "price.json"
+    ]
+  },
+  "public": {
+    "cache.py": "8682b9458cb19436592f8bdfdb76853b73d8cd4bc758e5f79a26d151d6fd8bb8",
+    "objective.json": "dc2b0166530d6e43085b2b31ef4475125fe8756f210e23360122fa609df7c023",
+    "price.json": "53ef76fd505eac47d796d321e4608d81de725038d610e52d5273ef6f87289bb8",
+    "task.md": "bb0a955c9c80e5ec2b9caf6e4e1c96249854ee65b4114d841129debb6ac1d8e5"
+  },
+  "reviewer": {
+    "agents/openai.yaml": "8ad991e54f3f82f9c5bd0e087fa31b109775b37662ef1889e9b2c42e3375d17b",
+    "references/calibration.md": "e9dfdc5fb4bc972ca78263a3eba224d7a868aaf3d4a5476797ab3b434dc8792b",
+    "references/ledger.md": "57ce739c0c95147e7002bcb3581d7de16eccb741c244b4ddfd8ddc7b6cca4747",
+    "references/verdict.md": "9c886af8074ae8e9f5d39aeda2aa388fc6c0f6e947817273d74bdd5029a56788",
+    "scripts/cost.py": "4576fa10ce82c8b649b103909d0f2c6e2fffdd153a5f2d004481d2e201106b7b",
+    "scripts/example.json": "4bcb6ca286a8b8c202145d18280c345bdb1789ee3212502b28dd32c45391414c",
+    "SKILL.md": "d79227caf7c7eabcb7634523e66833e8c3f72a64f459e9d8ad332a6783866b4e"
+  },
+  "guided": {
+    "agents/openai.yaml": "3df640f104f2e2346a85dacea6f7e9e13c8bbcd81629b3e772968e8e13bbf2ad",
+    "references/protocol.md": "a22e29bf8379a7d4d0f315bb71d616eb681328600ceecc99068f7fcaa585459d",
+    "references/questions.json": "31b9b311492aa04c841fa46775091c1538c5f98cc2545a11c2c81b1be40a4420",
+    "scripts/bench.py": "534c43a4b595ae144a7589a39f524268fa36c1431d3c0458d258e6648a1e72db",
+    "scripts/commit_log.py": "df9a7dccefe6c4a11f7faafad189457033a0ada34d2d16016ff51247bff1ee64",
+    "SKILL.md": "5af04a52e9fe974fcce5651d444d9d40796de3abfefd3282435f0533ace76b11"
+  },
+  "instructions": "1c3f5c91d590eee8bfd881f85c327c7db205851f7f02fbf8b72ded933e7330f0",
+  "tickets": {
+    "Te49c8d7d": {
+      "arm": "guided",
+      "inputs": {
+        "cache.py": "8682b9458cb19436592f8bdfdb76853b73d8cd4bc758e5f79a26d151d6fd8bb8",
+        "guide/agents/openai.yaml": "3df640f104f2e2346a85dacea6f7e9e13c8bbcd81629b3e772968e8e13bbf2ad",
+        "guide/references/protocol.md": "a22e29bf8379a7d4d0f315bb71d616eb681328600ceecc99068f7fcaa585459d",
+        "guide/references/questions.json": "31b9b311492aa04c841fa46775091c1538c5f98cc2545a11c2c81b1be40a4420",
+        "guide/scripts/bench.py": "534c43a4b595ae144a7589a39f524268fa36c1431d3c0458d258e6648a1e72db",
+        "guide/scripts/commit_log.py": "df9a7dccefe6c4a11f7faafad189457033a0ada34d2d16016ff51247bff1ee64",
+        "guide/SKILL.md": "5af04a52e9fe974fcce5651d444d9d40796de3abfefd3282435f0533ace76b11",
+        "instructions.md": "1c3f5c91d590eee8bfd881f85c327c7db205851f7f02fbf8b72ded933e7330f0",
+        "objective.json": "dc2b0166530d6e43085b2b31ef4475125fe8756f210e23360122fa609df7c023",
+        "price.json": "53ef76fd505eac47d796d321e4608d81de725038d610e52d5273ef6f87289bb8",
+        "task.md": "bb0a955c9c80e5ec2b9caf6e4e1c96249854ee65b4114d841129debb6ac1d8e5"
+      }
+    },
+    "T4ecd4aa3": {
+      "arm": "plain",
+      "inputs": {
+        "cache.py": "8682b9458cb19436592f8bdfdb76853b73d8cd4bc758e5f79a26d151d6fd8bb8",
+        "instructions.md": "1c3f5c91d590eee8bfd881f85c327c7db205851f7f02fbf8b72ded933e7330f0",
+        "objective.json": "dc2b0166530d6e43085b2b31ef4475125fe8756f210e23360122fa609df7c023",
+        "price.json": "53ef76fd505eac47d796d321e4608d81de725038d610e52d5273ef6f87289bb8",
+        "task.md": "bb0a955c9c80e5ec2b9caf6e4e1c96249854ee65b4114d841129debb6ac1d8e5"
+      }
+    }
+  },
+  "at": 1798619861.302311
+}

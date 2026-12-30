@@ -2,7 +2,7 @@
 
 面向单模型、单一昇腾硬件的推理服务设计与评测。用场景问题引导专家给出方案，通过独立盲评、实施许可和实测复核，分别改进专家方法、题库和评审员。
 
-[下载默认三件套](packages/BenchRSI-ITL.zip) · [浏览 74 道题](docs/questions.md) · [版本沿革](EVOLUTION.md) · [第四阶段完整报告](history/HybridInfer-Panel4/report/REPORT.md) · [第三阶段完整报告](history/HybridInfer-Panel3/report/REPORT.md) · [数据与复验](docs/REPLAY.md)
+[下载默认三件套](packages/BenchRSI-ITL.zip) · [浏览 74 道题](docs/questions.md) · [版本沿革](EVOLUTION.md) · [第五阶段完整报告](history/HybridInfer-Panel5/report/REPORT.md) · [第四阶段完整报告](history/HybridInfer-Panel4/report/REPORT.md) · [第三阶段完整报告](history/HybridInfer-Panel3/report/REPORT.md) · [数据与复验](docs/REPLAY.md)
 
 ## 从哪里开始
 
@@ -13,6 +13,12 @@
 | 组织三 Agent 及评测集自身的 RSI | [ascend-bench-rsi](skills/ascend-bench-rsi/SKILL.md) | 有限轮次、材料隔离、审批、配对测量、校准与停止决策 |
 
 **新实验默认使用 ITL 独立目标版专家和 J0-ITL 评审员**。R13、R14 每轮必答，R15、R16 分别追查策略变化和尾延迟。按 [逐轮证据](skills/ascend-serving-eval/references/itl.md) 独立判定 ITL、模型单轮和 TPOT。通过 [后续五轮试验](skills/ascend-bench-rsi/references/itl-study.md) 评估引导效果，当前仅有[构造测试](tests/test_itl.py)，尚无盲评效果结论。[第三阶段基线](packages/BenchRSI-baseline.zip) 原样保留。
+
+## 第五阶段
+
+[五轮交叉复验](history/HybridInfer-Panel5)使用相同的正常与强制负载检查 M3 条件追问和 J4 评审。15 份方案选择同一分流策略。M3 六项盲核 23/30，M2 为 19.5/30。J4 的耗时预测误差中位数由静态 13.74% 降至同窗 5.39%，延迟一组为 5.26%。额外补测发现误提示、替换颠簸和不可压缩输入会逆转收益。结果只覆盖 CPU 组件。见[完整报告](history/HybridInfer-Panel5/report/REPORT.md)和可下载后离线打开的[交互报告](history/HybridInfer-Panel5/report/index.html)。
+
+复现实验使用 `--method baseline --reviewer J4 --signals restore --challenge`。下一轮可尝试 `--method baseline --reviewer J5 --signals restore --recheck` 或 74 题的 `--method new --reviewer J5-ITL --signals restore --recheck`。候选仍需新任务验证。
 
 ## 第四阶段
 

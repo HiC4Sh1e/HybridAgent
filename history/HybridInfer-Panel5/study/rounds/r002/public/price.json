@@ -1,0 +1,46 @@
+{
+  "primitive": [
+    {
+      "setup": "from itertools import repeat;from operator import is_;from array import array;a=[13]*2048",
+      "stmt": "all(map(is_,map(type,a),repeat(int)));b=array(\"I\",a);max(b);b.tobytes()",
+      "multiplier": 1
+    },
+    {
+      "setup": "from itertools import repeat;from operator import is_;from array import array;a=[13]*2048",
+      "stmt": "all(map(is_,map(type,a),repeat(int)));b=array(\"I\",a);max(b);b.tobytes()",
+      "multiplier": 1
+    }
+  ],
+  "samples_us": [
+    [
+      46.54166211063663,
+      47.175000266482435,
+      46.23333613077799,
+      47.67498467117548,
+      45.88333346570531,
+      46.45000444725156,
+      47.23334374527136,
+      78.69165468340118,
+      48.63333500300845,
+      46.22499303271373,
+      46.56667200227579
+    ],
+    [
+      48.641678101072706,
+      48.19167467455069,
+      51.408346431950726,
+      46.62499607851108,
+      47.20833385363221,
+      47.74167124802867,
+      46.550005208700895,
+      48.72499266639352,
+      47.23332434271773,
+      47.183343364546694,
+      46.058325096964836
+    ]
+  ],
+  "base_us": [
+    46.56667200227579,
+    47.23332434271773
+  ]
+}

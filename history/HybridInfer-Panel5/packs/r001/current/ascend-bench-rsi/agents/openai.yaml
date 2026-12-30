@@ -1,0 +1,4 @@
+interface:
+  display_name: "昇腾评测集迭代"
+  short_description: "组织双专家隔离设计与独立评审，按实测验证引导效果并校准评审"
+  default_prompt: "请用 $ascend-bench-rsi 比较隔离专家方案、评审后验证效果并分别校准题库和评审员。"

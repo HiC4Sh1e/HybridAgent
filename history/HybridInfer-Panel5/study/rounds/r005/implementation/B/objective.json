@@ -1,0 +1,27 @@
+{
+  "metric": "op_us",
+  "unit": "us/call",
+  "direction": "min",
+  "scope": "cpu",
+  "family": "wave",
+  "control": "isolated",
+  "contract": "CPU 3be08b8 受限预算下的前沿压缩，仅本地隔离验证，正确性先于计时",
+  "min_pairs": 24,
+  "margin": 0.05,
+  "model": "same-default-fresh",
+  "budget": "相同软预算，约3分钟6次工具，800中文字",
+  "policy": {
+    "regular": [
+      "X",
+      "Y"
+    ],
+    "exception": [
+      "X",
+      "Y"
+    ]
+  },
+  "allow": [
+    "scheduler.py",
+    "price.json"
+  ]
+}

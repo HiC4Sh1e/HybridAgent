@@ -1,0 +1,15 @@
+{
+  "parent": "77712691264453f2ab4d479edfa1abdaa67375cf1f49941122d37f9b83318130",
+  "verdict": "32cc8028e396c3a4ceac6abb4b6b37a579522fe0a536d514f7ca50341ee5ef13",
+  "contracts": {
+    "A": {
+      "permit": "control",
+      "proposal": "17856b93984d7287f6067d5fbcb9bd8e92ef3e7e895f3b5572dad15536bb3be9"
+    },
+    "B": {
+      "permit": "control",
+      "proposal": "9f4634c67da0f730f9d93aae78bcaf2f4fa4bd83e3d30ba10e5525db70473e08"
+    }
+  },
+  "at": 1798620936.5955207
+}

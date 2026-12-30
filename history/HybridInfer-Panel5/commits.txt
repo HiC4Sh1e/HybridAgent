@@ -1,0 +1,6 @@
+4aa75d8c064c1ba4c0e7780601865078f7320f96 Make CPU root invalidation policy selectable with byte-length dispatch and rollback tests
+3b811dc4371e92889cbc5f8b6bd058067a00ca75 Reuse interleaved stable prompt identities while preserving iterator snapshots
+bd651b873c253e973ce5a048899438b946417721 Allow a bounded FIFO representative table for migrating CPU snapshot hotspots
+7b8fdb766622d57d7081b5cbda350a3fa826f717 Skip a redundant packet scan on explicit shrink hints with exact count validation
+e80d524018ace2ed1339a664ef0156736643c49d Compress bounded CPU wave candidates only on a failed greedy admission
+af653189e0d983f3784574e2b467b88ebdf8a029 Document opt-in CPU routing and workload limits

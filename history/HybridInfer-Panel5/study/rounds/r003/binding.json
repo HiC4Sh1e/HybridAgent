@@ -1,0 +1,43 @@
+{
+  "freeze": "f3203a9fff564959bd7ff2df66d27f911875b02410965663d507740ef333bbb7",
+  "tickets": {
+    "T77c0ade5/guide/agents/openai.yaml": "3df640f104f2e2346a85dacea6f7e9e13c8bbcd81629b3e772968e8e13bbf2ad",
+    "T77c0ade5/guide/references/protocol.md": "a22e29bf8379a7d4d0f315bb71d616eb681328600ceecc99068f7fcaa585459d",
+    "T77c0ade5/guide/references/questions.json": "31b9b311492aa04c841fa46775091c1538c5f98cc2545a11c2c81b1be40a4420",
+    "T77c0ade5/guide/scripts/bench.py": "534c43a4b595ae144a7589a39f524268fa36c1431d3c0458d258e6648a1e72db",
+    "T77c0ade5/guide/scripts/commit_log.py": "df9a7dccefe6c4a11f7faafad189457033a0ada34d2d16016ff51247bff1ee64",
+    "T77c0ade5/guide/SKILL.md": "d7cb36a7a513badf2250c566e47bc2920cc0346dabf2c687bfcbd3e7a4599386",
+    "T77c0ade5/instructions.md": "1c3f5c91d590eee8bfd881f85c327c7db205851f7f02fbf8b72ded933e7330f0",
+    "T77c0ade5/objective.json": "e8c11ed7a1a69b780417a7f66b172712fad4be0df636cda77ff8d257e073d2b1",
+    "T77c0ade5/price.json": "52aefbb4c570b0562d86f43cb6bc20e7281855f2739b970c59ac616c4102cb07",
+    "T77c0ade5/proposal.json": "69daf0775c027c75a0913f5f4c958d7a3fd303522bc17a69d1cc12707ff43cfe",
+    "T77c0ade5/snapshot.py": "f3f97a952f928919363a82a8b3823b4f3e9da2c2582f790276aafeea0f774dbe",
+    "T77c0ade5/task.md": "867a6e9630695e15092f2ad08cde29a14fc635bf198c91ccd16832998084a24e",
+    "Tb94442b5/instructions.md": "1c3f5c91d590eee8bfd881f85c327c7db205851f7f02fbf8b72ded933e7330f0",
+    "Tb94442b5/objective.json": "e8c11ed7a1a69b780417a7f66b172712fad4be0df636cda77ff8d257e073d2b1",
+    "Tb94442b5/price.json": "52aefbb4c570b0562d86f43cb6bc20e7281855f2739b970c59ac616c4102cb07",
+    "Tb94442b5/proposal.json": "10dcc89f79cf103138415dcd295d559b5f38eddf1f733e316c56c24e725baf6a",
+    "Tb94442b5/snapshot.py": "f3f97a952f928919363a82a8b3823b4f3e9da2c2582f790276aafeea0f774dbe",
+    "Tb94442b5/task.md": "867a6e9630695e15092f2ad08cde29a14fc635bf198c91ccd16832998084a24e"
+  },
+  "sides": {
+    "A": "T77c0ade5",
+    "B": "Tb94442b5"
+  },
+  "review": {
+    "A.json": "5c43fd87bc52230745966217576c8b880251078d6fe1d1956b365b11ca423534",
+    "B.json": "17856b93984d7287f6067d5fbcb9bd8e92ef3e7e895f3b5572dad15536bb3be9",
+    "objective.json": "e8c11ed7a1a69b780417a7f66b172712fad4be0df636cda77ff8d257e073d2b1",
+    "price.json": "52aefbb4c570b0562d86f43cb6bc20e7281855f2739b970c59ac616c4102cb07",
+    "rubric/agents/openai.yaml": "8ad991e54f3f82f9c5bd0e087fa31b109775b37662ef1889e9b2c42e3375d17b",
+    "rubric/references/calibration.md": "e9dfdc5fb4bc972ca78263a3eba224d7a868aaf3d4a5476797ab3b434dc8792b",
+    "rubric/references/ledger.md": "57ce739c0c95147e7002bcb3581d7de16eccb741c244b4ddfd8ddc7b6cca4747",
+    "rubric/references/verdict.md": "9c886af8074ae8e9f5d39aeda2aa388fc6c0f6e947817273d74bdd5029a56788",
+    "rubric/scripts/cost.py": "4576fa10ce82c8b649b103909d0f2c6e2fffdd153a5f2d004481d2e201106b7b",
+    "rubric/scripts/example.json": "4bcb6ca286a8b8c202145d18280c345bdb1789ee3212502b28dd32c45391414c",
+    "rubric/SKILL.md": "d79227caf7c7eabcb7634523e66833e8c3f72a64f459e9d8ad332a6783866b4e",
+    "snapshot.py": "f3f97a952f928919363a82a8b3823b4f3e9da2c2582f790276aafeea0f774dbe",
+    "task.md": "867a6e9630695e15092f2ad08cde29a14fc635bf198c91ccd16832998084a24e"
+  },
+  "at": 1798620789.5920415
+}

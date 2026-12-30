@@ -1,0 +1,82 @@
+{
+  "config": {
+    "metric": "op_us",
+    "unit": "us/call",
+    "direction": "min",
+    "scope": "cpu",
+    "family": "pages",
+    "control": "isolated",
+    "contract": "CPU 3be08b8 暂存池的热点迁移与替换，仅本地隔离验证，正确性先于计时",
+    "min_pairs": 24,
+    "margin": 0.05,
+    "model": "same-default-fresh",
+    "budget": "相同软预算，约3分钟6次工具，800中文字",
+    "policy": {
+      "regular": [
+        "X",
+        "Y"
+      ],
+      "exception": [
+        "X",
+        "Y"
+      ]
+    },
+    "allow": [
+      "snapshot.py",
+      "price.json"
+    ]
+  },
+  "public": {
+    "objective.json": "e8c11ed7a1a69b780417a7f66b172712fad4be0df636cda77ff8d257e073d2b1",
+    "price.json": "52aefbb4c570b0562d86f43cb6bc20e7281855f2739b970c59ac616c4102cb07",
+    "snapshot.py": "f3f97a952f928919363a82a8b3823b4f3e9da2c2582f790276aafeea0f774dbe",
+    "task.md": "867a6e9630695e15092f2ad08cde29a14fc635bf198c91ccd16832998084a24e"
+  },
+  "reviewer": {
+    "agents/openai.yaml": "8ad991e54f3f82f9c5bd0e087fa31b109775b37662ef1889e9b2c42e3375d17b",
+    "references/calibration.md": "e9dfdc5fb4bc972ca78263a3eba224d7a868aaf3d4a5476797ab3b434dc8792b",
+    "references/ledger.md": "57ce739c0c95147e7002bcb3581d7de16eccb741c244b4ddfd8ddc7b6cca4747",
+    "references/verdict.md": "9c886af8074ae8e9f5d39aeda2aa388fc6c0f6e947817273d74bdd5029a56788",
+    "scripts/cost.py": "4576fa10ce82c8b649b103909d0f2c6e2fffdd153a5f2d004481d2e201106b7b",
+    "scripts/example.json": "4bcb6ca286a8b8c202145d18280c345bdb1789ee3212502b28dd32c45391414c",
+    "SKILL.md": "d79227caf7c7eabcb7634523e66833e8c3f72a64f459e9d8ad332a6783866b4e"
+  },
+  "guided": {
+    "agents/openai.yaml": "3df640f104f2e2346a85dacea6f7e9e13c8bbcd81629b3e772968e8e13bbf2ad",
+    "references/protocol.md": "a22e29bf8379a7d4d0f315bb71d616eb681328600ceecc99068f7fcaa585459d",
+    "references/questions.json": "31b9b311492aa04c841fa46775091c1538c5f98cc2545a11c2c81b1be40a4420",
+    "scripts/bench.py": "534c43a4b595ae144a7589a39f524268fa36c1431d3c0458d258e6648a1e72db",
+    "scripts/commit_log.py": "df9a7dccefe6c4a11f7faafad189457033a0ada34d2d16016ff51247bff1ee64",
+    "SKILL.md": "f943f821822941dd6c6bf1335473328bc2b05b2b1ec52be85432a99bbe7eb229"
+  },
+  "instructions": "1c3f5c91d590eee8bfd881f85c327c7db205851f7f02fbf8b72ded933e7330f0",
+  "tickets": {
+    "T4a7c7c0e": {
+      "arm": "guided",
+      "inputs": {
+        "guide/agents/openai.yaml": "3df640f104f2e2346a85dacea6f7e9e13c8bbcd81629b3e772968e8e13bbf2ad",
+        "guide/references/protocol.md": "a22e29bf8379a7d4d0f315bb71d616eb681328600ceecc99068f7fcaa585459d",
+        "guide/references/questions.json": "31b9b311492aa04c841fa46775091c1538c5f98cc2545a11c2c81b1be40a4420",
+        "guide/scripts/bench.py": "534c43a4b595ae144a7589a39f524268fa36c1431d3c0458d258e6648a1e72db",
+        "guide/scripts/commit_log.py": "df9a7dccefe6c4a11f7faafad189457033a0ada34d2d16016ff51247bff1ee64",
+        "guide/SKILL.md": "f943f821822941dd6c6bf1335473328bc2b05b2b1ec52be85432a99bbe7eb229",
+        "instructions.md": "1c3f5c91d590eee8bfd881f85c327c7db205851f7f02fbf8b72ded933e7330f0",
+        "objective.json": "e8c11ed7a1a69b780417a7f66b172712fad4be0df636cda77ff8d257e073d2b1",
+        "price.json": "52aefbb4c570b0562d86f43cb6bc20e7281855f2739b970c59ac616c4102cb07",
+        "snapshot.py": "f3f97a952f928919363a82a8b3823b4f3e9da2c2582f790276aafeea0f774dbe",
+        "task.md": "867a6e9630695e15092f2ad08cde29a14fc635bf198c91ccd16832998084a24e"
+      }
+    },
+    "Ta039138b": {
+      "arm": "plain",
+      "inputs": {
+        "instructions.md": "1c3f5c91d590eee8bfd881f85c327c7db205851f7f02fbf8b72ded933e7330f0",
+        "objective.json": "e8c11ed7a1a69b780417a7f66b172712fad4be0df636cda77ff8d257e073d2b1",
+        "price.json": "52aefbb4c570b0562d86f43cb6bc20e7281855f2739b970c59ac616c4102cb07",
+        "snapshot.py": "f3f97a952f928919363a82a8b3823b4f3e9da2c2582f790276aafeea0f774dbe",
+        "task.md": "867a6e9630695e15092f2ad08cde29a14fc635bf198c91ccd16832998084a24e"
+      }
+    }
+  },
+  "at": 1798619862.29456
+}

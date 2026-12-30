@@ -1,0 +1,18 @@
+{
+  "authorization": "8f84112157c471dd7f95476c356da700b873fdae7e1b82e51595216f5f5eb2c8",
+  "contract_hash": "61e0ebd4db6f0d0e996f3e2d73174d0e3022517097d354202bde2054bf80f75c",
+  "implementation": {
+    "A/objective.json": "e8c11ed7a1a69b780417a7f66b172712fad4be0df636cda77ff8d257e073d2b1",
+    "A/price.json": "52aefbb4c570b0562d86f43cb6bc20e7281855f2739b970c59ac616c4102cb07",
+    "A/proposal.json": "17856b93984d7287f6067d5fbcb9bd8e92ef3e7e895f3b5572dad15536bb3be9",
+    "A/route.json": "0c1f8f89fbf617f4318a56162f4cded53a577b7f05aa4a8c78a44f43bba76445",
+    "A/snapshot.py": "f3f97a952f928919363a82a8b3823b4f3e9da2c2582f790276aafeea0f774dbe",
+    "A/task.md": "867a6e9630695e15092f2ad08cde29a14fc635bf198c91ccd16832998084a24e",
+    "B/objective.json": "e8c11ed7a1a69b780417a7f66b172712fad4be0df636cda77ff8d257e073d2b1",
+    "B/price.json": "52aefbb4c570b0562d86f43cb6bc20e7281855f2739b970c59ac616c4102cb07",
+    "B/proposal.json": "9f4634c67da0f730f9d93aae78bcaf2f4fa4bd83e3d30ba10e5525db70473e08",
+    "B/route.json": "0c1f8f89fbf617f4318a56162f4cded53a577b7f05aa4a8c78a44f43bba76445",
+    "B/snapshot.py": "f3f97a952f928919363a82a8b3823b4f3e9da2c2582f790276aafeea0f774dbe",
+    "B/task.md": "867a6e9630695e15092f2ad08cde29a14fc635bf198c91ccd16832998084a24e"
+  }
+}

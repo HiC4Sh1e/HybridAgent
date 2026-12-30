@@ -1,0 +1,51 @@
+{
+  "weights": [
+    0.1,
+    0.2,
+    0.3,
+    0.4
+  ],
+  "margin": 0.05,
+  "terms": [
+    {
+      "name": "shared",
+      "side": "both",
+      "counts": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "unit": "rows",
+      "ns": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "source": "illustrative"
+    },
+    {
+      "name": "extra",
+      "side": "B",
+      "counts": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "unit": "calls",
+      "ns": [
+        500,
+        500,
+        500,
+        500
+      ],
+      "source": "illustrative"
+    }
+  ],
+  "claimed_us": {
+    "A": 3,
+    "B": 3.15
+  }
+}
