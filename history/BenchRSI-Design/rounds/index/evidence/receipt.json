@@ -1,0 +1,12 @@
+{
+  "authorization": "6c687e101315a83589834681a1a51a8ad090fb6ef06ddfc0e86f350fb4cfdef1",
+  "contract_hash": "536931bf343e1af722f743542201aa5f84eb58ede43b3790a9e8f30db05818e5",
+  "implementation": {
+    "A/objective.json": "04d0a5955f88dc613a368d52338341617576c3cae8d8f958e4e2aec3bfe36270",
+    "A/proposal.json": "82ac8ebaf3cbcc176f24c350be8f7f637435e6da9364d96ee566cd7453956d35",
+    "A/task.md": "e7f6882ad48473eac2602395af82c1aad3ef60e4f0664ce38801c9360145ae95",
+    "B/objective.json": "04d0a5955f88dc613a368d52338341617576c3cae8d8f958e4e2aec3bfe36270",
+    "B/proposal.json": "fe6443bcbab0caea6db048fce9d39a8261930f5098c913c1a37ea665b69badd2",
+    "B/task.md": "e7f6882ad48473eac2602395af82c1aad3ef60e4f0664ce38801c9360145ae95"
+  }
+}

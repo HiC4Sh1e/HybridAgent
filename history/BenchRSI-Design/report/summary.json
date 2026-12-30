@@ -1,0 +1,163 @@
+{
+  "host": {
+    "task": "31d3c6dccd70a8a39cd5586e7a8be55013109e420f7d173d087e01b3495f8a75",
+    "family": "decode-host-pack",
+    "seal": "98267c77584b4a7ded90276cee1d5f69f18e8dbdd0ca021c2b5dfa4bfae19e07",
+    "versions": {
+      "guide": "9b7877feedcd76c738229860de9852be5b8a28131a0f4baa848b8b12531cd4fb",
+      "reviewer": "89aa37de1d8db9c3eeef8d1e29b070d1b1de7490eb567bce044f606fcf18018b"
+    },
+    "execution": "f09be3483d1212cff01036ac9ca247fb12d5762bbedd0085c7e053eb00c1582c",
+    "scope": "cpu",
+    "preferred": "tie",
+    "measured": "uncertain",
+    "forecast": null,
+    "equivalent": true,
+    "calibrated": null,
+    "regret": null,
+    "advice": [
+      "evidence: 不能把噪声范围当成等价范围，优先改善测量精度",
+      "expert: 对照真实差异，先查同解、问题难度和证据，不从篇幅推定引导不足",
+      "reviewer: 检查定量区间与缺失估计，禁止只扩大区间",
+      "evidence: 缺少可判配对，保持未定，不给评审员记正确",
+      "transfer: 不能作为新设备的发布证据"
+    ],
+    "baseline_us": 555.3142857142857,
+    "observations": {
+      "winner": "uncertain",
+      "noise_screen": "tie",
+      "ci": [
+        -0.02432903365339473,
+        0.04435965093642464
+      ],
+      "margin": 0.08136326660684472,
+      "noise": 0.08136326660684472,
+      "values": {
+        "A": 72.52738095238095,
+        "B": 72.36934523809524
+      },
+      "n": 16
+    },
+    "rebased_guidance": {
+      "state": "unresolved",
+      "acceptable": false,
+      "design_close": true,
+      "gain_observed": false,
+      "improvement_claim": false,
+      "model_limit": "unproven",
+      "next_step": "不改变题目，检查测量精度或保留未定"
+    },
+    "ranges": {
+      "A": [
+        85,
+        240
+      ],
+      "B": [
+        85,
+        240
+      ]
+    }
+  },
+  "index": {
+    "task": "d3645386cf9b1ed2726dcc7e064c51f4f1b9035a3778f285969c551b66fd337e",
+    "family": "tp8-index-routing",
+    "seal": "a410ddbe855eae667f381ce79dc1122e307ce4da30ba5b211fd07691e9931da4",
+    "versions": {
+      "guide": "9b7877feedcd76c738229860de9852be5b8a28131a0f4baa848b8b12531cd4fb",
+      "reviewer": "89aa37de1d8db9c3eeef8d1e29b070d1b1de7490eb567bce044f606fcf18018b"
+    },
+    "execution": "f09be3483d1212cff01036ac9ca247fb12d5762bbedd0085c7e053eb00c1582c",
+    "scope": "history",
+    "preferred": "tie",
+    "measured": "tie",
+    "forecast": 0.1154,
+    "equivalent": false,
+    "calibrated": true,
+    "regret": null,
+    "advice": [
+      "expert: 对照真实差异，先查同解、问题难度和证据，不从篇幅推定引导不足",
+      "reviewer: 检查定量区间与缺失估计，禁止只扩大区间",
+      "transfer: 不能作为新设备的发布证据"
+    ],
+    "best_observed_by_length": 0.5555970164345063,
+    "counterfactual": "shared_gap_unattributed",
+    "observations": {
+      "winner": "tie",
+      "noise_screen": "tie",
+      "ci": [
+        0.0016623719121156523,
+        0.0017177018841638273
+      ],
+      "margin": 0.003,
+      "noise": null,
+      "values": {
+        "A": 0.556188415200391,
+        "B": 0.5571291825513196
+      },
+      "n": 8
+    },
+    "rebased_guidance": {
+      "state": "close",
+      "acceptable": true,
+      "design_close": true,
+      "gain_observed": false,
+      "improvement_claim": false,
+      "model_limit": "unproven",
+      "next_step": "接受接近，保留低成本路径，检查共同盲区后停止该题追优"
+    },
+    "ranges": {
+      "A": [
+        0.5609,
+        0.6
+      ],
+      "B": [
+        0.562,
+        0.5981
+      ]
+    }
+  },
+  "calibration": {
+    "means": {
+      "A": 0.6162757126099706,
+      "B": 0.5811258155751059
+    },
+    "winner": "B",
+    "results": {
+      "pilot": {
+        "preferred": "B",
+        "prob": 0.71,
+        "brier": 0.13020000000000004,
+        "ranges": {
+          "A": [
+            0.572,
+            0.699
+          ],
+          "B": [
+            0.54,
+            0.684
+          ]
+        },
+        "covered": 2,
+        "mean_width": 0.1355
+      },
+      "revised": {
+        "preferred": "B",
+        "prob": 0.78,
+        "brier": 0.0728,
+        "ranges": {
+          "A": [
+            0.5765,
+            0.6497
+          ],
+          "B": [
+            0.5462,
+            0.6286
+          ]
+        },
+        "covered": 2,
+        "mean_width": 0.07780000000000004
+      }
+    },
+    "heldout": "3034952e484eba7667b9fe03264352192ee615c7522bfe66d0ea0d6ad3350312"
+  }
+}

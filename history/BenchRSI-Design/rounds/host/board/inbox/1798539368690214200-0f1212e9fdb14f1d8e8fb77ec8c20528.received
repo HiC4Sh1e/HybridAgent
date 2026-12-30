@@ -1,0 +1,7 @@
+{
+  "id": "0f1212e9fdb14f1d8e8fb77ec8c20528",
+  "op": "try",
+  "revision": 1,
+  "candidate": "panel",
+  "why": "同预算比较全库引导对主机页表设计的影响，获准后以实测核对预测"
+}

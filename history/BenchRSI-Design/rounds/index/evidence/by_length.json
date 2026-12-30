@@ -1,0 +1,110 @@
+[
+  {
+    "length": 64,
+    "variant": "local",
+    "tpot_ms": 0.5209201869501466,
+    "itl_ms": 3.1163821710526314,
+    "ttft_ms": 421.49278625,
+    "tokens_per_round": 5.982456140350878,
+    "token_gap_p99_ms": 3.14578375
+  },
+  {
+    "length": 64,
+    "variant": "shared",
+    "tpot_ms": 0.517157117546432,
+    "itl_ms": 3.0938697733918126,
+    "ttft_ms": 421.5522425,
+    "tokens_per_round": 5.982456140350878,
+    "token_gap_p99_ms": 3.1279875
+  },
+  {
+    "length": 64,
+    "variant": "group",
+    "tpot_ms": 0.5181501551808406,
+    "itl_ms": 3.09981057748538,
+    "ttft_ms": 420.586085,
+    "tokens_per_round": 5.982456140350878,
+    "token_gap_p99_ms": 3.13624875
+  },
+  {
+    "length": 128,
+    "variant": "local",
+    "tpot_ms": 0.5457643768328446,
+    "itl_ms": 3.265011447368421,
+    "ttft_ms": 570.8792550000001,
+    "tokens_per_round": 5.982456140350878,
+    "token_gap_p99_ms": 3.29101125
+  },
+  {
+    "length": 128,
+    "variant": "shared",
+    "tpot_ms": 0.5296405718475073,
+    "itl_ms": 3.16855149122807,
+    "ttft_ms": 572.68745125,
+    "tokens_per_round": 5.982456140350878,
+    "token_gap_p99_ms": 3.1974275
+  },
+  {
+    "length": 128,
+    "variant": "group",
+    "tpot_ms": 0.5332131109481916,
+    "itl_ms": 3.1899240497076025,
+    "ttft_ms": 570.29953625,
+    "tokens_per_round": 5.982456140350878,
+    "token_gap_p99_ms": 3.2199325
+  },
+  {
+    "length": 256,
+    "variant": "local",
+    "tpot_ms": 0.6034662634408602,
+    "itl_ms": 3.6102104532163746,
+    "ttft_ms": 605.52657625,
+    "tokens_per_round": 5.982456140350878,
+    "token_gap_p99_ms": 3.63627125
+  },
+  {
+    "length": 256,
+    "variant": "shared",
+    "tpot_ms": 0.5610397091886608,
+    "itl_ms": 3.3563954532163747,
+    "ttft_ms": 607.860705,
+    "tokens_per_round": 5.982456140350878,
+    "token_gap_p99_ms": 3.38404875
+  },
+  {
+    "length": 256,
+    "variant": "group",
+    "tpot_ms": 0.5633435679374389,
+    "itl_ms": 3.370178187134503,
+    "ttft_ms": 606.03744125,
+    "tokens_per_round": 5.982456140350878,
+    "token_gap_p99_ms": 3.4004975
+  },
+  {
+    "length": 512,
+    "variant": "local",
+    "tpot_ms": 0.7149771236559139,
+    "itl_ms": 4.277319283625731,
+    "ttft_ms": 607.69129125,
+    "tokens_per_round": 5.982456140350878,
+    "token_gap_p99_ms": 4.2986949999999995
+  },
+  {
+    "length": 512,
+    "variant": "shared",
+    "tpot_ms": 0.6145506671554252,
+    "itl_ms": 3.676522412280702,
+    "ttft_ms": 608.78710875,
+    "tokens_per_round": 5.982456140350878,
+    "token_gap_p99_ms": 3.69977375
+  },
+  {
+    "length": 512,
+    "variant": "group",
+    "tpot_ms": 0.6146124034701858,
+    "itl_ms": 3.676891747076023,
+    "ttft_ms": 608.19756125,
+    "tokens_per_round": 5.982456140350878,
+    "token_gap_p99_ms": 3.70146875
+  }
+]

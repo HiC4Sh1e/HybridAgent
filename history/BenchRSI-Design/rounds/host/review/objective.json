@@ -1,0 +1,17 @@
+{
+  "metric": "host_pack_us",
+  "unit": "微秒每轮",
+  "direction": "min",
+  "scope": "cpu",
+  "family": "decode-host-pack",
+  "control": "isolated",
+  "contract": "CPython3.10/x64, TP8 host ABI v1, hot decode, Python call to materialized bytes, mixed 6K..1M B1/2/4/8 >=1024 generated",
+  "min_pairs": 12,
+  "margin": 0.03,
+  "model": "same-session-default",
+  "budget": "10次工具、6分钟、3000字符。软预算。",
+  "policy": {},
+  "allow": [
+    "baseline.py"
+  ]
+}

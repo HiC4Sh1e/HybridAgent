@@ -1,0 +1,10 @@
+{
+  "scope": "八卡 TP8、B1、1024 输出，四档等权策略选择",
+  "evidence": "rounds/index/evidence/by_length.json 与两份匿名方案。两者在 256K、512K 共同选择 group，历史中 shared 更快。",
+  "shared_gap": "observed",
+  "probe": "not_run",
+  "fresh_pairs": 0,
+  "independent_reference": true,
+  "budget_matched": false,
+  "evidence_sufficient": false
+}

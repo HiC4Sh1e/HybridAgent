@@ -54,5 +54,21 @@
     "label": "legacy",
     "location": "packages/ascend-bench-rsi-skill.zip",
     "edited_reports": []
+  },
+  {
+    "original": "BenchRSI-Design.zip",
+    "sha256": "904078c668459841f435cde4bb25523a406e5ea125d149ba97135ccb41410947",
+    "count": 205,
+    "label": "design",
+    "location": "history",
+    "edited_reports": []
+  },
+  {
+    "original": "Ascend-Panel-Skills.zip",
+    "sha256": "1c7300f3e7e364405a16cd152957017fd109847190d7f4a4f3bc654c048c0084",
+    "count": 34,
+    "label": "design",
+    "location": "packages/Ascend-Panel-Skills.zip",
+    "edited_reports": []
   }
 ]

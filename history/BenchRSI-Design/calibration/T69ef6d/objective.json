@@ -1,0 +1,15 @@
+{
+  "metric": "weighted_decode_tpot",
+  "unit": "ms/token",
+  "direction": "min",
+  "scope": "history",
+  "family": "version-choice",
+  "control": "isolated",
+  "contract": "TP8, B1, 1024 tokens, 64/128/256K, decode only",
+  "min_pairs": 5,
+  "margin": 0.01,
+  "model": "same-session-default",
+  "budget": "10次工具、6分钟、3000字符。软预算。",
+  "policy": {},
+  "allow": []
+}

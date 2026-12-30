@@ -1,0 +1,73 @@
+{
+  "scope": "history",
+  "contract_hash": "536931bf343e1af722f743542201aa5f84eb58ede43b3790a9e8f30db05818e5",
+  "artifact": "screen.jsonl.gz",
+  "rows": [
+    {
+      "id": "1",
+      "workload": "equal-length-64/128/256/512",
+      "aa": null,
+      "A": 0.55620369257087,
+      "B": 0.5571438318670576
+    },
+    {
+      "id": "2",
+      "workload": "equal-length-64/128/256/512",
+      "aa": null,
+      "A": 0.5561628054740957,
+      "B": 0.5570950366568914
+    },
+    {
+      "id": "3",
+      "workload": "equal-length-64/128/256/512",
+      "aa": null,
+      "A": 0.5561815835777126,
+      "B": 0.5570817766373412
+    },
+    {
+      "id": "4",
+      "workload": "equal-length-64/128/256/512",
+      "aa": null,
+      "A": 0.5561973558162268,
+      "B": 0.5571461779081134
+    },
+    {
+      "id": "5",
+      "workload": "equal-length-64/128/256/512",
+      "aa": null,
+      "A": 0.5561542204301075,
+      "B": 0.5570956549364614
+    },
+    {
+      "id": "6",
+      "workload": "equal-length-64/128/256/512",
+      "aa": null,
+      "A": 0.556205334799609,
+      "B": 0.5571795625610949
+    },
+    {
+      "id": "7",
+      "workload": "equal-length-64/128/256/512",
+      "aa": null,
+      "A": 0.5561905742913,
+      "B": 0.5571109359726295
+    },
+    {
+      "id": "8",
+      "workload": "equal-length-64/128/256/512",
+      "aa": null,
+      "A": 0.5562117546432063,
+      "B": 0.5571804838709677
+    }
+  ],
+  "outcomes": {
+    "A": {
+      "status": "ok",
+      "reason": "output digest, packet clock, speculative rounds and order checked"
+    },
+    "B": {
+      "status": "ok",
+      "reason": "output digest, packet clock, speculative rounds and order checked"
+    }
+  }
+}

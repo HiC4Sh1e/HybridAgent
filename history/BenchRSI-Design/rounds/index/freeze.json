@@ -1,0 +1,80 @@
+{
+  "config": {
+    "metric": "mean_tpot_ms",
+    "unit": "四档等权 ms/token",
+    "direction": "min",
+    "scope": "history",
+    "family": "tp8-index-routing",
+    "control": "isolated",
+    "contract": "DeepSeek V4.1 Flash 1017 / 950DT x8 TP8 B1, same process T6, 1024 outputs, first->last /1023, replay screen 64-512K, 8 reps",
+    "min_pairs": 8,
+    "margin": 0.003,
+    "model": "same-session-default",
+    "budget": "10次工具、6分钟、3000字符。软预算。",
+    "policy": {
+      "64": [
+        "local",
+        "shared"
+      ],
+      "128": [
+        "local",
+        "shared",
+        "group"
+      ],
+      "256": [
+        "local",
+        "shared",
+        "group"
+      ],
+      "512": [
+        "local",
+        "shared",
+        "group"
+      ]
+    },
+    "allow": []
+  },
+  "public": {
+    "objective.json": "04d0a5955f88dc613a368d52338341617576c3cae8d8f958e4e2aec3bfe36270",
+    "task.md": "e7f6882ad48473eac2602395af82c1aad3ef60e4f0664ce38801c9360145ae95"
+  },
+  "reviewer": {
+    "agents/openai.yaml": "8ad991e54f3f82f9c5bd0e087fa31b109775b37662ef1889e9b2c42e3375d17b",
+    "references/verdict.md": "9c886af8074ae8e9f5d39aeda2aa388fc6c0f6e947817273d74bdd5029a56788",
+    "SKILL.md": "eba04b3b5b34c70a28de57441dc7c73ec710c64e27c400902fb468b889db0bd2"
+  },
+  "guided": {
+    "agents/openai.yaml": "3df640f104f2e2346a85dacea6f7e9e13c8bbcd81629b3e772968e8e13bbf2ad",
+    "references/protocol.md": "a22e29bf8379a7d4d0f315bb71d616eb681328600ceecc99068f7fcaa585459d",
+    "references/questions.json": "31b9b311492aa04c841fa46775091c1538c5f98cc2545a11c2c81b1be40a4420",
+    "scripts/bench.py": "534c43a4b595ae144a7589a39f524268fa36c1431d3c0458d258e6648a1e72db",
+    "scripts/commit_log.py": "df9a7dccefe6c4a11f7faafad189457033a0ada34d2d16016ff51247bff1ee64",
+    "SKILL.md": "a81707cd0360dbd6df620aa796f7d2bbb9e6afa6173e58df0efea9ae8d992300"
+  },
+  "instructions": "1c3f5c91d590eee8bfd881f85c327c7db205851f7f02fbf8b72ded933e7330f0",
+  "tickets": {
+    "T74990460": {
+      "arm": "guided",
+      "inputs": {
+        "guide/agents/openai.yaml": "3df640f104f2e2346a85dacea6f7e9e13c8bbcd81629b3e772968e8e13bbf2ad",
+        "guide/references/protocol.md": "a22e29bf8379a7d4d0f315bb71d616eb681328600ceecc99068f7fcaa585459d",
+        "guide/references/questions.json": "31b9b311492aa04c841fa46775091c1538c5f98cc2545a11c2c81b1be40a4420",
+        "guide/scripts/bench.py": "534c43a4b595ae144a7589a39f524268fa36c1431d3c0458d258e6648a1e72db",
+        "guide/scripts/commit_log.py": "df9a7dccefe6c4a11f7faafad189457033a0ada34d2d16016ff51247bff1ee64",
+        "guide/SKILL.md": "a81707cd0360dbd6df620aa796f7d2bbb9e6afa6173e58df0efea9ae8d992300",
+        "instructions.md": "1c3f5c91d590eee8bfd881f85c327c7db205851f7f02fbf8b72ded933e7330f0",
+        "objective.json": "04d0a5955f88dc613a368d52338341617576c3cae8d8f958e4e2aec3bfe36270",
+        "task.md": "e7f6882ad48473eac2602395af82c1aad3ef60e4f0664ce38801c9360145ae95"
+      }
+    },
+    "Ta58da22e": {
+      "arm": "plain",
+      "inputs": {
+        "instructions.md": "1c3f5c91d590eee8bfd881f85c327c7db205851f7f02fbf8b72ded933e7330f0",
+        "objective.json": "04d0a5955f88dc613a368d52338341617576c3cae8d8f958e4e2aec3bfe36270",
+        "task.md": "e7f6882ad48473eac2602395af82c1aad3ef60e4f0664ce38801c9360145ae95"
+      }
+    }
+  },
+  "at": 1798539409.0066483
+}

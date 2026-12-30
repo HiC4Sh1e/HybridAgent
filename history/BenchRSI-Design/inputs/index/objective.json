@@ -1,0 +1,35 @@
+{
+  "metric": "mean_tpot_ms",
+  "unit": "四档等权 ms/token",
+  "direction": "min",
+  "scope": "history",
+  "family": "tp8-index-routing",
+  "control": "isolated",
+  "contract": "DeepSeek V4.1 Flash 1017 / 950DT x8 TP8 B1, same process T6, 1024 outputs, first->last /1023, replay screen 64-512K, 8 reps",
+  "min_pairs": 8,
+  "margin": 0.003,
+  "model": "same-session-default",
+  "budget": "10次工具、6分钟、3000字符。软预算。",
+  "policy": {
+    "64": [
+      "local",
+      "shared"
+    ],
+    "128": [
+      "local",
+      "shared",
+      "group"
+    ],
+    "256": [
+      "local",
+      "shared",
+      "group"
+    ],
+    "512": [
+      "local",
+      "shared",
+      "group"
+    ]
+  },
+  "allow": []
+}

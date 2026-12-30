@@ -1,0 +1,47 @@
+{
+  "pid": 45492,
+  "deadline": 1798541751.2657273,
+  "backend": "proposal-review",
+  "revision": 1,
+  "head": "incumbent",
+  "rejected": 1,
+  "rounds": 1,
+  "stage": "finished",
+  "heartbeat": 1798539703.2610347,
+  "progress_at": 1798539703.2610347,
+  "options": [
+    "panel"
+  ],
+  "reply_by": 1798541751.2657273,
+  "plan_digest": "bb8b1dc6a97172fec827c866c245613d30faa678d0b1d232fe518bffdca40570",
+  "scenarios": [
+    "decode-host-pack"
+  ],
+  "target": "host_pack_us",
+  "request": {
+    "id": "0f1212e9fdb14f1d8e8fb77ec8c20528",
+    "op": "try",
+    "revision": 1,
+    "candidate": "panel",
+    "why": "同预算比较全库引导对主机页表设计的影响，获准后以实测核对预测"
+  },
+  "collected": 2,
+  "total": 2,
+  "last": {
+    "preferred": "tie",
+    "measured": "uncertain",
+    "outcome": "uncertain",
+    "advice": [
+      "evidence: 不能把噪声范围当成等价范围，优先改善测量精度",
+      "expert: 对照真实差异，先查同解、问题难度和证据，不从篇幅推定引导不足",
+      "reviewer: 检查定量区间与缺失估计，禁止只扩大区间",
+      "evidence: 缺少可判配对，保持未定，不给评审员记正确",
+      "transfer: 不能作为新设备的发布证据"
+    ],
+    "result": "98267c77584b4a7ded90276cee1d5f69f18e8dbdd0ca021c2b5dfa4bfae19e07"
+  },
+  "accepted": false,
+  "advice": "review evidence",
+  "refresh": false,
+  "adopted": false
+}

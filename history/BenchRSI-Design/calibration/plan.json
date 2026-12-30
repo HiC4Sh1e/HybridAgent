@@ -1,0 +1,39 @@
+{
+  "items": {
+    "T69ef6d": {
+      "version": "pilot",
+      "inputs": {
+        "A.json": "f71ec9f57fd4f3c80ac47958a4cde83405b9cfd457f0cdadaa748151968f4e69",
+        "B.json": "f6f545a22152407ae8b1cef57c95f57d3730b95693ac636e4dfd46f41897abc5",
+        "objective.json": "ecabed115f972817ce1f08f4d2bfc16653aea4117cb3272208844996c2b15def",
+        "rubric/agents/openai.yaml": "8ad991e54f3f82f9c5bd0e087fa31b109775b37662ef1889e9b2c42e3375d17b",
+        "rubric/references/verdict.md": "9c886af8074ae8e9f5d39aeda2aa388fc6c0f6e947817273d74bdd5029a56788",
+        "rubric/SKILL.md": "eba04b3b5b34c70a28de57441dc7c73ec710c64e27c400902fb468b889db0bd2",
+        "task.md": "ec59858ee5a7c5276fcd1d32146acc5bd88f1e9e3d845484dcc53e4779a01104"
+      }
+    },
+    "T55ebf9": {
+      "version": "revised",
+      "inputs": {
+        "A.json": "f71ec9f57fd4f3c80ac47958a4cde83405b9cfd457f0cdadaa748151968f4e69",
+        "B.json": "f6f545a22152407ae8b1cef57c95f57d3730b95693ac636e4dfd46f41897abc5",
+        "objective.json": "ecabed115f972817ce1f08f4d2bfc16653aea4117cb3272208844996c2b15def",
+        "rubric/agents/openai.yaml": "8ad991e54f3f82f9c5bd0e087fa31b109775b37662ef1889e9b2c42e3375d17b",
+        "rubric/references/calibration.md": "92b756cb534ceeb5c3f8b8bc63d5ee026acf7fc225d242778b3284c05c5d6027",
+        "rubric/references/verdict.md": "9c886af8074ae8e9f5d39aeda2aa388fc6c0f6e947817273d74bdd5029a56788",
+        "rubric/SKILL.md": "c274ec1528b89aaa8c522aebb96dc1643040510716dbf8f4842241bd69616008",
+        "task.md": "ec59858ee5a7c5276fcd1d32146acc5bd88f1e9e3d845484dcc53e4779a01104"
+      }
+    }
+  },
+  "source": "bf87e0adc33b67b3a500f213cc29ae5b965eeb664eccf45e707ec7f3378bc568",
+  "profiles": {
+    "A": "five",
+    "B": "four"
+  },
+  "target": [
+    65536,
+    131072,
+    262144
+  ]
+}

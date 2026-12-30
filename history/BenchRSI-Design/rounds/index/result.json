@@ -1,0 +1,46 @@
+{
+  "outcome": "tie",
+  "stats": {
+    "winner": "tie",
+    "noise_screen": "tie",
+    "ci": [
+      0.0016623719121156523,
+      0.0017177018841638273
+    ],
+    "margin": 0.003,
+    "noise": null,
+    "values": {
+      "A": 0.556188415200391,
+      "B": 0.5571291825513196
+    },
+    "n": 8
+  },
+  "brier": 0.1154,
+  "correct_choice": true,
+  "regret": null,
+  "coverage": {
+    "A": false,
+    "B": false
+  },
+  "preferred": "tie",
+  "measured": "tie",
+  "scope": "history",
+  "family": "tp8-index-routing",
+  "versions": {
+    "guide": "9b7877feedcd76c738229860de9852be5b8a28131a0f4baa848b8b12531cd4fb",
+    "reviewer": "89aa37de1d8db9c3eeef8d1e29b070d1b1de7490eb567bce044f606fcf18018b"
+  },
+  "evidence": {
+    "by_length.json": "c37bcd2a45b3d8ccfbf7dfa7acff93808bfa082fb89dfb545593a67bfdfc3a2a",
+    "measurement.json": "bdc343acf39752c70072f3425b3c7cdc94abcb0f018314503bf9ac8f0af24d0f",
+    "receipt.json": "cad4ddca2e408cf4d9bc082f6af0c27c3af9e6b60d500aee4d7f4968cd74fbad",
+    "screen.jsonl.gz": "79f37e8c02370e022fd439e4bc0674d18a448128b3f28f455ecae90c5d27a80e"
+  },
+  "authorization": "6c687e101315a83589834681a1a51a8ad090fb6ef06ddfc0e86f350fb4cfdef1",
+  "scorer": "b2747157d952ce3cab3429aef756a03224002dbd1f20141fa92082831ca86b93",
+  "advice": [
+    "expert: 对照真实差异，先查同解、问题难度和证据，不从篇幅推定引导不足",
+    "reviewer: 检查定量区间与缺失估计，禁止只扩大区间",
+    "transfer: 不能作为新设备的发布证据"
+  ]
+}

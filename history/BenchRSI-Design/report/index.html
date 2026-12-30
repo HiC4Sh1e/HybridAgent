@@ -1,0 +1,100 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BenchRSI · 双专家与昇腾评审</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f8;color:#162f42;font:16px/1.82 "Segoe UI","Microsoft YaHei",sans-serif}
+header{background:#102b3d;color:white;padding:16px max(3vw,calc((100% - 1280px)/2));font-weight:600;font-size:21px}header span{font-size:14px;color:#b3dcd9;margin-left:24px}
+.wrap{display:grid;grid-template-columns:228px minmax(0,1fr);gap:24px;margin:auto;max-width:1310px;padding:25px 16px}
+aside{align-self:start;position:sticky;top:25px}a{color:#00645f;text-underline-offset:4px}aside a{display:block;border-left:3px solid #9cbec8;padding:8px 10px;text-decoration:none;font-size:14px;color:#243e52}aside a:hover{background:#e1efee}
+main{background:white;border:1px solid #d9e3ea;padding:22px 34px;border-radius:12px;min-width:0}h1{font-size:28px;line-height:1.4}h2{font-size:21px;margin-top:34px;border-top:1px solid #d6e5ea;padding-top:22px}
+strong{color:#006a5b}.table-wrap{overflow:auto}table{border-collapse:collapse;font-size:14px;min-width:580px;width:100%}td,th{padding:8px;border:1px solid #d5e2e7;text-align:left}th{background:#e6f0f4}tr:nth-child(even){background:#f6fafb}
+p,li{overflow-wrap:anywhere}li{margin-bottom:8px}.boxes{display:grid;gap:12px;grid-template-columns:1fr 1fr}section{border:1px solid #bad9d3;background:#f2faf9;padding:14px 20px;border-radius:8px;font-size:14px}
+input{display:block;width:100%;margin:10px 0;accent-color:#08736a}output{font-size:18px;font-weight:600;color:#125779}button{padding:5px 12px;background:white;color:#06495a;border:1px solid #81b6c7;border-radius:5px;cursor:pointer}
+.note{font-size:14px;color:#516576}.note button{margin-left:8px}section p{margin:4px 0}
+@media(max-width:990px){.wrap{display:block;padding:8px}aside{display:none}main{padding:16px}}@media(max-width:650px){.boxes{grid-template-columns:1fr}h1{font-size:23px}header span{display:none}}
+@media print{aside,header,.boxes,.note{display:none}.wrap{display:block}main{border:none}}
+</style><header>BenchRSI <span>昇腾推理服务评测　/　设计、评审与实证</span></header>
+<div class="wrap"><aside><a href="#section-6">01　默认工作流</a>
+<a href="#section-21">02　如何认定引导有效</a>
+<a href="#section-38">03　主机页表提交实测</a>
+<a href="#section-56">04　八卡索引策略历史盲回放</a>
+<a href="#section-75">05　评审员如何依据实测改进</a>
+<a href="#section-88">06　下一轮的两个改动方向</a></aside><main><h1 id="section-0">BenchRSI ｜ 双专家设计与昇腾独立评审</h1>
+<p><strong>核心结论</strong>　引导可以达标而无需赢过普通专家。两次先导实验评审均判平。八卡历史回放支持实质接近，CPU 实测因噪声无法确认等价。高级专家单独获选 0 次，普通专家单独获选 0 次。样本不足以判断 Skill 带来净提升，也不足以判断当前模型的能力上限。</p>
+<p>建议保留现行专家版，单独试验改写后的问题。新评审员在另一个历史案例上给出了更准确的概率预测，需新场景复验。两次试验都没有生产实施许可。仅在主机临时目录做了获批的 CPU 对照，并离线复算已有硬件数据。</p>
+<div class="boxes"><section data-lo="-2.432903365339473" data-hi="4.435965093642464" data-noise="8.136326660684471"><b>主机页表 · CPU 实测</b><p>95% 差值区间　-2.433% 至 +4.436%</p>
+    <label>等价门槛　±<strong>3%</strong><input aria-label="主机页表 · CPU 实测" type="range" min="0" step="0.1" max="10" value="3"></label>
+    <output></output></section><section data-lo="0.16623719121156522" data-hi="0.17177018841638272" data-noise="0"><b>索引路由 · 八卡历史回放</b><p>95% 差值区间　+0.166% 至 +0.172%</p>
+    <label>等价门槛　±<strong>0.3%</strong><input aria-label="索引路由 · 八卡历史回放" type="range" min="0" step="0.01" max="1" value="0.3"></label>
+    <output></output></section></div><p class="note">拖动门槛观察判定变化。正差有利于高级专家，方向胜出仍需超过噪声保护值。仅作敏感性分析，原判定不变。<button>恢复默认</button></p><h2 id="section-6">01　默认工作流</h2>
+<div class="table-wrap"><table><thead><tr><th>顺序</th><th>负责者</th><th>可见材料</th><th>交付与约束</th></tr></thead><tbody>
+<tr><td>1</td><td>主持者</td><td>目标、资源、完整实验案卷</td><td>固定主指标、实际容差、硬约束、工作负载、工具预算与停止条件</td></tr>
+<tr><td>2</td><td>高级专家</td><td>共同任务和完整 70 题、ascend-serving-eval</td><td>独立设计并论证，不能实施</td></tr>
+<tr><td>2</td><td>普通专家</td><td>相同任务与交付格式，无额外技能</td><td>同模型、同预算独立设计，不能实施</td></tr>
+<tr><td>3</td><td>评审员</td><td>公共任务、匿名 A/B、ascend-design-review</td><td>评审两案，封存优选、各自许可、胜平负概率和可证伪预测</td></tr>
+<tr><td>4</td><td>获准的实现者</td><td>自己的方案、公共基线及许可</td><td>忠实实现批准内容，任何实质改动重新评审</td></tr>
+<tr><td>5</td><td>主持者与 HybridRSI</td><td>回执、日志、配对证据和版本</td><td>解盲，分别评估专家引导质量与评审预测误差</td></tr>
+</tbody></table></div>
+<p>主持者负责分发和核验，不投票。默认每题三位决策参与者，评审后可复用获准专家或派独立执行者。流程通过 HybridRSI 模式 A 的 Board、版本化命令和心跳跟踪。方案许可有 primary、control、none 三档。control 只准隔离验证，不能用作上线许可。落选案未经单独批准，不做对照也不推算它的表现。</p>
+<p><strong>隔离边界。</strong> 实验使用独立新上下文和各自的目录，评审材料不包含分组、历史成绩或实测答案。两专家只在有无完整技能与题库上作预定干预。默认模型相同，预算每人 10 次工具、6 分钟、3000 字符。时间和工具数为软预算，实际调用成本未硬计量。共享文件系统按指令隔离，正式盲测还需独立挂载和访问审计。两题随机化后高级专家恰好都对应 A，因此没有排除位置偏好。</p>
+<h2 id="section-21">02　如何认定引导有效</h2>
+<p>每题记录方案优选、工程实测、引导达标与共同盲区四个判断。考察专家是否找到关键约束、给出独立成本模型、提出能推翻结论的试验、保护精度与回退。逐条列证据，避免按术语数量或文风评分。</p>
+<div class="table-wrap"><table><thead><tr><th>情形</th><th>接受与处理</th></tr></thead><tbody>
+<tr><td>高级专家获选</td><td>计入优选率，保留后续实测结论</td></tr>
+<tr><td>两案都满足硬合同，高级专家实测更好</td><td>相对达标，只有新题复验才能支撑普遍增益</td></tr>
+<tr><td>两案都满足硬合同，实测差异完整落入等价范围</td><td>相对达标，停止本题追优，可优先采用更简单、维护成本低的实现</td></tr>
+<tr><td>两案总体接近，却共同漏掉更好方案</td><td>仍可接受相对结果，同时记录绝对差距，另行检查共同假设</td></tr>
+<tr><td>评审平局，实测跨出等价范围但不足以判胜</td><td>保留设计接近，实测未定，不算已确认等价</td></tr>
+<tr><td>缺少授权对照、硬合同失败、双方都错误</td><td>不计为实测达标。区分没有证据与观察到错误</td></tr>
+</tbody></table></div>
+<p><strong>主指标的计算。</strong> 低者优时取对称差 2(B−A)/(A+B)，正值有利于 A，高者优时反向。对整对观测重采样 3000 次。方向胜出要求 95% 区间跨过事前设定的业务阈值和 A/A 噪声保护值。等价要求区间完全在原等价带内。试验期间发现把噪声保护值也当成等价带会误判，因此在主机数据产生后收紧了等价规则，报告同时披露原筛选与收紧后的判断。这是探索性校准，不能当作事前注册的确认实验。</p>
+<p>两次先导均保留原看板、评分与裁决，后续按新引导标准独立复算。专家和评审员的判断不追溯修改。两题共同计入分母，设计并列 2/2，实测证实接近 1/2，未定 1/2。两个层级的测量不能合并估算性能增益。</p>
+<h2 id="section-38">03　主机页表提交实测</h2>
+<p><strong>任务。</strong> 昇腾八卡解码服务需要把可变页表按活跃槽序物化为不可变的紧凑字节串。禁止缓存、扩展编译和改变设备接口。混合 6K 到 1M 上下文及 1、2、4、8 槽，测量抽取的主机提交轮次。公开基线逐元素编码。两案共同选择按行批量转换、单槽直接导出、多槽一次拼接。</p>
+<div class="table-wrap"><table><thead><tr><th>项目</th><th>高级专家 A</th><th>普通专家 B</th></tr></thead><tbody>
+<tr><td>关键区别</td><td>每行创建数组，按结果长度累计偏移</td><td>空行保留偏移并跳过转换</td></tr>
+<tr><td>方案证据</td><td>给出页数交点与单数组对照</td><td>给出净收益交点和区间复测规则</td></tr>
+<tr><td>评审主机预测</td><td>85 至 240 微秒</td><td>85 至 240 微秒</td></tr>
+<tr><td>实测中位数</td><td>72.527 微秒</td><td>72.369 微秒</td></tr>
+<tr><td>正确性</td><td>194 次检查通过</td><td>194 次检查通过</td></tr>
+</tbody></table></div>
+<p>公开基线为 555.314 微秒。两案均在获批后独立实现。临时目录交替执行 16 对，另有 A/A，每组包含 28 种输入。检查空槽、满八槽、空行、顺序、边界页号与原地改写后的旧结果。两案相差约 0.22%，配对区间为 −2.43% 至 +4.44%，超出预设 ±3% 业务范围。A/A 保护值为 8.14%，用它扩大等价带会把本题筛成平局。最终记为 <strong>实测未定</strong>，评审员给出的 94% 平局概率不计入有效校准得分。以上都是 CPU 微基准，无法给出 NPU 端到端 TPOT 的提升。</p>
+<p><strong>反馈。</strong> 两个绝对预测都偏高。评审员下一版要求分开固定、逐槽、逐元素和物化成本，对经验系数注明出处。高级专家建议的斜率对照有助于验证原因，但尚无证据表明额外提示使这一实现更快。</p>
+<p><a href="../rounds/host/review/A.json" target="_blank" rel="noopener noreferrer">主机匿名方案 A</a>　<a href="../rounds/host/review/B.json" target="_blank" rel="noopener noreferrer">方案 B</a>　<a href="../rounds/host/review/verdict.json" target="_blank" rel="noopener noreferrer">原裁决</a>　<a href="../rounds/host/evidence/timings.json" target="_blank" rel="noopener noreferrer">原始计时</a></p>
+<h2 id="section-56">04　八卡索引策略历史盲回放</h2>
+<p>本题来自 HybridInfer 的 benchmarks/data/main29/screen.jsonl.gz，DeepSeek-V4.1-Flash-1017、Ascend 950DT × 8、TP8、B1、T6。两位专家只看路径机制与近似基线。评审员在获得实测前选择平局，概率 73%，批准两案做离线对比。每档每策略 1 次预热、8 次正式，每个请求输出 1024 token，前缀只留末尾 128 token 未命中。</p>
+<div class="table-wrap"><table><thead><tr><th>用户上下文</th><th>本地 TPOT</th><th>共享 Gather</th><th>共享后再分片</th><th>高级专家</th><th>普通专家</th></tr></thead><tbody>
+<tr><td>64K</td><td>0.520920</td><td>0.517157</td><td>不启用分片</td><td>共享</td><td>本地</td></tr>
+<tr><td>128K</td><td>0.545764</td><td>0.529641</td><td>0.533213</td><td>共享</td><td>共享</td></tr>
+<tr><td>256K</td><td>0.603466</td><td>0.561040</td><td>0.563344</td><td>再分片</td><td>再分片</td></tr>
+<tr><td>512K</td><td>0.714977</td><td>0.614551</td><td>0.614612</td><td>再分片</td><td>再分片</td></tr>
+</tbody></table></div>
+<p>单位为 ms/token。按 variant、长度和重复编号配对，核对 96 条正式记录以及 12 条预热记录。输出摘要、投机轨迹、正逆轮换次序和首末交付时钟通过核对。每轮交付约 5.982 个 token。64K 共享与本地的轮耗时分别约 3.094、3.116 ms。投机净产出相同，主要差异来自轮耗时。见<a href="../rounds/index/evidence/by_length.json" target="_blank" rel="noopener noreferrer">分档结果</a>。</p>
+<p><strong>结果。</strong> 四档等权 TPOT 为 0.556188 和 0.557129 ms/token。A 约快 0.169%，区间为 +0.166% 至 +0.172%，完全落在预设 ±0.3% 内。高级专家在 64K 判断方向更好，整体可接受为接近。评审员正确预测了平局，三分类 Brier 为 0.1154，但其两份预测区间均高于实际。历史记录没有独立 A/A，这组区间只说明单进程重复下的变异。</p>
+<p><strong>共同盲区。</strong> 两案在 256K 和 512K 都加了分片。去掉分片，256K 观测均值降低约 0.41%，512K 变化很小。四档都走共享时均值为 0.555597，距高级方案约 0.11%。这个事后参考用来找共同盲区，不能当成独立验证的最优值。高级专家提出比较所有合法表，普通专家提出逐档反转条件。两者均没有拿到通信关键路径的实际标定，不能由共同判断偏差推出模型能力已达极限。</p>
+<p><a href="../rounds/index/review/A.json" target="_blank" rel="noopener noreferrer">路由方案 A</a>　<a href="../rounds/index/review/B.json" target="_blank" rel="noopener noreferrer">方案 B</a>　<a href="../rounds/index/review/verdict.json" target="_blank" rel="noopener noreferrer">原裁决</a>　<a href="../rounds/index/evidence/screen.jsonl.gz" target="_blank" rel="noopener noreferrer">原始记录</a></p>
+<h2 id="section-75">05　评审员如何依据实测改进</h2>
+<p>根据上述误差，加入成本斜率、反转条件、共同假设和局部差异的检查。另用两名独立评审员，在同一固定的历史版本选择题上比较新版和先导版。两者获得相同的 6K、16K 观测，预测 64K、128K、256K 的等权 TPOT。该题只衡量评审员，未计入专家优选率。主持者接触过历史资料，评审员没有获得目标区间的实测答案。</p>
+<div class="table-wrap"><table><thead><tr><th>评审员</th><th>选择</th><th>真实类别概率</th><th>Brier 越低越好</th><th>预测范围平均宽度</th><th>命中</th></tr></thead><tbody>
+<tr><td>先导版</td><td>B</td><td>71%</td><td>0.1302</td><td>0.1355</td><td>2/2</td></tr>
+<tr><td>修订版</td><td>B</td><td>78%</td><td>0.0728</td><td>0.0778</td><td>2/2</td></tr>
+</tbody></table></div>
+<p>两位评审员均选中 B。历史版本 A 五核单图为 0.616276 ms/token，B 四核双图为 0.581126 ms/token，降约 5.70%。两版在不同进程运行，且版本变化不限于核数。三档 TTFT 分别增加约 7.49、14.69、28.84 ms，本题没有设 TTFT 硬门槛。只核对重复序列，不外推开放问题精度。Brier 是三个类别预测概率与真实类别指示值的平方差之和。单题的改善不能证明长期校准更好。最终评审入口另补充接受接近、禁止臆断能力上限的说明，未对这句追加说明做单独对照。</p>
+<p><a href="../calibration/plan.json" target="_blank" rel="noopener noreferrer">校准题版本与封存摘要</a>　<a href="../calibration/result.json" target="_blank" rel="noopener noreferrer">预测与评分</a>　<a href="../calibration/heldout.json" target="_blank" rel="noopener noreferrer">历史目标数据</a></p>
+<h2 id="section-88">06　下一轮的两个改动方向</h2>
+<ul>
+<li><strong>专家轴。</strong> 保留正式 ascend-serving-eval v1.1。另存候选 R05、P03、G05，分别追问固定与逐元素成本、撤销共同分片步骤、共享读取的反转边界。候选 Skill 增加独立撤销与反证方法。未过独立复验，不自动替换正式版。</li>
+<li><strong>评审轴。</strong> 评审员不接触角色身份，以实际结果校准量级、风险、概率和误选损失。不得用高级专家获选次数训练裁判。每次只改一个角色，锁定另一方。审查长期可维护性和迁移代价，避免单个微基准驱动生产决策。</li>
+<li><strong>能力边界。</strong> 如果两者共同偏离独立参考，先在退役材料中给双方同一句不泄露答案的提示，另起上下文再给同样的必要观测。提示后改善就尝试改题，观测后改善就补数据。相同预算、信息充分且有独立参考，至少两次全新配对仍停滞，才标为可能受当前模型或预算限制。允许接受并停止，不继续追逐胜率。</li>
+<li><strong>停止机制。</strong> 默认最多 5 轮。同版本和同档位连续 3 个新场景实测更好或接近，停止并提交人工复核。连续 3 轮没有实测确认则暂停并重新设计。每个正式场景都计入总轮次，不跳过未定结果。无自动部署、推送或合入。</li>
+</ul>
+<p>本轮保留此前两题原审计轨迹，后续工具进一步收紧匿名、测量日志与授权检查。新增流程已有 16 项自动化测试，包含使用实际 HybridRSI 看板的合成联通测试。试题、工具、评分和复算均包含在交付包中。参见<a href="../README.md" target="_blank" rel="noopener noreferrer">复算与启动</a>、<a href="../skills/ascend-bench-rsi/SKILL.md" target="_blank" rel="noopener noreferrer">现行控制器</a>、<a href="../skills/ascend-design-review/SKILL.md" target="_blank" rel="noopener noreferrer">评审员</a>、<a href="../skills/ascend-bench-rsi/references/guidance.md" target="_blank" rel="noopener noreferrer">引导判断标准</a>。</p></main></div>
+<script>
+const cards=[...document.querySelectorAll('section')];
+function update(s){
+ const v=+s.querySelector('input').value,lo=+s.dataset.lo,hi=+s.dataset.hi,d=Math.max(v,+s.dataset.noise);
+ s.querySelector('strong').textContent=v.toFixed(2)+'%';
+ s.querySelector('output').textContent=lo>d?'高级专家更快':hi < -d?'普通专家更快':lo>=-v&&hi<=v?'实质接近，可接受':'证据不足，保留未定';
+}
+cards.forEach(s=>{s.oninput=()=>update(s);update(s)});
+document.querySelector('button').onclick=()=>cards.forEach(s=>{const el=s.querySelector('input');el.value=el.defaultValue;update(s)})
+</script></html>
