@@ -1,0 +1,102 @@
+P03 G07 | paired runs, 64 outputs per replay
+initial 6144 0.582135 0.583371 gain_pct -0.212 packet_fields 0 L20 0
+initial 16384 0.586873 0.588037 gain_pct -0.198 packet_fields 0 L20 0
+initial 65536 0.61133 0.621294 gain_pct -1.63 packet_fields 73 L20 30044
+initial 131072 0.642261 0.652276 gain_pct -1.559 packet_fields 0 L20 0
+initial 262144 0.711349 0.73078 gain_pct -2.732 packet_fields 0 L20 0
+initial 524288 0.837924 0.897948 gain_pct -7.163 packet_fields 0 L20 0
+optimized 6144 0.581743 0.582463 gain_pct -0.124 packet_fields 0 L20 0
+optimized 16384 0.586985 0.587677 gain_pct -0.118 packet_fields 0 L20 0
+optimized 65536 0.611093 0.612387 gain_pct -0.212 packet_fields 73 L20 30044
+optimized 131072 0.641194 0.6407 gain_pct 0.077 packet_fields 0 L20 0
+optimized 262144 0.707754 0.699883 gain_pct 1.112 packet_fields 0 L20 0
+optimized 524288 0.837409 0.818623 gain_pct 2.243 packet_fields 0 L20 0
+same ordinal prefix {'counts': {'repeat': {'pairs': 24, 'compared': 24, 'rounds': 264}, 'probe': {'pairs': 48, 'compared': 46, 'rounds': 464}}, 'aligned_rounds': 728, 'checked_indices': 143130624, 'diverged': [[131072, 93, 'first'], [131072, 93, 'second']], 'no_common_rounds': [[131072, 93, 'first'], [131072, 93, 'second']], 'output_checks': 144}
+64K replay first kept [6, 5, 6, 5, 6, 5, 6, 5] output_digest_count 1
+P01 P05 P06 P07 P08 P09 | old batch graph, averages per layer across measured rounds
+6K mean/max/argmax {'attn_us': [13917.22, 13920.79, 3], 'moe_us': [13077.96, 13080.35, 4], 'normal_wait_local_us': [2398.13, 2413.45, 2], 'normal_poll_us': [880.19, 910.24, 3], 'moe_poll_us': [1098.13, 1128.02, 6]} experts_layer_mean_max_ratio 19.6935 26.432292 1.3422
+512K mean/max/argmax {'attn_us': [29220.18, 29229.56, 0], 'moe_us': [13725.86, 13735.08, 0], 'normal_wait_local_us': [2432.74, 2450.07, 2], 'normal_poll_us': [1144.98, 1303.54, 0], 'moe_poll_us': [1447.27, 1660.02, 0]} experts_layer_mean_max_ratio 19.4887 25.916667 1.3298
+mixed mean/max/argmax {'attn_us': [19550.8, 19556.36, 1], 'moe_us': [13260.9, 13266.0, 4], 'normal_wait_local_us': [2407.09, 2420.98, 4], 'normal_poll_us': [1164.85, 1339.32, 0], 'moe_poll_us': [1218.6, 1271.64, 5]} experts_layer_mean_max_ratio 19.6734 26.34375 1.3391
+scale-screen screen_decode auto bad_ranks_nonzero 0 36
+scale-screen screen_decode dual bad_ranks_nonzero 26 36
+scale-screen screen_decode flow bad_ranks_nonzero 0 36
+scale-screen screen_decode flow_dual bad_ranks_nonzero 27 36
+scale-screen screen_decode flow_wire bad_ranks_nonzero 0 36
+scale-screen screen_decode wire bad_ranks_nonzero 0 36
+6K 8 gain_pct {'auto': 0.0, 'flow': 7.536, 'flow_wire': 9.152, 'wire': 1.412}
+512K 8 gain_pct {'auto': 0.0, 'flow': 4.22, 'flow_wire': 6.009, 'wire': 0.995}
+512K 4 gain_pct {'auto': 0.0, 'flow': 4.68, 'flow_wire': 4.919, 'wire': -0.153}
+scale-rows screen_index auto bad_ranks_nonzero 0 18
+scale-rows screen_index flow_dual bad_ranks_nonzero 18 18
+scale-rows screen_index v17 bad_ranks_nonzero 0 18
+scale-rows screen_index v18 bad_ranks_nonzero 0 18
+scale-rows screen_index v19 bad_ranks_nonzero 0 18
+scale-rows screen_decode auto bad_ranks_nonzero 0 72
+scale-rows screen_decode flow_dual bad_ranks_nonzero 44 72
+scale-rows screen_decode v17 bad_ranks_nonzero 0 72
+scale-rows screen_decode v18 bad_ranks_nonzero 0 72
+scale-rows screen_decode v19 bad_ranks_nonzero 0 72
+6K 8 gain_pct {'auto': 0.0, 'v17': 0.021, 'v18': 0.023, 'v19': 0.012}
+524288 8 gain_pct {'auto': 0.0, 'v17': 6.48, 'v18': 1.028, 'v19': 7.544}
+scale-select same experts 30.0 36.0 wire/dual relative_L2_nonzero 0 38
+scale-select overlap experts 21.0 24.0 wire/dual relative_L2_nonzero 0 40
+scale-select independent experts 55.0 66.0 wire/dual relative_L2_nonzero 0 0
+scale-rows same experts 30.0 36.0 wire/dual relative_L2_nonzero 0 0
+scale-rows overlap experts 21.0 24.0 wire/dual relative_L2_nonzero 0 0
+scale-rows independent experts 55.0 66.0 wire/dual relative_L2_nonzero 0 0
+scale request_batches_by_limit {64: 180, 1024: 0, 32768: 10}
+524288 tuned end_round [5462, 5462, 5470, 5462, 5462, 5462, 5462, 5480] idle 118 spread_ms 724.352 max_TPOT_ms 6.695165 e2e_tok_s 1174.435
+524288 stock end_round [5462, 5462, 5470, 5462, 5462, 5462, 5462, 5480] idle 118 spread_ms 830.47 max_TPOT_ms 7.665464 e2e_tok_s 1027.986
+mixed stock end_round [5462, 5462, 5462, 5462, 5462, 5462, 5462, 5462] idle 0 spread_ms 0.0 max_TPOT_ms 5.97947 e2e_tok_s 1319.869
+mixed tuned end_round [5462, 5462, 5462, 5462, 5462, 5462, 5462, 5462] idle 0 spread_ms 0.0 max_TPOT_ms 5.370376 e2e_tok_s 1467.52
+scale-check request_batches_by_limit {64: 176, 1024: 0, 32768: 0}
+G01 G02 G03 | device summary archive
+five-stock 6144 mean/max/busy/gap_us 3295.52 3297.153 3291.581 3.938 target_us 2935.533 rounds 11 count_rows 0
+five-stock 262144 mean/max/busy/gap_us 4017.306 4019.38 4013.328 3.978 target_us 3654.638 rounds 11 count_rows 0
+five-initial 6144 mean/max/busy/gap_us 3317.466 3323.869 3313.482 3.984 target_us 2932.857 rounds 11 count_rows 0
+five-initial 262144 mean/max/busy/gap_us 4159.788 4161.839 4155.791 3.997 target_us 3789.479 rounds 11 count_rows 0
+five-optimized 6144 mean/max/busy/gap_us 3291.205 3292.334 3287.221 3.984 target_us 2933.885 rounds 11 count_rows 0
+five-optimized 262144 mean/max/busy/gap_us 3966.607 3968.633 3962.582 4.026 target_us 3607.545 rounds 11 count_rows 0
+stock-1k-five 6144 mean/max/busy/gap_us 3283.166 3283.353 3277.665 5.501 target_us 2922.773 rounds 171 count_rows 8
+stock-1k-five 262144 mean/max/busy/gap_us 4004.288 4004.326 3998.956 5.332 target_us 3644.457 rounds 171 count_rows 8
+stock-1k-four 6144 mean/max/busy/gap_us 3079.032 3079.093 3074.02 5.012 target_us 2749.159 rounds 171 count_rows 8
+stock-1k-four 262144 mean/max/busy/gap_us 3788.212 3788.29 3783.329 4.883 target_us 3457.053 rounds 171 count_rows 8
+synthetic ascend950 counts [11, 11, 11, 11, 11, 11, 11, 11] ACCEPT 11 5.0 per_rank_counts False
+synthetic ascend950 counts [10, 11, 11, 11, 11, 11, 11, 11] ACCEPT 11 4.943 per_rank_counts False
+synthetic ascend950 counts [10, 12, 11, 11, 11, 11, 11, 11] ACCEPT 11 5.0 per_rank_counts False
+stock-1k-five rank0 minus one round REJECT incomplete per-rank kernel coverage
+G08 | freshly created mock workers, real load_prefixes and prepare_chunks prefill guard
+[7, 8] same_handle True same_object False REACHED_PREFILL
+[7, 9] same_handle False same_object False stale prefix handle or slot order
+P10 G10 | call real reset dispatcher with no physical lanes
+[6144, 6144] both_v13
+[65535, 65535] both
+[65536, 65536] both_v19
+[524288, 524288] both_v19
+[524289, 524289] both_v11
+[6144, 524288] lanes_v13_v19
+[524288, 6144] both_v11
+five_rows 524276 ACCEPT
+five_rows 524277 REJECT prompt plus decode exceeds the reserved KV bank
+five_rows 524288 REJECT prompt plus decode exceeds the reserved KV bank
+P04 G05 G09 | constructed CPU examples only
+softmax 7.842057810981324 single 7.842057810981324 bad_local_mean 4.768941421369995 empty None
+same logical/unique_B 4096 2048
+partial logical/unique_B 4096 3072
+disjoint logical/unique_B 4096 4096
+reverse logical/unique_B 4096 2048
+dup logical/unique_B 4096 2048
+page logical/unique_B 3072 2048
+empty logical/unique_B 1024 1024
+tiles 0 lanes 10 empty 10 max 0
+tiles 0 lanes 30 empty 30 max 0
+tiles 1 lanes 10 empty 9 max 1
+tiles 1 lanes 30 empty 29 max 1
+tiles 29 lanes 10 empty 0 max 3
+tiles 29 lanes 30 empty 1 max 1
+tiles 30 lanes 10 empty 0 max 3
+tiles 30 lanes 30 empty 0 max 1
+tiles 31 lanes 10 empty 0 max 4
+tiles 31 lanes 30 empty 0 max 2
+tiles 8209 lanes 10 empty 0 max 821
+tiles 8209 lanes 30 empty 0 max 274

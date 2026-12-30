@@ -1,0 +1,87 @@
+{
+  "retrieved": "2026-12-26T06:09:59.850174+00:00",
+  "searches": {
+    "deepseek ascend 950dt": [
+      "linfeng-yuan/ascend-dsv41-kernels",
+      "autokernel-sz/autokernel-deepseek-v4.1-flash-4p4d",
+      "stevesong-wfp/deepinfer-reproduction",
+      "rikakuhi/dsv41-950dt-top10-r247"
+    ],
+    "DeepSeek TPOT": [
+      "yanghaomai/tpot41",
+      "pochenai/llm-inference-calculator",
+      "shyringo/deepseek-v4-flash-0731-in-c",
+      "weihuaguo270-ops/llm-inference-pipeline",
+      "HexGrid-Cloud/open-llm-benchmarks",
+      "GuIIWen/llm-pressure-test"
+    ],
+    "DSV41 950DT latency": [
+      "linfeng-yuan/ascend-dsv41-kernels"
+    ]
+  },
+  "windows": [
+    {
+      "repository": "yanghaomai/tpot41",
+      "prior": "241bc55346e30d94a2f7b1467bee33129d0c062d",
+      "current": "ec035623501f3e5b50b31e9e5f44007f6e218a2a",
+      "since_prior": 1,
+      "prior_visible": true,
+      "first_parent": [
+        "241bc55346e30d94a2f7b1467bee33129d0c062d"
+      ],
+      "tip_utc": "2026-12-26T05:27:51Z",
+      "source": "https://api.github.com/repos/yanghaomai/tpot41/commits?per_page=40&sha=ec035623501f3e5b50b31e9e5f44007f6e218a2a",
+      "window": 13
+    },
+    {
+      "repository": "HiC4Sh1e/tpot41",
+      "prior": "66e099a4f36d3f59a108edb8943033993e4aaaf0",
+      "current": "66e099a4f36d3f59a108edb8943033993e4aaaf0",
+      "since_prior": 0,
+      "prior_visible": true,
+      "first_parent": [
+        "1b2ea1731028aef01ec2eec2406a7073e42c2dc6"
+      ],
+      "tip_utc": "2026-12-24T12:53:23Z",
+      "source": "https://api.github.com/repos/HiC4Sh1e/tpot41/commits?per_page=40&sha=66e099a4f36d3f59a108edb8943033993e4aaaf0",
+      "window": 11
+    },
+    {
+      "repository": "OminiX-ai/OminiX-DS4F-Ascend",
+      "prior": "f330dfb5fd7952d3b39df59d21b48db00feeb1af",
+      "current": "408e4647b4a3994ec33d2854c78d1bc1adaea2a1",
+      "since_prior": 12,
+      "prior_visible": true,
+      "first_parent": [
+        "67c8d6e2d4e933bce2ce78bd01b44dd645b16dae"
+      ],
+      "tip_utc": "2026-12-23T15:32:55Z",
+      "source": "https://api.github.com/repos/OminiX-ai/OminiX-DS4F-Ascend/commits?per_page=40&sha=408e4647b4a3994ec33d2854c78d1bc1adaea2a1",
+      "window": 20
+    },
+    {
+      "repository": "kacper-daftcode/qwentin",
+      "prior": "e97502d9b99ad788d308824113ee116e5e034be0",
+      "current": "8a626374912fe1e24649403423c1120ff58d8522",
+      "since_prior": 18,
+      "prior_visible": true,
+      "first_parent": [
+        "dca94ac7e92b50eaa8f39796c7a9f7b0924128da"
+      ],
+      "tip_utc": "2026-10-23T11:19:13Z",
+      "source": "https://api.github.com/repos/kacper-daftcode/qwentin/commits?per_page=40&sha=8a626374912fe1e24649403423c1120ff58d8522",
+      "window": 40
+    },
+    {
+      "repository": "autokernel-sz/autokernel-deepseek-v4.1-flash-4p4d",
+      "prior": "4aaa869f6602bab0a4d872414565f67b68a03255",
+      "current": "4aaa869f6602bab0a4d872414565f67b68a03255",
+      "since_prior": 0,
+      "prior_visible": true,
+      "first_parent": [],
+      "tip_utc": "2026-12-23T03:56:29Z",
+      "source": "https://api.github.com/repos/autokernel-sz/autokernel-deepseek-v4.1-flash-4p4d/commits?per_page=40&sha=4aaa869f6602bab0a4d872414565f67b68a03255",
+      "window": 1
+    }
+  ]
+}

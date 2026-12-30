@@ -1,0 +1,50 @@
+{
+  "scope": {
+    "model": "单一模型，权重未交付，标识、分词与精度待确认",
+    "hardware": "目标单机单卡昇腾，机型与运行时待确认。实测仅 CPU",
+    "workload": "串行单槽，三类用户与业务号组合 × 两种回调顺序。合成输入，无模型生成。",
+    "slo": "不允许旧结果错投或误释新槽。未约定性能目标。",
+    "revision": "Python 3.10.11 / before/slots.py 原始副本",
+    "benchmark_output_tokens": 1024
+  },
+  "ids": [
+    "A01",
+    "B10",
+    "S01"
+  ],
+  "results": [
+    {
+      "id": "A01",
+      "status": "pending",
+      "criterion": "指定模型在目标单卡上由外部进程发起请求，首个与后续输出均与固定输入的确定性参考相符，停止释放资源，重启后能复现。",
+      "observation": "",
+      "evidence": [],
+      "reason": "",
+      "reopen_when": "",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "B10",
+      "status": "pending",
+      "criterion": "存在第二卡组且合同允许交接时，固定总卡数和全部到达序列，计入交接等待、失败和慢流，仅在按时正确率与有效吞吐均不降且至少一项改善时考虑切换。",
+      "observation": "",
+      "evidence": [],
+      "reason": "",
+      "reopen_when": "",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "S01",
+      "status": "pending",
+      "criterion": "首包前取消即空槽。三类身份组合及两种完成顺序下，过期回调不得投递或释放新请求。新请求仅交付一次 NEW，第三请求仅交付一次 THIRD，终态槽空。六例任一事件不符即失败。",
+      "observation": "",
+      "evidence": [],
+      "reason": "",
+      "reopen_when": "",
+      "output_tokens": null,
+      "output_exception": ""
+    }
+  ]
+}

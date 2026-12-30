@@ -3,12 +3,13 @@
   python bench.py list [筛选条件]
   python bench.py ask  [筛选条件]
   python bench.py init [筛选条件] --out 实验目录/记录.json
-  python bench.py check 实验目录/记录.json [--full-review] [--plan 预登记.json] [--previous 上轮记录.json]
+  python bench.py check 实验目录/记录.json [--full-review | --all-questions] [--plan 预登记.json] [--previous 上轮记录.json]
 
 可用 --ids A01,B02 指定顺序，--group A 指定组，--priority P0 指定优先级。
 --required 仅选每轮必答题。筛选条件取交集，默认选择全部题目。
 ask 仅输出给作答者看的题面。普通 check 会列出必答遗漏，允许局部检查。
 check --full-review 要求选齐 P0 和必答题，必答题不可跳过。遗漏或未解决时返回 1。
+check --all-questions 要求 --plan，另核对全库覆盖与受阻项的已有证据和重开条件。
 init 新建记录，check 只核对选题、记录和证据文件，不判定生产验收。
 """
 
@@ -182,7 +183,8 @@ def read_run(record, cards):
     return scope, {row["id"]:row for row in rows}, statuses
 
 
-def check(record, cards, plan=None, previous=None, full_review=False):
+def check(record, cards, plan=None, previous=None, full_review=False, all_questions=False):
+    require(not all_questions or plan is not None, "--all-questions 需要 --plan 预登记")
     scope, rows, statuses = read_run(record, cards)
     if plan is not None:
         initial, expected, states = read_run(plan, cards)
@@ -211,14 +213,31 @@ def check(record, cards, plan=None, previous=None, full_review=False):
     omitted = [k for k in required if k not in rows]
     skipped = [k for k in required if k in rows and rows[k]["status"] == "skipped"]
     answered = sum(statuses.get(k) in ("pass", "fail") for k in required)
-    print(f"必答覆盖 {len(required) - len(omitted)}/{len(required)}，有证据作答 {answered}/{len(required)}")
+    print(f"必答覆盖 {len(required) - len(omitted)}/{len(required)}，已有通过或失败判定 {answered}/{len(required)}")
+    documented = sum(k in rows and statuses[k] not in ("skipped","pending")
+                     and bool(rows[k]["observation"] and rows[k]["evidence"])
+                     and all(evidence_exists(f,record) for f in rows[k]["evidence"]) for k in required)
+    print(f"必答含观测及材料 {documented}/{len(required)}，含仍待补证的部分结论")
     print(f"必答遗漏 {len(omitted)}", *omitted)
     print(f"必答跳过 {len(skipped)}", *skipped)
     all_p0 = [k for k, card in cards.items() if card["priority"] == "P0"]
     missing_p0 = [k for k in all_p0 if k not in rows]
     covered = len(all_p0) - len(missing_p0)
     print(f"本轮选中 P0 {covered}/{len(all_p0)}，未选项未评估" if covered else "本轮未选 P0，不能推断 P0 通过")
-    if full_review:
+    if all_questions:
+        missing = [k for k in cards if k not in rows]
+        incomplete = []
+        for k,r in rows.items():
+            verdict = statuses[k]
+            if (verdict == "pending" or not r["observation"] or not r["evidence"]
+                    or not all(evidence_exists(f, record) for f in r["evidence"])
+                    or (verdict != "pass" and not (r["reason"] and r["reopen_when"]))):
+                incomplete.append(k)
+        unresolved.extend(missing + incomplete)
+        print(f"全库遗漏 {len(missing)}", *missing)
+        print(f"评审材料待补 {len(incomplete)}", *incomplete)
+        print(f"已登记且材料齐备 {len(rows)-len(incomplete)}/{len(cards)}。含受阻与失败，不等于通过。")
+    if full_review or all_questions:
         open_ids = set(unresolved + omitted + skipped + missing_p0)
         unresolved = [k for k in cards if k in open_ids]
         print(f"整轮复核未解决 {len(unresolved)}，P0 遗漏 {len(missing_p0)}")
@@ -254,12 +273,14 @@ def main(argv=None):
     audit.add_argument("record", type=Path)
     audit.add_argument("--plan", type=Path)
     audit.add_argument("--previous", type=Path)
-    audit.add_argument("--full-review", action="store_true")
+    mode = audit.add_mutually_exclusive_group()
+    mode.add_argument("--full-review", action="store_true")
+    mode.add_argument("--all-questions", action="store_true")
     try:
         args = parser.parse_args(argv)
         cards = load_cards()
         if args.command == "check":
-            return check(args.record.resolve(strict=True), cards, args.plan, args.previous, args.full_review)
+            return check(args.record.resolve(strict=True), cards, args.plan, args.previous, args.full_review, args.all_questions)
         ids = select(cards, args)
         if args.command == "init":
             run = {"scope": SCOPE, "ids": ids, "results": [{"id": k, **ROW} for k in ids]}

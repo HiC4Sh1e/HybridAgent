@@ -1,0 +1,110 @@
+{
+  "A01": {
+    "status": "blocked",
+    "observation": "docs/BACKENDS.md:49–64、hybridinfer/ds41_bench.py:15–48、hybridinfer/backends/ascend950/ds41.py:285–298 明确外置 TPOT41、八进程 HCCL 和各 rank 同序调用。AS.txt H2 从历史八卡归档复算 96 次回放，未在本机运行模型。",
+    "reason": "可查到引擎和测试启动路径，缺独立客户端、原始张量到分数的独立复算及换输入、重启、缺权重三个对照。",
+    "reopen_when": "锁定权重与分词器后，在隔离 TP8 服务用外部客户发两种输入，复算一层与前两步分数，记录重启及缺片拒绝。"
+  },
+  "A02": {
+    "status": "blocked",
+    "observation": "hybridinfer/backends/ascend950/ds41.py:77–86、285–298 检查进程组且权重身份仅采文件名、大小和修改时间。AS.txt K1 替换等长同时间戳的模拟权重后身份未变，改变大小可识别。hybridinfer/backends/ascend950/ds41_pages.py:382–397 对池启动失败有跨卡回滚，H2 证实历史第二池拒绝后 held=mapped=0。",
+    "reason": "发现缓存身份绑定不足，不能据此断言真实加载器放行坏权重。缺新镜像、算子与权重组合的八卡就绪和重启验证。",
+    "reopen_when": "使用经校验的权重清单和算子构建标识，替换单卡元数据，检查全组撤销、未就绪和修正后基准答案。"
+  },
+  "A03": {
+    "status": "blocked",
+    "observation": "hybridinfer/ds41_multi_bench.py:84–99 用同一 encode_turn 结果跑单条与多批，忽略 EOS。hybridinfer/backends/ascend950/ds41_runtime.py:572–591 只接 ID。AS.txt C1 验证替身 ID 路径，不含真实分词器。",
+    "reason": "共用 ID 能测批内差异，无法发现上游模板、空白、跨轮和超长输入的首次分叉。缺权重及逐位置分数。",
+    "reopen_when": "固定模板版本与采样，逐条和批量独立编码并比较位置、首步候选及分数，最小化失败输入后复测。"
+  },
+  "A04": {
+    "status": "blocked",
+    "observation": "benchmarks/DS41-TPOT41-UPDATE.md:169–187 记录新旧英文第 14 枚分叉。AS.txt H1 复算 64K 同输出但首轮保留数交替为 6、5。hybridinfer/backends/ascend950/ds41_runtime.py:609–618、648–659 在 P-bad_id 中把词表 128 之外的 300 返回，P-mutate 中观察函数可改变输出。均为 CPU 故障注入。",
+    "reason": "短探针及构造坏包不足以判定真实问答对错。缺可信任务参考、质量容差、自然停止盲测和首差分数，不能把同摘要当任务达标。",
+    "reopen_when": "校验候选取值，隔离只读观测。用同分词同权重独立参考跑自然 EOS 留出集，比较候选间距、首次分歧和任务分。"
+  },
+  "A05": {
+    "status": "blocked",
+    "observation": "hybridinfer/models/ds41.py:6–18、hybridinfer/backends/ascend950/ds41_runtime.py:586–605、benchmarks/DS41-POOL.md:58–82。AS.txt L 以真实输入校验测试边界±1。1M、输出 32768 时 B1 用户位置上限 1014772，B2/4/8 每槽 850942。容量 526336 的 B1 输出 1024 时上限 524276。H2 有历史池回收。",
+    "reason": "逻辑位置测试在页分配前截停。默认 298 页依赖共享假设，尚不能证明低共享并发极值时各卡都可完成、拒绝并回收。",
+    "reopen_when": "在八卡交叉测共享和独立前缀、接受率分化与逐槽极值，记录每卡页、非池开销、终态和回收。B1 看时延，多批在业务门槛明确后比每卡有效吞吐。"
+  },
+  "A06": {
+    "status": "blocked",
+    "observation": "benchmarks/README.md:44–56 的 AgentX 轨迹有版本、许可标注和抽样限制，重放的是轻量模型合成样本。benchmarks/DS41-SCALE.md:17 和 hybridinfer/ds41_scale.py:80–100 的目标负载复用前缀且只补末 128 位。",
+    "reason": "仅审本地档案，缺目标客户分布、许可复核、完整到达与留出集，不能从轻量样本推断 DS41 业务代表性。",
+    "reopen_when": "在可检索且有业务画像时固定样本版本和许可，核对输入、输出、到达和复用联合分布，分离调优与盲留出，标明合成部分。"
+  },
+  "A07": {
+    "status": "blocked",
+    "observation": "hybridinfer/ds41_service_bench.py:81–94 交替图回放。AS.txt H2 复算既有单次启动 12 次预热与 84 次正式回放，bad_ranks 总和 0。H1 的同图相邻两次首轮保留数也有变化。benchmarks/DS41-SCALE.md:13 指出全矩阵使用历史版本。",
+    "reason": "历史回放有顺序与预热记录，但无法给出本版同制品、同频率的跨启动 A/A 噪声与配对置信区间，暂不判胜。",
+    "reopen_when": "固定缓存历史、测点和频率，先 A/A，再平衡 A/B 与 B/A 的顺序，按独立启动或会话汇报配对差和区间。"
+  },
+  "A08": {
+    "status": "blocked",
+    "observation": "hybridinfer/core/factory.py:7–10、44–50 只检查 health/infer/close。hybridinfer/backends/ascend950/ds41_runtime.py:534–535、572–605。AS.txt C2 无 token_ids 抛 KeyError，零预算抛 ValueError，未捕获图在预填后才报错且旧前缀已清空。P-abort 观察异常越过收尾。",
+    "reason": "能复现错误路径副作用，尚无可对照的外部客户端协议、取消状态机或逐笔终态。观察函数报错不能充当取消协议。",
+    "reopen_when": "在同协议下运行替身与真实工作进程，预检请求和图组合，测试成功、错参、资源不足与中断，每尝试恰有一终态。"
+  },
+  "S01": {
+    "status": "blocked",
+    "observation": "hybridinfer/backends/ascend950/ds41_runtime.py:455–501、625–657。AS.txt C1 暂停旧预填 128 位后新请求输出 23，旧迭代器被拒。P-abort 两轮已提交，观察函数抛错后只读一轮且未执行 reducer.check。",
+    "reason": "预填有所有权检查，后者是故障替身，未证实设备仍在写或迟到回调串答。缺业务号、尝试号和取消端到端协议。",
+    "reopen_when": "在带尝试代号的入口交换完成顺序，覆盖首包前后、重复完成、同号重试、迟到取消和异步写入排空。"
+  },
+  "S02": {
+    "status": "blocked",
+    "observation": "hybridinfer/backends/ascend950/ds41_runtime.py:246–247、298–301、438–445、583–591 规定可信快照，句柄取 token 摘要。AS.txt C3 旧句柄在 unpin 后被拒，重装相同前缀后旧值再次命中 2 位。C2 还显示无效图可先改写缓存。",
+    "reason": "句柄可用于内容定位，不能单独证明持有者获授权。未见生产入口和撤权记录，不能据此声称客户越权。",
+    "reopen_when": "明确入口和共享范围。两租户同模板测试撤权、过期与超限，用命中元数据和资源计数确认拒绝发生在私有访问之前。"
+  },
+  "S03": {
+    "status": "blocked",
+    "observation": "hybridinfer/backends/ascend950/ds41_runtime.py:149–154、461–498、625–656 为逐条预填与固定批解码。hybridinfer/ds41_scale.py:120–155 循环构造批次与重复，不记录开放到达和队龄。",
+    "reason": "混合批说明请求体量不同，缺开放队列、准入策略、分级约定和故障恢复记录，无法判定公平性。",
+    "reopen_when": "用开放到达与突发合成流量，变更长短比例、优先级，按类别对账准入、拒绝、取消、超时、完成、在途、最大队龄及恢复时间。"
+  },
+  "S04": {
+    "status": "blocked",
+    "observation": "hybridinfer/backends/ascend950/ds41_runtime.py:619–659 同步调用观察函数并在结束返回字典。AS.txt F-observer 暂停时调用未结束，手动恢复得到 [3,5]。P-eos 两个原始包中含 EOS 和尾部 73，返回结果仅 [3]。",
+    "reason": "这一路是整批内部观察，缺流式客户端和连接级缓冲，不能将回调计时或内容当作交付，也不能认定网络阻塞已发生。",
+    "reopen_when": "获得流式边界后分级限速、停读、断连，量健康客户停顿、每连接缓冲、浪费计算、一次终止与资源回收。"
+  },
+  "S05": {
+    "status": "fail",
+    "observation": "hybridinfer/backends/ascend950/ds41_runtime.py:112–115、206–216、644–657。AS.txt F-read 暂停替身读包时 health 为真。P-timeout 注入读包超时、P-bad_ctrl 触发真实控制字段异常后 health 仍为真，均已提交 2 轮且未走 reducer.check。",
+    "reason": "在当前 worker 边界，健康只看对象存在，已观测错误后仍报健康。该反例否定单靠该接口摘流的充分性，未测外部监督、真实卡挂死或恢复时间。",
+    "reopen_when": "增加全组进度和失败状态，异常后暂停准入、统一终结在途请求。按业务超时模拟停顿并验证恢复后首条基准再接流。"
+  },
+  "S06": {
+    "status": "fail",
+    "observation": "hybridinfer/backends/ascend950/ds41.py:136–200。AS.txt K2 调用实际存取逻辑，模拟 8 个 rank，共用同一前缀和身份。全新分片得到 8 个 27，换入一份旧片后 7 个 27 与 1 个 17 都被接受。缺片时前 7 个加载成功，仅末个 FileNotFoundError。",
+    "reason": "清单没有代次与逐片状态校验，已证实本地加载器接受混代。内存文件与顺序替身未测试 HCCL 传播或实际错答。",
+    "reopen_when": "使用不可变分代目录，核对全组清单、逐片内容与模型构建，全部验证通过后再切换。混代、缺片和单卡失败回归需比对独立冷算。"
+  },
+  "S07": {
+    "status": "blocked",
+    "observation": "docs/BACKENDS.md:64–75 支持重建默认 worker，hybridinfer/backends/ascend950/ds41_runtime.py:661–674 关闭本实例。AS.txt K1、K2 说明现有缓存身份不足以保证版本隔离。",
+    "reason": "有离线回退选项，缺服务发布策略、在途归属、排空上限、不可用窗口与恢复首答，无法验收不停服承诺。",
+    "reopen_when": "明确允许的切换方式和回退预算，模拟长请求、首包后、重试中、排空超时及资源不足，按版本核对暂停扩流和回退答案。"
+  },
+  "S08": {
+    "status": "blocked",
+    "observation": "hybridinfer/backends/ascend950/ds41_runtime.py:609–617、648–659 仅返回输出、命中、轮数与后端。AS.txt P-eos 中两轮已提交，最终返回 1 枚，不能按原始包估计用户用量。",
+    "reason": "未给出结算或幂等重试合同，适用性待确认。缺少重试与结算对账资料，不能判定重复收费或默认豁免。",
+    "reopen_when": "确认是否承诺计费或幂等。如适用，固定计量单位与业务号、尝试号，覆盖丢确认、取消、部分交付和并发重试。"
+  },
+  "S09": {
+    "status": "blocked",
+    "observation": "hybridinfer/ds41_guard.py:26–44 失败诊断保存预测包。AS.txt D 在内存捕获模拟 JSON 的 71–76 六个原始 ID。hybridinfer/ds41_multi_bench.py:84–99、120–124 还会输出测试 token 或参考包。",
+    "reason": "合成诊断证实存在可还原的 ID 字段，当前检查走固定启动基线，未证明实际客户内容外流。缺真实导出边界、保留期和清理记录。",
+    "reopen_when": "将基准快照与普通诊断隔离，按白名单导出。以标记走成功、失败、取消和采集全路径，核对临时文件、日志、跨卡定位与删除。"
+  },
+  "S10": {
+    "status": "blocked",
+    "observation": "hybridinfer/ds41_service_bench.py:33–52、95–138。AS.txt H2 复算一次启动，309360.893 ms 就绪、582797.6233 ms 关闭。页高水位 204，申请/释放 298/298，映射/解除 1495/1495。",
+    "reason": "能证实一次正常关闭的计数平衡。缺多个冷热周期、生产流量、故障恢复、观察期、风险预算和放量责任，不能推断长期无泄漏或上线达标。",
+    "reopen_when": "由业务与值班负责人预定风险和回退条件，跑多轮峰谷、重启、恢复，跟踪水位斜率、错误、分层达标率与每卡达标量。"
+  }
+}

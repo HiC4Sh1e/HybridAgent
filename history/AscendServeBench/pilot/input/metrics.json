@@ -1,0 +1,83 @@
+{
+  "synthetic": true,
+  "notes": [
+    "纯合成算术例子，每条输出少于 1024 个 token。不能用于定长性能比较、验收或生产尾延迟推断。",
+    "从空队列开始。submit_ms 取窗口起点为零。对 [0, window_ms) 的所有到达，按窗口结束时状态记账，不排空。completed 的最后一包即完成。",
+    "packets 每项为 [提交后毫秒, 本包实际交付数]。首包单枚。仅正确且同时满足所有适用上限的完成请求达标。自然结束的单枚回答只检查 TTFT。",
+    "rounds 每项为首 token 后的一轮真实活跃生成，列为 [提出, 接受, 接受后裁掉, 实际交付的非候选, 模型毫秒]。模型毫秒为首末交付之间关键路径上模型计算和内部通信暴露的时间并集，含草稿及验证，各轮互不重叠。",
+    "probe 独立于计量窗口，和基线重放同一输入，输出标识相同表示逐 token 完全相同。最后一轮接受 4 枚，裁去 1 枚且不再交付额外 token。",
+    "MFU 的分子是假设的窗口内有效目标模型工作量，预填和生成分列。草稿、无效候选、重算和填充等额外工作另记，不计入分子。假设无前缀复用和稀疏，全程同型卡、同精度稠密峰值、乘加计两次。"
+  ],
+  "window_ms": 2000,
+  "allocated_cards": 2,
+  "slo": {"ttft_ms": 100, "tpot_ms": 8, "max_packet_gap_ms": 30},
+  "requests": [
+    {
+      "id": "r01", "submit_ms": 0, "status": "completed", "correct": true,
+      "input_id": "prompt-1", "output_id": "answer-1",
+      "packets": [[40,1],[56,4],[72,4]],
+      "rounds": [[2,1,0,1,6],[2,1,0,1,6],[2,1,0,1,6],[2,1,0,1,6]]
+    },
+    {
+      "id": "r02", "submit_ms": 100, "status": "completed", "correct": true,
+      "packets": [[40,1],[56,4]],
+      "rounds": [[0,0,0,1,3],[0,0,0,1,3],[0,0,0,1,3],[0,0,0,1,3]]
+    },
+    {
+      "id": "r03", "submit_ms": 200, "status": "completed", "correct": true,
+      "packets": [[40,1],[56,4]], "rounds": [[3,3,0,1,12]]
+    },
+    {
+      "id": "r04", "submit_ms": 300, "status": "completed", "correct": true,
+      "packets": [[40,1],[48,2],[56,2]], "rounds": [[2,1,0,1,6],[2,1,0,1,6]]
+    },
+    {
+      "id": "r05", "submit_ms": 400, "status": "completed", "correct": true,
+      "packets": [[100,1],[116,4]], "rounds": [[3,3,0,1,12]]
+    },
+    {
+      "id": "r06", "submit_ms": 550, "status": "completed", "correct": true,
+      "packets": [[40,1],[44,1],[56,3]], "rounds": [[1,0,0,1,3],[2,2,0,1,9]]
+    },
+    {
+      "id": "r07", "submit_ms": 650, "status": "completed", "correct": false,
+      "packets": [[40,1],[56,4]], "rounds": [[3,3,0,1,12]]
+    },
+    {
+      "id": "r08", "submit_ms": 750, "status": "completed", "correct": true,
+      "packets": [[110,1],[126,4]], "rounds": [[3,3,0,1,12]]
+    },
+    {
+      "id": "r09", "submit_ms": 900, "status": "completed", "correct": true,
+      "packets": [[40,1],[72,8]], "rounds": [[3,3,0,1,12],[3,3,0,1,12]]
+    },
+    {
+      "id": "r10", "submit_ms": 1000, "status": "completed", "correct": true,
+      "packets": [[40,1],[64,2]], "rounds": [[1,1,0,1,18]]
+    },
+    {
+      "id": "r11", "submit_ms": 1100, "status": "completed", "correct": true,
+      "packets": [[40,1],[88,2]], "rounds": [[1,1,0,1,36]]
+    },
+    {
+      "id": "r12", "submit_ms": 1200, "status": "completed", "correct": true,
+      "natural_eos": true, "packets": [[20,1]], "rounds": []
+    },
+    {"id": "r13", "submit_ms": 1300, "status": "rejected"},
+    {"id": "r14", "submit_ms": 1400, "status": "failed"},
+    {"id": "r15", "submit_ms": 1500, "status": "cancelled"},
+    {"id": "r16", "submit_ms": 1600, "status": "timeout"},
+    {"id": "r17", "submit_ms": 1995, "status": "in_flight"}
+  ],
+  "probe": {
+    "baseline_id": "r01", "input_id": "prompt-1", "output_id": "answer-1",
+    "packets": [[40,1],[64,5],[88,3]], "rounds": [[4,4,0,1,20],[4,4,1,0,20]]
+  },
+  "mfu": {
+    "window_ms": 2000, "allocated_cards": 2,
+    "definition": "useful_target_prefill_and_decode_dense_fma2",
+    "precision": "BF16", "peak_precision": "BF16",
+    "useful_prefill_flops": 600000000000, "useful_decode_flops": 400000000000,
+    "extra_flops": 100000000000, "dense_peak_flops_per_card_s": 1000000000000
+  }
+}

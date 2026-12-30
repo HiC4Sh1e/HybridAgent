@@ -1,0 +1,1234 @@
+{
+  "scope": {
+    "model": "DeepSeek-V4.1-Flash-1017，HybridInfer ds41，TPOT41-Optimized 优先",
+    "hardware": "昇腾 950DT 单机八卡。评估方式为本机 CPU、源码和既有八卡档案复算。",
+    "workload": "单请求预填、B1/2/4/8 解码，6K–512K、混合批、32K 长输出及生产服务生命周期。新定长基准下限 1024。",
+    "slo": "B1 极限时延，多批在 SLO 约束下最大化每卡有效吞吐。未提供业务 SLO 或生产流量，不设虚构阈值。",
+    "revision": "a706f342c837c3598550e26d09ceef0acaaa3e82",
+    "benchmark_output_tokens": 1024
+  },
+  "ids": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "B10",
+    "B11",
+    "B12",
+    "B13",
+    "B14",
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R11",
+    "R12",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "G08",
+    "G09",
+    "G10",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06"
+  ],
+  "results": [
+    {
+      "id": "A01",
+      "status": "blocked",
+      "criterion": "提交启动命令、外部客户调用、权重映射表和真实设备执行记录，对照一段独立计算的分数与两次生成。换输入、重启、缺少权重三种对照排除桩返回与静默降级。",
+      "observation": "docs/BACKENDS.md:49–64、hybridinfer/ds41_bench.py:15–48、hybridinfer/backends/ascend950/ds41.py:285–298 明确外置 TPOT41、八进程 HCCL 和各 rank 同序调用。AS.txt H2 从历史八卡归档复算 96 次回放，未在本机运行模型。",
+      "evidence": [
+        "evidence/AS.md",
+        "evidence/AS.txt",
+        "evidence/probe_as.py",
+        "evidence/cpu-suite-with-rsi.txt"
+      ],
+      "reason": "可查到引擎和测试启动路径，缺独立客户端、原始张量到分数的独立复算及换输入、重启、缺权重三个对照。",
+      "reopen_when": "锁定权重与分词器后，在隔离 TP8 服务用外部客户发两种输入，复算一层与前两步分数，记录重启及缺片拒绝。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "A02",
+      "status": "blocked",
+      "criterion": "输出脱敏兼容清单和最小算子及跨卡探针。隔离副本中替换不匹配的元数据，核对全组失败、未就绪、资源可回收及修正后能重启。",
+      "observation": "hybridinfer/backends/ascend950/ds41.py:77–86、285–298 检查进程组且权重身份仅采文件名、大小和修改时间。AS.txt K1 替换等长同时间戳的模拟权重后身份未变，改变大小可识别。hybridinfer/backends/ascend950/ds41_pages.py:382–397 对池启动失败有跨卡回滚，H2 证实历史第二池拒绝后 held=mapped=0。",
+      "evidence": [
+        "evidence/AS.md",
+        "evidence/AS.txt",
+        "evidence/probe_as.py",
+        "evidence/cpu-suite-with-rsi.txt"
+      ],
+      "reason": "发现缓存身份绑定不足，不能据此断言真实加载器放行坏权重。缺新镜像、算子与权重组合的八卡就绪和重启验证。",
+      "reopen_when": "使用经校验的权重清单和算子构建标识，替换单卡元数据，检查全组撤销、未就绪和修正后基准答案。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "A03",
+      "status": "blocked",
+      "criterion": "固定采样和权重，在空白、混合语言、跨轮边界与极长截断边界复现。对照实际输入 ID、位置、首步候选及分数，给出最小失败样例和修复后对照。",
+      "observation": "hybridinfer/ds41_multi_bench.py:84–99 用同一 encode_turn 结果跑单条与多批，忽略 EOS。hybridinfer/backends/ascend950/ds41_runtime.py:572–591 只接 ID。AS.txt C1 验证替身 ID 路径，不含真实分词器。",
+      "evidence": [
+        "evidence/AS.md",
+        "evidence/AS.txt",
+        "evidence/probe_as.py",
+        "evidence/cpu-suite-with-rsi.txt"
+      ],
+      "reason": "共用 ID 能测批内差异，无法发现上游模板、空白、跨轮和超长输入的首次分叉。缺权重及逐位置分数。",
+      "reopen_when": "固定模板版本与采样，逐条和批量独立编码并比较位置、首步候选及分数，最小化失败输入后复测。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "A04",
+      "status": "blocked",
+      "criterion": "先锁定精度基准和判分容差。固定随机条件记录首处分歧、首个 EOS、候选间距，另以盲留出集自然结束并按任务打分。无可信参考时标为证据不足。",
+      "observation": "benchmarks/DS41-TPOT41-UPDATE.md:169–187 记录新旧英文第 14 枚分叉。AS.txt H1 复算 64K 同输出但首轮保留数交替为 6、5。hybridinfer/backends/ascend950/ds41_runtime.py:609–618、648–659 在 P-bad_id 中把词表 128 之外的 300 返回，P-mutate 中观察函数可改变输出。均为 CPU 故障注入。",
+      "evidence": [
+        "evidence/AS.md",
+        "evidence/AS.txt",
+        "evidence/probe_as.py",
+        "evidence/cpu-suite-with-rsi.txt"
+      ],
+      "reason": "短探针及构造坏包不足以判定真实问答对错。缺可信任务参考、质量容差、自然停止盲测和首差分数，不能把同摘要当任务达标。",
+      "reopen_when": "校验候选取值，隔离只读观测。用同分词同权重独立参考跑自然 EOS 留出集，比较候选间距、首次分歧和任务分。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "A05",
+      "status": "blocked",
+      "criterion": "列出系统、用户、保留输出、投机前探、各槽余量和每卡固定资源。测边界前一位、刚好、超一位及并发极值，核验拒绝原因、无隐式裁剪和资源归还。",
+      "observation": "hybridinfer/models/ds41.py:6–18、hybridinfer/backends/ascend950/ds41_runtime.py:586–605、benchmarks/DS41-POOL.md:58–82。AS.txt L 以真实输入校验测试边界±1。1M、输出 32768 时 B1 用户位置上限 1014772，B2/4/8 每槽 850942。容量 526336 的 B1 输出 1024 时上限 524276。H2 有历史池回收。",
+      "evidence": [
+        "evidence/AS.md",
+        "evidence/AS.txt",
+        "evidence/probe_as.py",
+        "evidence/cpu-suite-with-rsi.txt",
+        "evidence/order.txt",
+        "evidence/probe_order.py"
+      ],
+      "reason": "逻辑位置测试在页分配前截停。默认 298 页依赖共享假设，尚不能证明低共享并发极值时各卡都可完成、拒绝并回收。",
+      "reopen_when": "在八卡交叉测共享和独立前缀、接受率分化与逐槽极值，记录每卡页、非池开销、终态和回收。B1 看时延，多批在业务门槛明确后比每卡有效吞吐。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "A06",
+      "status": "blocked",
+      "criterion": "记录检索条件、日期、来源版本、许可与数据处理边界。对比分位数、联合分布、缺失字段和偏差，分离调优与留出样本。缺真实到达时显式标注合成假设。",
+      "observation": "benchmarks/README.md:44–56 的 AgentX 轨迹有版本、许可标注和抽样限制，重放的是轻量模型合成样本。benchmarks/DS41-SCALE.md:17 和 hybridinfer/ds41_scale.py:80–100 的目标负载复用前缀且只补末 128 位。",
+      "evidence": [
+        "evidence/AS.md",
+        "evidence/AS.txt",
+        "evidence/probe_as.py",
+        "evidence/cpu-suite-with-rsi.txt"
+      ],
+      "reason": "仅审本地档案，缺目标客户分布、许可复核、完整到达与留出集，不能从轻量样本推断 DS41 业务代表性。",
+      "reopen_when": "在可检索且有业务画像时固定样本版本和许可，核对输入、输出、到达和复用联合分布，分离调优与盲留出，标明合成部分。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "A07",
+      "status": "blocked",
+      "criterion": "固定制品、输入、输出、缓存状态、频率与测量点。先做 A/A，再交错 A/B 与 B/A，报告独立运行数、配对差和区间。含预热的全时间线另存，置信不足则继续采样或不判胜。",
+      "observation": "hybridinfer/ds41_service_bench.py:81–94 交替图回放。AS.txt H2 复算既有单次启动 12 次预热与 84 次正式回放，bad_ranks 总和 0。H1 的同图相邻两次首轮保留数也有变化。benchmarks/DS41-SCALE.md:13 指出全矩阵使用历史版本。",
+      "evidence": [
+        "evidence/AS.md",
+        "evidence/AS.txt",
+        "evidence/probe_as.py",
+        "evidence/cpu-suite-with-rsi.txt"
+      ],
+      "reason": "历史回放有顺序与预热记录，但无法给出本版同制品、同频率的跨启动 A/A 噪声与配对置信区间，暂不判胜。",
+      "reopen_when": "固定缓存历史、测点和频率，先 A/A，再平衡 A/B 与 B/A 的顺序，按独立启动或会话汇报配对差和区间。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "A08",
+      "status": "blocked",
+      "criterion": "交付模块关系、请求状态机和可执行契约测试。让真实调用和本地替身共用同一协议，覆盖成功、错参、资源不足和中途结束，验证恰有一个终态。",
+      "observation": "hybridinfer/core/factory.py:7–10、44–50 只检查 health/infer/close。hybridinfer/backends/ascend950/ds41_runtime.py:534–535、572–605。AS.txt C2 无 token_ids 抛 KeyError，零预算抛 ValueError，未捕获图在预填后才报错且旧前缀已清空。P-abort 观察异常越过收尾。",
+      "evidence": [
+        "evidence/AS.md",
+        "evidence/AS.txt",
+        "evidence/probe_as.py",
+        "evidence/cpu-suite-with-rsi.txt",
+        "evidence/probe_host.py",
+        "evidence/probe-host.json"
+      ],
+      "reason": "能复现错误路径副作用，尚无可对照的外部客户端协议、取消状态机或逐笔终态。观察函数报错不能充当取消协议。",
+      "reopen_when": "在同协议下运行替身与真实工作进程，预检请求和图组合，测试成功、错参、资源不足与中断，每尝试恰有一终态。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "B01",
+      "status": "blocked",
+      "criterion": "固定到达时刻，对照整段与多个处理粒度。检查跨段位置、尾段、每轮进度、首字和最长可见停顿。不能靠饿死长请求改善短请求。",
+      "observation": "ds41_runtime.py:421–427,457–496,593–624。CPU 把 257 分为 128+128+1、256+1 或整段，起点 1024、1152、1280 连续。三档均在整批准备后才触发 first，见 B.txt:16–24。",
+      "evidence": [
+        "evidence/B.md",
+        "evidence/B.txt",
+        "evidence/probe_b.py"
+      ],
+      "reason": "迭代器可暂停，不能据此宣称老批可继续解码。无真实插队、长请求进度时钟或包间隔。",
+      "reopen_when": "固定老批位置和长文到达时刻，冷后缀逐档放大，测最长可见停顿和最晚首字。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "B02",
+      "status": "blocked",
+      "criterion": "记录逐请求开始、就绪、首字及命中。交换到达顺序，测试一长多短与全短。只在允许时做并行原型，逐行比对单条结果和内存峰值。",
+      "observation": "ds41_runtime.py:29–36,461–494,619–624。B2 长短互换及全短的 9 次 CPU 调用均先 ready1、ready0，再 first0、first1。短槽提前就绪时也等整批，见 B.txt:16–24。",
+      "evidence": [
+        "evidence/B.md",
+        "evidence/B.txt",
+        "evidence/probe_b.py"
+      ],
+      "reason": "可证回调次序，尚无逐请求外部首字、逐行真实模型对照、峰值或等候比例。",
+      "reopen_when": "保持 B1 预填，记录同刻到达的一长七短及全短八槽，交换排位，核对单条结果。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "B03",
+      "status": "blocked",
+      "criterion": "对照整批排空和候补进入，画每槽活动区间。核对重排后输出、位置、随机状态、空槽时间、等待分位数及老请求最大停顿。",
+      "observation": "ds41_runtime.py:587–589,609–656。B8 合成输入 6144，两槽分别在第 1、2 包遇 EOS，仅保留 1、7 枚，仍执行共 1023 轮固定八槽图，另六槽各 1024 枚。见 B.txt:38。",
+      "evidence": [
+        "evidence/B.md",
+        "evidence/B.txt",
+        "evidence/probe_b.py",
+        "evidence/order.txt",
+        "evidence/probe_order.py"
+      ],
+      "reason": "槽在逻辑上结束后仍随批推进。无动态补位、排队及取消时延对照，不能据此量化每卡损失。",
+      "reopen_when": "用同一交错到达和取消序列对比整批排空与候补，记录每槽空转轮数和老请求最大停顿。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "B04",
+      "status": "blocked",
+      "criterion": "冷算、同源复用、相邻边界差一位与内容突变对照。扣除系统前缀，记录匹配、安装、回放和真实计算数，核对尾部输出及首字净收益。",
+      "observation": "ds41.py:127–129,253–282。固定 128 个用户 ID，129 个 ID 输入中首处差异从下标 128 移到 127，命中从 128 降为 0，实际提交预填从 1 升为 129，未计系统 1024。见 B.txt:25–27。",
+      "evidence": [
+        "evidence/B.md",
+        "evidence/B.txt",
+        "evidence/probe_b.py",
+        "evidence/probe_host.py",
+        "evidence/probe-host.json"
+      ],
+      "reason": "匹配的是完整固定前缀。CPU 可证工作跳变，缺含安装开销的首字净收益与独立全长真实输出。",
+      "reopen_when": "按分词后 ID 边界重放近邻、突变、冷算与同源复用，计安装、回放和尾部比对。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "B05",
+      "status": "blocked",
+      "criterion": "记录各层每 token 字节、对齐与元数据、最大可用区间、尾部浪费和逐卡峰值。跨边界读写与随机释放后重算核对，比较多个粒度的首字、解码及可接纳量。",
+      "observation": "ds41_pages.py:61–111,155–172,261–279。512K B8 冷独立槽在 2/4/8/16 MiB 页下需 12944/13056/13312/13824 MiB 每卡。16 MiB 页且共用 524160 ID 时仅需 2624 MiB。见 B.txt:2–5。",
+      "evidence": [
+        "evidence/B.md",
+        "evidence/B.txt",
+        "evidence/probe_b.py",
+        "evidence/order.txt",
+        "evidence/probe_order.py"
+      ],
+      "reason": "同尺寸页可分散映射，空闲句柄不足和字段边界浪费可定量。尚无随机释放、多粒度真实首字、元数据及各卡峰值。",
+      "reopen_when": "逐卡采集随机交错进退、跨页重算和显存高水位，分离尾页、暂留页与资源泄漏。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "B06",
+      "status": "blocked",
+      "criterion": "在长输出上交叉改变预留与映射时机，按事件对齐逐包时间，报告事件附近及非事件间隔、极值、启动失败、TTFT、闲置显存。不得用整个间隔代替映射耗时。",
+      "observation": "hybridinfer/ds41_pool_bench.py:73–111。归档 B8 混合各 32768 输出，固定池提前映射与分段映射的包间隔最大值为 36.8211、44.4899 ms，分段 4 次共 40 页。见 B.txt:9–12。",
+      "evidence": [
+        "evidence/B.md",
+        "evidence/B.txt",
+        "evidence/probe_b.py"
+      ],
+      "reason": "档案只有分位数与映射变化点，无法把每次事件与邻近、非事件间隔配对，最大值之差不能当作映射耗时。",
+      "reopen_when": "保留每包时间和设备排空区间，重复预留×映射四组，补启动失败率、空闲显存与用户端首字。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "B07",
+      "status": "blocked",
+      "criterion": "对齐访问顺序，用同一前缀比较驻留、重算、卸载与回载。记每层字节、排队、双向有效带宽、重叠、误预取、首字和被抢占请求的尾部。核对租户、权重版本、位置和长度。注入半写、回载中取消、代际变化，检查输出、等待者、页与引用计数。无转移路径时给容量或时间下界及风险，勿声称实测。",
+      "observation": "ds41.py:69–86,136–200。512K 含系统位置的压缩 KV 和索引为 1603.125 MiB/卡。假设每卡独享 25 GiB/s，单程至少 62.62 ms。旧档长前缀 B8 安装含同步 1625.10 ms。见 B.txt:6–8,13–15,40–42。",
+      "evidence": [
+        "evidence/B.md",
+        "evidence/B.txt",
+        "evidence/probe_b.py"
+      ],
+      "reason": "暂保批内活跃状态与有共享价值的热前缀，冷失效时重算。仅有可信静态前缀快照，缺活跃会话卸载、重访、回收与取消证据。",
+      "reopen_when": "工作集超池或重算主导首字时，固定回访间隔测驻留、重算、双向搬运和版本变化，先验证回载一致性。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "B08",
+      "status": "fail",
+      "criterion": "对齐整页与半页分叉，反转释放次序，在复用前后核对有效历史、输出、引用和空闲量。为写入未完成、复制失败设计回退。",
+      "observation": "ds41_pages.py:261–279,302–322。CPU 三槽两种退出顺序均保留第三槽映射。另在双槽写时复制注入 map 失败，ensure(16384) 后 limit=18432 却缺页 0，再次 writable 抛 KeyError 0。见 B.txt:28–34。",
+      "evidence": [
+        "evidence/B.md",
+        "evidence/B.txt",
+        "evidence/probe_b.py",
+        "evidence/probe_host.py",
+        "evidence/probe-host.json"
+      ],
+      "reason": "旧映射先删除，失败后覆盖上界未失效，正常按引用计数对账无法发现缺页。已否定失败恢复时的映射完整性，未证明真实设备串答。",
+      "reopen_when": "在重映射失败时回滚或令槽失效，逐页注入失败后核对覆盖、引用、第三槽独立输出及再次使用。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "B09",
+      "status": "fail",
+      "criterion": "用热、冷、混合三档测试，增加一张卡余量较小的受控情况。对账承诺、重算、超时、拒绝及排空后资源。低于承诺时启动即拒绝或明确降级。",
+      "observation": "ds41_runtime.py:367–391,586–605,625–645。CPU B8 冷输入每路 126976、上限 32768，默认 298 页。每轮保留数为 1 和七个 6，8 次 first、5972 次 packet 后需 28 页仅余 26，抛 MemoryError。全 6 或预算比例 0 都能完成。见 B.txt:35–37。",
+      "evidence": [
+        "evidence/B.md",
+        "evidence/B.txt",
+        "evidence/probe_b.py",
+        "evidence/order.txt",
+        "evidence/probe_order.py"
+      ],
+      "reason": "最坏逻辑长度通过，初始物理预留不足以保障一次已开始的异速批次完成。合成包反例不代表现场发生概率或外部已收包。",
+      "reopen_when": "将未完成与已结束槽的最坏后续占用纳入准入，复测热冷混合、单卡紧张、拒绝前零交付及排空再接。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "B10",
+      "status": "blocked",
+      "criterion": "先测同池干扰和分离时的交接下界，计入分配不均、空闲与缓存重用损失。可行时扫阶段配比和突发度，核对全部到达的联合达标率、每卡达标吞吐、尾延迟和输出。受固定拓扑限制时给硬约束证据，区分无需实现和证据不足。",
+      "observation": "ds41.py:285–298 强制八 rank HCCL，ds41_runtime.py:149–154,593–606 先串行预填再解码。总预算 8 卡无法并置两套现有 TP8。512K 按完整副本逐 rank 搬运需合计 12825 MiB，见 B.txt:8。",
+      "evidence": [
+        "evidence/B.md",
+        "evidence/B.txt",
+        "evidence/probe_b.py"
+      ],
+      "reason": "本轮保留同池 TP8。现有硬约束排除两套 TP8 并行，未测同池干扰、池内隔离及可替代拓扑的净收益。",
+      "reopen_when": "有连续流受扰记录且可缩小并行组或扩容时，固定新总卡数和到达序列，核对交接、重试、失衡与每卡达标吞吐。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "B11",
+      "status": "fail",
+      "criterion": "在隔离环境模拟少一片、过期确认和重复确认。检查各组提交点与取消顺序，重算输出一致，未发布副本可回收且终态唯一。",
+      "observation": "ds41.py:136–200、ds41_runtime.py:206–207,280–301。CPU 两个独立加载者模拟少一片，已发布句柄数为 [1,0]，两者 health 均真。另同元数据下有效范围内的 anchor 从 3 改为 4 后可被复用。见 B.txt:40–44。",
+      "evidence": [
+        "evidence/B.md",
+        "evidence/B.txt",
+        "evidence/probe_b.py",
+        "evidence/probe_host.py",
+        "evidence/probe-host.json"
+      ],
+      "reason": "本地加载路径没有组级一致发布或内容校验。失败片未拿到句柄，但另一进程已成功返回。范围限可信本地快照，不推断外部客户已续传或 HCCL 实际挂起。",
+      "reopen_when": "实现按代际核对内容、全组就绪后发布及失败回收，重放少片、过期确认、重复确认和部分交付。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "B12",
+      "status": "blocked",
+      "criterion": "左右边界各测一例，交错撤回、重新进入和前缀命中。比对有效位置、隐藏历史或摘要、首步分数及后续输出，记录必要的重放长度。",
+      "observation": "ds41.py:52–67,117–134,246–282。固定边界须为偶数，恢复 rings、history、draft 和位置。第 128 枚改写时 129 枚用户 ID 全部重放，改第 129 枚仅重放 1 枚。见 B.txt:25–27。",
+      "evidence": [
+        "evidence/B.md",
+        "evidence/B.txt",
+        "evidence/probe_b.py"
+      ],
+      "reason": "已量化前缀边界的重放量。无真实多轮撤回跨窗、隐藏历史、首步分数与从头重建对照。",
+      "reopen_when": "带实际分词、聊天模板与窗口版本在左右边界撤回重入，按首个分歧位置复测。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "B13",
+      "status": "blocked",
+      "criterion": "覆盖全拒、部分接受、全接、跨页、首个 EOS 和末包裁尾。逐轮核对有效历史、游标、提交数、后继首步及所有卡一致性，分开记录候选接受与真实交付。",
+      "observation": "ds41_runtime.py:609–658。CPU 单轮保留数覆盖 1 至 6，两槽遇 EOS 后各保留 1 和 7 枚，其余截至 1024。非法 kept=0 先触发 packet 回调再被拒绝。见 B.txt:38–39。",
+      "evidence": [
+        "evidence/B.md",
+        "evidence/B.txt",
+        "evidence/probe_b.py",
+        "evidence/probe_host.py",
+        "evidence/probe-host.json"
+      ],
+      "reason": "主机裁尾可复核，原始包回调早于检查。合成输入未执行设备草拟、页边界回滚、跨卡一致性及下一轮分数。",
+      "reopen_when": "在真实八卡强制各拒绝点、EOS 和尾包落在页边界，核验后继首步、历史与外部实际交付。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "B14",
+      "status": "blocked",
+      "criterion": "用可控输出逐字节改变分包、空包与结束位置，核对最终内容、结束原因、计数和唯一终态。工具调用仅用无副作用替身。",
+      "observation": "ds41_runtime.py:609–624,648–659。EOS 和长度在内部裁剪，最终返回 token_ids、cache_hits、rounds、backend，无逐槽结束原因。原始包可能在拒绝前已进入观察器，见 B.txt:38–39。",
+      "evidence": [
+        "evidence/B.md",
+        "evidence/B.txt",
+        "evidence/probe_b.py"
+      ],
+      "reason": "目标是 token 接口。未给出分词解码、停止串、工具调用、客户端流协议及终态对账，不能以内部回调替代交付。",
+      "reopen_when": "接入实际出口后逐字节移动中文、停止串、工具参数分界，插空包与断流，检查唯一终态和调用去重。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "R01",
+      "status": "blocked",
+      "criterion": "分层报告有效请求数、分位算法、未完成数及不确定性。按请求回查尾部与匹配正常样本，标出排队、状态加载、预填、设备轮、交付与收尾。比较 TTFT、TPOT、轮耗时、可见间隔和总耗时，不能相加或相减分位数推断单项归因。",
+      "observation": "performance.py 对 ds41-scale 归档五组 32K 输出配对逐槽重算。混合 B8 优化臂均值/P50/P90/P99 为 5.370372/5.370372/5.370376/5.370376 ms 左右，最坏包间隔由 36.633 增至 40.995 ms。",
+      "evidence": [
+        "evidence/RE.md",
+        "evidence/long-cases.csv",
+        "evidence/long-lanes.csv",
+        "evidence/stock-control.csv",
+        "evidence/performance.py",
+        "evidence/performance-sources.json"
+      ],
+      "reason": "独立重复仅一次，8 个相关槽共用包时钟。无客户端到达和交付时间，不能推断服务尾部。",
+      "reopen_when": "按入口到达与客户端交付对齐，分组重复，给出分位不确定性和最慢请求原始时间线。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "R02",
+      "status": "blocked",
+      "criterion": "逐请求记录首末跨度、活跃轮、逐轮关键路径模型时间、提出和接受、额外 token、裁尾及真实交付。用 ITL 除以每轮净交付复算 TPOT。固定任务、精度与采样做投机开关或长度对照。未提出时接受率留空，缺证据时说明不可归因。",
+      "observation": "混合 B8 固定 32768，每槽 5462 轮，交付 5.9991 枚/轮。ITL 35.8713→32.2173 ms，TPOT 5.9795→5.3704 ms。对齐保留数和输出摘要，接受率约 99.99%。",
+      "evidence": [
+        "evidence/RE.md",
+        "evidence/long-cases.csv",
+        "evidence/long-lanes.csv",
+        "evidence/stock-control.csv",
+        "evidence/performance.py",
+        "evidence/performance-sources.json"
+      ],
+      "reason": "设备关键路径与本样本不在同一时间窗。强重复提示、忽略 EOS，无法归因于自然接受或区分模型与框架增量。",
+      "reopen_when": "同输入对照不开投机、固定和自适应策略，记录逐轮关键路径并在实际交付边界复算。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "R03",
+      "status": "blocked",
+      "criterion": "按时钟送达并扫压力，比较计划与实际提交。分母覆盖所有分配卡时间，含闲置、两阶段与失败重试。按全部到达对账，报联合达标率、尾延迟与成本。说明有效模型 FLOPs、精度峰值和计量窗口。按阶段检查内存、通信、空泡和无效工作，无法可靠计量则标未知。",
+      "observation": "混合 B8 32K 整批原始每卡 token/s 为 164.98→183.44。512K B8 为 128.50→146.80。此处含预填与批内等待，未计外部队列。",
+      "evidence": [
+        "evidence/RE.md",
+        "evidence/long-cases.csv",
+        "evidence/long-lanes.csv",
+        "evidence/stock-control.csv",
+        "evidence/performance.py",
+        "evidence/performance-sources.json"
+      ],
+      "reason": "缺真实到达与终态账、业务 SLO 和适用的模型工作量及峰值。达标产出与 MFU 未知。",
+      "reopen_when": "按预登记的业务约束，扫到达率、排空和突发，分阶段核对全部卡秒与达标请求。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "R04",
+      "status": "blocked",
+      "criterion": "同图、采样、批计划、拷贝和实际交付边界对齐。标出重叠区间、必要开销和测量误差，给出每轮暴露增量及区间。预先定义容忍值，超出则定位第一处依赖。",
+      "observation": "ds41_runtime.py:544–565 仅回放，567–659 涉及请求状态和返回。ds41_scale.py:83–116 的观测点在引擎内，非独立客户端。",
+      "evidence": [
+        "evidence/RE.md",
+        "evidence/long-cases.csv",
+        "evidence/long-lanes.csv",
+        "evidence/stock-control.csv",
+        "evidence/performance.py",
+        "evidence/performance-sources.json"
+      ],
+      "reason": "缺同执行计划的最小正确交付循环和完整无排队服务配对，不能以跨版本设备总时长相减得出框架开销。",
+      "reopen_when": "补 D 设备、L 最小可交付、F 无排队、W 到达四条路径，按相同批计划与可见节奏估算 F−L。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "R05",
+      "status": "blocked",
+      "criterion": "锁定同一执行计划，对照空调用、真实调用、预分配和最小原生原型。测 CPU 核秒、调用次数、尾时延及设备供给间隙，列新增构建与回退成本。",
+      "observation": "ds41_runtime.py:39–41、112–115、648–656 每轮事件等待后复制到 NumPy，再逐槽循环检查控制字及追加输出。",
+      "evidence": [
+        "evidence/RE.md",
+        "evidence/long-cases.csv",
+        "evidence/long-lanes.csv",
+        "evidence/stock-control.csv",
+        "evidence/performance.py",
+        "evidence/performance-sources.json",
+        "evidence/probe_host.py",
+        "evidence/probe-host.json"
+      ],
+      "reason": "仅确认热路径存在，无独占 CPU 时间、GIL 阻塞或主机空洞数据。",
+      "reopen_when": "分别测等待、拷贝、解包与对象构造，先替换解包一项，只有暴露时间下降才考虑迁移语言。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "R06",
+      "status": "blocked",
+      "criterion": "画依赖与方向、次数和字节数。只移动一个决策，对比同步点、暴露等待、尾包和取消后多做的轮数。保持首末交付节奏，错误时恢复原路径。",
+      "observation": "ds41_runtime.py:619–657 首枚逐槽 item()。循环由主机维护 cursor、终止、页覆盖并检查预测包。",
+      "evidence": [
+        "evidence/RE.md",
+        "evidence/long-cases.csv",
+        "evidence/long-lanes.csv",
+        "evidence/stock-control.csv",
+        "evidence/performance.py",
+        "evidence/performance-sources.json",
+        "evidence/probe_host.py",
+        "evidence/probe-host.json"
+      ],
+      "reason": "控制路径依赖已定位。设备状态常驻或延迟回传的等价性和净收益未验证。",
+      "reopen_when": "先仅合并首枚读取，再以假包和极端停止轨迹校验提前结束、错误传播与回退。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "R07",
+      "status": "blocked",
+      "criterion": "对照深度一与多个深度，记录各槽读写完成、提交时间、主机阻塞与客户接收。模拟取消、慢读和尾包，检查越界重用、浪费量和最大停顿。",
+      "observation": "ds41_runtime.py:101–115、625–657 最多两轮在途。probe-host.json 的 raise 与 cursor 两例中，首包异常后序号 1 未被读取，归约检查未到达，健康仍真。",
+      "evidence": [
+        "evidence/RE.md",
+        "evidence/long-cases.csv",
+        "evidence/long-lanes.csv",
+        "evidence/stock-control.csv",
+        "evidence/performance.py",
+        "evidence/performance-sources.json",
+        "evidence/probe_host.py",
+        "evidence/probe-host.json"
+      ],
+      "reason": "已见异常后在途未清的主机反例，归入 S05。未做不同深度的配对、用户背压或跨卡故障传播。",
+      "reopen_when": "比较深度一与二，观测者变慢或抛错后强制停止准入并排空或隔离，确认下一请求状态正确。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "R08",
+      "status": "blocked",
+      "criterion": "用同一逻辑内容逐层对照。记录线程 CPU、复制字节、首个可读字符、包间隔和完整文本。禁止靠少发包或不做必要校验伪造收益。",
+      "observation": "ds41_runtime.py:572–581、658 输入输出均为整数 ID。观察器收到原始包，API 同步返回最终列表。",
+      "evidence": [
+        "evidence/RE.md",
+        "evidence/long-cases.csv",
+        "evidence/long-lanes.csv",
+        "evidence/stock-control.csv",
+        "evidence/performance.py",
+        "evidence/performance-sources.json"
+      ],
+      "reason": "缺正式网络和文本编解码路径，没有统一服务前后的消融数据。",
+      "reopen_when": "逐层恢复协议、模板、分词、增量解码、编码和网络，分别测量并验证相同字节输出。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "R09",
+      "status": "blocked",
+      "criterion": "按首次和重复出现分组，对齐形状签名、编译次数、填充比例和显存。扫桶边界与罕见组合，比较预热成本、P99 和实际回退路径。",
+      "observation": "ds41_runtime.py:157–204、504–541 预建有限批形状，按长度路由。probe-host.json 中非法计划完成 4 次预填后才拒绝，原 4 个句柄清空。",
+      "evidence": [
+        "evidence/RE.md",
+        "evidence/long-cases.csv",
+        "evidence/long-lanes.csv",
+        "evidence/stock-control.csv",
+        "evidence/performance.py",
+        "evidence/performance-sources.json",
+        "evidence/probe_host.py",
+        "evidence/probe-host.json"
+      ],
+      "reason": "确认拒绝成本和状态副作用，尚无新形状的首次与复用时长分布。",
+      "reopen_when": "提前预检路径，扫首次/复用、相邻长度和批形状，统计选图、缓存和延迟。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "R10",
+      "status": "blocked",
+      "criterion": "搜索具有相异可预测性和自然停止行为的样本。对照不猜、固定与自适应，在独立留出集上测接受轨迹、吞吐、停顿和质量，分叉输出单报。",
+      "observation": "ds41_runtime.py:587–592、651–655 允许每轮 1 至 6 枚。order.txt 的 (1,6) 与 (6,6) 改变运行期页池结果，说明不能只测重复输入。",
+      "evidence": [
+        "evidence/RE.md",
+        "evidence/long-cases.csv",
+        "evidence/long-lanes.csv",
+        "evidence/stock-control.csv",
+        "evidence/performance.py",
+        "evidence/performance-sources.json",
+        "evidence/order.txt",
+        "evidence/probe_order.py"
+      ],
+      "reason": "主机控制反例不含真实模型的任务接受分布。",
+      "reopen_when": "选择目标语言代码、自然回答与长推理，按拒绝位置、任务质量、每轮耗时及精度回退建立开关对照。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "R11",
+      "status": "blocked",
+      "criterion": "分别记录冷启动、首次形状、预热及稳态，保留预热轨迹。交替开关采集，核对主核覆盖和丢事件，最终性能来自关闭重型采集的独立轮次。",
+      "observation": "ds41_scale.py:83–116 与 scale_request 日志可区分预热。历史多批共 18 条短预热、162 条正式短批、10 条正式长批。",
+      "evidence": [
+        "evidence/RE.md",
+        "evidence/long-cases.csv",
+        "evidence/long-lanes.csv",
+        "evidence/stock-control.csv",
+        "evidence/performance.py",
+        "evidence/performance-sources.json"
+      ],
+      "reason": "旧预热为 64 枚，无法代替当前 1K 定长基准。没有完整冷启动到就绪与轻重采集配对。",
+      "reopen_when": "从进程创建记录就绪、首包、重放和稳定轮，交替开关采集，保留预热但排除其统计。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "R12",
+      "status": "blocked",
+      "criterion": "固定到达和设备工作，分开改变工作线程、进程放置或队列表示。比较每卡提交偏斜、运行队列、复制量、CPU 核秒和每卡达标吞吐，避免把绑定设成通用规则。",
+      "observation": "ds41.py:285–298 使用八 rank。只有单实例历史分卡材料，无宿主机抢占与提交队列记录。",
+      "evidence": [
+        "evidence/RE.md",
+        "evidence/long-cases.csv",
+        "evidence/long-lanes.csv",
+        "evidence/stock-control.csv",
+        "evidence/performance.py",
+        "evidence/performance-sources.json"
+      ],
+      "reason": "多实例 CPU 放置和 NUMA 干扰未测。",
+      "reopen_when": "在允许共机负载的隔离环境，用同设备计划交替改变线程与亲和性，关联提交偏斜和用户交付。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "P01",
+      "status": "blocked",
+      "criterion": "保存脱敏拓扑。对真实消息尺寸测试点对点与集合通信、空闲与竞争、不同分组和最慢卡。对照模型关键路径，标出不可外推的区域。",
+      "observation": "ds41.py:285–298 固定八卡 HCCL。PG.txt 复算 ds41-scale-ranks.jsonl.gz 的 512K B8 每轮分层均值之和，普通注意力轮询八卡均值 1144.98 µs，最高 rank 0 为 1303.54 µs，MoE 为 1447.27 和 1660.02 µs。ds41_batch_clock.py:75–99 只采局部工作单元。",
+      "evidence": [
+        "evidence/PG.md",
+        "evidence/PG.txt",
+        "evidence/probe_pg.py"
+      ],
+      "reason": "轮询混入等待和读启动。旧图的最大累计值无法说明机内链路差异，归档缺卡对拓扑、竞争与单独通信基线。",
+      "reopen_when": "按卡匿名编号存拓扑，以 1920 B 归约条带和 8 KiB 索引总量对应的真实分包在空闲、同链路竞争下测点对点与集合通信，交换卡组回放关键层。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "P02",
+      "status": "blocked",
+      "criterion": "画出单层切分与还原，核对按位置的状态和输出，固定总卡数、质量与到达，扫可行组数。比较单流、每卡达标吞吐、缓存局部性和故障后容量。只有一种可行时提供拓扑或内存依据。",
+      "observation": "ds41.py:285–298 在加载模型前硬性要求 world_size=8。ds41_slots.py:47–76、141–158 按槽复制历史与环，复用权重。ds41_batch.py:227–246 先逐层注意力和专家，再逐槽验证。DS41-TPOT41-UPDATE.md:94–102 报五核分摊启动最高 68.71 GiB/卡。",
+      "evidence": [
+        "evidence/PG.md",
+        "evidence/PG.txt",
+        "evidence/probe_pg.py"
+      ],
+      "reason": "固定实现只允许 TP8。占用含工作区和副本，不能按卡数反推 TP4 是否装得下，也无故障后吞吐、位置级还原和真实到达。",
+      "reopen_when": "先拆分片权重、复制项、峰值激活与 KV 预算，再比较一组 TP8 和两组 TP4 在同八卡上的质量、缓存、达标吞吐和单组掉线。若放不下，保存容量明细。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "P03",
+      "status": "blocked",
+      "criterion": "画生产者到消费者的层表。对齐输入，逐层量化打分、选择、通信、收集和等待。测短长、阈值两侧、混批及跨阈值，核对索引集合和端到端延迟。",
+      "observation": "ds41_tpot41_pair.py:28–47、56–80 仅在优化仓切两张主干图。PG.txt 重算每档 8 对、每请求 64 枚，256K/512K 首版 TPOT 降幅 −2.732%/−7.163%，二版 +1.112%/+2.243%，二版 64K −0.212%。64K 相邻回放有 73 个包字段差异。",
+      "evidence": [
+        "evidence/PG.md",
+        "evidence/PG.txt",
+        "evidence/probe_pg.py"
+      ],
+      "reason": "分摊收益随版本与长度反转。顺序影响使相邻回放的后续输入不等价。没有分段核内计时、跨阈值连续生成和同一路径混批。旧 512K 也不适配当前 1K 下限。",
+      "reopen_when": "保留 five 作为同代对照。固定草稿和游标复测 65535/65536/65537、128K 和 256K，逐层采打分、Top-512、交换、等待和收集。另测 1K 跨线与多批图，在容量允许后补 512K。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "P04",
+      "status": "blocked",
+      "criterion": "至少画两种归属图，估每卡读写、跨卡字节和额外归约。验证空分片、跨片掩码、全局归一化与长短边界，比较峰值和最慢卡。",
+      "observation": "ds41_pages.py:30–55 按层识别 KV 与 keys，DS41-POOL.md:58–70 给出每源位置每卡 3200 B。512K 用户部分每卡 1600 MiB，等分八份的理想值为 200 MiB。PG.txt 的 CPU 空片与跨片归一化得到 7.842058，局部结果简单平均仅 4.768941。",
+      "evidence": [
+        "evidence/PG.md",
+        "evidence/PG.txt",
+        "evidence/probe_pg.py"
+      ],
+      "reason": "页共享与按历史位置分片解决的问题不同。这里只核对字节模型和标量归一化，尚无设备上的全局选取、跨片掩码、峰值和慢卡测量。",
+      "reopen_when": "实现离线位置分片对照，覆盖单个非空片、全遮蔽、相等分数、跨片窗口，按卡查验归一化与索引顺序，测总流量、峰值和最慢卡。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "P05",
+      "status": "blocked",
+      "criterion": "用真实路由统计和受控偏斜做对照。记录逐层负载分布、最大与平均比、交换尾部、迁移成本、权重副本占用，核对路由及结果不变。",
+      "observation": "ds41_scale_probe.py:32–60 用两槽同输入、部分重叠、独立输入取最大差异。PG.txt 复算旧初版并集分别为 30–36、21–24、55–66。512K B8 重复模板的分层分卡专家数均值 19.4887，最大均值 25.9167，比值 1.3298。",
+      "evidence": [
+        "evidence/PG.md",
+        "evidence/PG.txt",
+        "evidence/probe_pg.py"
+      ],
+      "reason": "专家数量与逐专家命中频率、单卡实际工作量不同。独立组合并集超过 36 已回退。归档没有真实热点轮换、迁移成本或副本峰值。",
+      "reopen_when": "保留独立专家计算，采逐层逐轮路由直方图和最慢 rank。用同一负载回放热点迁移，与不迁移对照更新成本、权重副本、等待和质量。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "P06",
+      "status": "blocked",
+      "criterion": "列出消息大小、生产及首次需要时刻、等候最慢卡的时间。独立对照减少次数、重排、并发三种作用，核对逐层误差和临界路径。",
+      "observation": "patches/tp8-wire.patch:30–34、111–129 改为双槽 BF16 条带。12×80×2=1920 B，占 2048 B 窗口的 93.75%。PG.txt 重算无打点固定轮数，wire 在 6K B8 吞吐 +1.412%，512K B4 −0.153%，6K B8 flow_wire +9.152%。",
+      "evidence": [
+        "evidence/PG.md",
+        "evidence/PG.txt",
+        "evidence/probe_pg.py"
+      ],
+      "reason": "通信合并可推得通知次数减半，不能由条带容量推出实际链路流量。缺最早消费、尾卡等待与只调顺序的对照。",
+      "reopen_when": "按层记录 W2 完成、发布、首次消费和最晚到达，比较原始、仅合并、仅重排、仅并发和组合，固定路由核对逐层误差。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "P07",
+      "status": "blocked",
+      "criterion": "记录两组起止与归约真正完成时刻。对照串行、分片、仅重叠、组合，扫块宽。核验复用前读完、数值和下一层可开始的最早时刻。",
+      "observation": "patches/tp8-flow.patch:12–42 用 14/30 和 15/31 两组就绪信号。ds41_fused.py:37–53 校验跨槽可写起址。PG.txt 复算 6K B8 本地等待约 2398 µs/轮，flow 增吞吐 7.536%，512K B8 增 4.220%。",
+      "evidence": [
+        "evidence/PG.md",
+        "evidence/PG.txt",
+        "evidence/probe_pg.py"
+      ],
+      "reason": "单个工作单元的局部等待已在整轮中。flow 同时调整归约位置和同步，缺两波完成点、最后读与窗口复用的因果时序。",
+      "reopen_when": "按投影组、条带、槽号取生产、读完、归约结束和下一层开工事件，扫块宽并做串行、分片、重叠、组合消融。异常回 stock。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "P08",
+      "status": "blocked",
+      "criterion": "按预填和解码分别量每层工作、跨段张量、首尾层与空泡。比较分段数量、微批、激活峰值和端到端首字。给出低并发反例。",
+      "observation": "ds41_prefill_graph.py:33–52、70–85 按层捕获静态段并保留动态注意力。ds41_batch.py:227–246 的 40 层依赖串接。DS41-SCALE.md:35–37 的 512K B8 原图 L20 约 4.41 ms，L2 约 1.5 ms。",
+      "evidence": [
+        "evidence/PG.md",
+        "evidence/PG.txt",
+        "evidence/probe_pg.py"
+      ],
+      "reason": "解码层不等重，逐层图捕获不能证明跨卡流水有收益。缺逐层预填实测、微批间隔、激活传递和启动排空气泡。",
+      "reopen_when": "按预填与解码分开标定层时和边界张量，先比较单段、等层二段和按时长二段的低并发排程，再核对实际 TTFT 与显存峰值。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "P09",
+      "status": "blocked",
+      "criterion": "先同长度再混合，测有效行、补齐、历史读取、专家并集、实际通信次数。分别消融计算复用与通信改动，列 B1 回归和最慢槽退化。",
+      "observation": "ds41_batch.py:218–246 仍有逐槽注意力和验证。PG.txt 复算旧矩阵 512K B8 32K 输出，最慢槽 7 用 5480 轮，空转合计 118 槽轮，完成差 830.470→724.352 ms。混批 B8 各槽 5462 轮。统一工厂复测 176 批均仅输出 64 枚。",
+      "evidence": [
+        "evidence/PG.md",
+        "evidence/PG.txt",
+        "evidence/probe_pg.py"
+      ],
+      "reason": "旧长输出每臂一次。DS41-SCALE.md:213–225 同图 B1 出现 75.964 ms 的包间隔。缺现版多批长输出、真实字节与通信次数，复用计算的旧候选也未保持数值。",
+      "reopen_when": "用统一工厂重跑等长和槽序互换的混批，按活跃行、补齐行、专家并集和历史复用率分层。分开启停通信和计算复用，复核 B1、最慢槽、低接受率及 32K。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "P10",
+      "status": "blocked",
+      "criterion": "对照固定计划、理想离线选择与仅用可观测信号的在线方案。计入预捕获、搬运、额外显存、决策耗时和抖动。验证切换点全组一致及失败退回。",
+      "observation": "ds41_runtime.py:185–196、329–356、511–541、605–645 预捕获并在请求开始选图。PG.txt 的 CPU 模拟只注册 lanes_v13_v19，[6144,524288] 选该图，反序 [524288,6144] 回 both_v11。DS41-TPOT41-UPDATE.md:144 的五核游标分支另属单槽。",
+      "evidence": [
+        "evidence/PG.md",
+        "evidence/PG.txt",
+        "evidence/probe_pg.py"
+      ],
+      "reason": "选择依赖槽序和已捕获图。缺按到达曲线比较固定、离线最优、在线策略的证据，未计换图和跨卡失败成本。",
+      "reopen_when": "记录每个 rank 的模式与配置摘要、图驻留、捕获和切换成本。长短交替到达时对照三策略，注入单卡选图不一致并验证全组退回。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "G01",
+      "status": "fail",
+      "criterion": "逐卡核对轮数、事件序号与丢失标记。按同一标记裁切，计算区间并集、未覆盖段和最慢卡。故意少一轮时分析应拒绝，采集外复测。",
+      "observation": "ds41_device.py:97–128 仅给 four/five 保存逐卡计数。PG.txt 使用真实 ascend950 归档表头和内存构造的五核事件。期望 11 轮，rank 0 少一轮仍返回 11 和 4.943 任务/轮，rank 1 多一轮后均值为 5.000。Stock 1K 的独立 check_device 拒绝单卡缺轮。",
+      "evidence": [
+        "evidence/PG.md",
+        "evidence/PG.txt",
+        "evidence/probe_pg.py"
+      ],
+      "reason": "预登记明确要求故意少一轮时拒绝。目标模式的实际汇总函数接受了缺轮输入。该反例证明分析器缺陷，历史实机是否丢事件仍未知。",
+      "reopen_when": "对 ascend950 逐卡逐轮验证事件序号、预期核名和 profiler 丢失标志，缺轮、重轮、错位均拒绝。回归完整样本后再对齐预填与解码、复测无采集路径。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "G02",
+      "status": "blocked",
+      "criterion": "按等价逻辑范围比前后跨度、读写量和等待。独立启停相邻融合及其他改动，检查编译、片上资源、尾延迟和整请求结果。",
+      "observation": "ds41_stock_1k.py:66–129 与 DS41-STOCK-1K.md:103–118 属独立 Stock。PG.txt 复算 256K 五核到四核设备跨度少 216.076 µs，主干少 187.404 µs。五核优化版 256K 跨度 3966.607 µs 来自另一套 11 轮采集。",
+      "evidence": [
+        "evidence/PG.md",
+        "evidence/PG.txt",
+        "evidence/probe_pg.py"
+      ],
+      "reason": "Stock 同步改变草稿、共享专家、输出和通信。无法用一次任务数差估计启动开销，也不能移植到 Optimized。",
+      "reopen_when": "在同一份优化仓独立启停日志与嵌入融合，固定主干和双槽输出策略，比较等价工作跨度、读写、编译、尾延迟及 1K 结果。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "G03",
+      "status": "blocked",
+      "criterion": "画真实依赖和拟议排程。按硬件可用计数器或分段微测区分等待、搬运、计算与同步。对照单缓冲、不同级数和块宽，复核无打点整核时延。",
+      "observation": "DS41-TPOT41-UPDATE.md:144–162 记录二版 Q 驻留和 L0C 双缓冲。PG.txt 重读 256K 首版与二版主干 3789.479→3607.545 µs，整轮 4159.788→3966.607 µs。ds41_batch_clock.py:75–99 的内部采样来自旧多批图。",
+      "evidence": [
+        "evidence/PG.md",
+        "evidence/PG.txt",
+        "evidence/probe_pg.py"
+      ],
+      "reason": "主干净差 181.934 µs 包含多项改动，未测等待、计算、搬运和事件同步占比。当前快照没有这两份完整上游核实现。",
+      "reopen_when": "固定打分算法，比较单缓冲、双缓冲和不同块宽。采 FIX、MTE2、向量计算和写回事件，再以关闭采集的整核回放验证。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "G04",
+      "status": "blocked",
+      "criterion": "据目标芯片实际资源列各缓冲区生命周期和峰值，比较不同切块与预取深度。量片外流量、有效带宽、溢出、尾块浪费及整体收益。",
+      "observation": "patches/tp8-select.patch:58–60、82–105 把每行计数从 160 扩至 480，FP32 单份 640→1920 B，Many 分支 all_cnts 起点为 UB+163840。PG.txt 的 8209 个向量均分后单元上限 821→274。",
+      "evidence": [
+        "evidence/PG.md",
+        "evidence/PG.txt",
+        "evidence/probe_pg.py"
+      ],
+      "reason": "按 DS41-SCALE-DESIGN.md:49 的 448 向量缓存，后者可以装入。局部偏移无法给出实际可用容量、其他活跃缓冲、带宽和溢出。",
+      "reopen_when": "按目标编译报告标注每个缓冲的创建、最后读取与释放。扫预取深度和块宽，采片外流量、冲突、溢出及无打点净时延。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "G05",
+      "status": "blocked",
+      "criterion": "构造全同、部分重叠、乱序、重复、越页和空行。记录唯一字节、位置重排、额外同步与各组结果，比较分离、共享与自动选择的交点。",
+      "observation": "patches/tp8-select.patch:108–115 恢复每卡六行旋转和环操作。ds41_pages.py:340–366 按页共享前缀。PG.txt 以 1024 B 的 KV 行构造同址、部分、独立、反序、重复、页界及空行，前三组的唯一读取下界为 2048、3072、4096 B。",
+      "evidence": [
+        "evidence/PG.md",
+        "evidence/PG.txt",
+        "evidence/probe_pg.py"
+      ],
+      "reason": "CPU 仅核对位置反排和逻辑去重。共享页、共享索引都不能证明多个头只读取一次，未测同步和精度。",
+      "reopen_when": "按同层同版本的实际物理地址和有效掩码采交集。用独立、共享和自动路径重放七组输入，逐头核对结果及重排成本。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "G06",
+      "status": "blocked",
+      "criterion": "分离相同布局不同精度和相同精度不同布局。测转换、带宽、启动与多档输入，核对异常值、候选边界、层误差和任务质量。收益不抵风险时保留高精度。",
+      "observation": "tpot41_profiles.py:5–17、48–58 同时控制 MX4Direct 与融合。ds41_moe.py:21–34 混用 BF16、FP32 和字节布局。ds41_fp4_rows.py:17–41 使用随机权重和固定比例码 119。DS41-TPOT41-UPDATE.md:189–200 的裸默认四路均未通过 6K 重复参考。",
+      "evidence": [
+        "evidence/PG.md",
+        "evidence/PG.txt",
+        "evidence/probe_pg.py"
+      ],
+      "reason": "默认路径的开关、顺序与预填方式共同变化，不能归因为量化。合成 FP4 单层探针没有任务质量和转换带宽对照。",
+      "reopen_when": "相同布局切精度、相同精度切布局，逐层采转换字节、时间、异常值和 Top-k 边界。固定自然停止任务与参考分数，异常回已验证配置。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "G07",
+      "status": "blocked",
+      "criterion": "记录分支命中，制造全同、部分重叠、独立和刚跨阈值的输入。做同一路径自对照、正反序、连续回放与缓冲区哨兵。定位首个偏差并验证回退。",
+      "observation": "ds41_tpot41_order.py:30–92、ds41_batch_screen.py:80–100 分别做顺序与掩码检查。PG.txt 复算 64K 首轮保留数为 6/5 交替，最终摘要一致。同序 728 个共同轮无索引差异，128K 中文两对从首轮就无法比较。旧 flow_dual 加强同步后三类单层探针都一致，整图仍有 44/72 次包异常。",
+      "evidence": [
+        "evidence/PG.md",
+        "evidence/PG.txt",
+        "evidence/probe_pg.py"
+      ],
+      "reason": "历史证据排除了仅依据最终摘要或单层结果放行的做法。旧失败内核已移除，现版同图次序依赖的首个设备偏差和回退有效性仍待验证。",
+      "reopen_when": "保留双槽通信版，禁用已淘汰的合并计算。构造专家并集 35/36/37、跨阈值和正反序，记录实际核分支，在每个写后读边界设置哨兵并找首个偏差。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "G08",
+      "status": "fail",
+      "criterion": "对照即时执行与回放，交替不同用户和空行。记录实际绑定、元数据更新完成点、哨兵和每轮输出。测试销毁重建与旧句柄拒绝。",
+      "observation": "ds41_runtime.py:298–301 用 digest(tokens) 生成句柄，439–445 校验当前槽对象，583–585 校验摘要。PG.txt 用两个独立模拟 worker 调实际 load_prefixes 和 prepare_chunks。新实例重装 [7,8] 时旧句柄进入预填，重装 [7,9] 时拒绝。",
+      "evidence": [
+        "evidence/PG.md",
+        "evidence/PG.txt",
+        "evidence/probe_pg.py"
+      ],
+      "reason": "预登记要求重建后拒绝旧句柄。相同内容复装时入口无法区分旧实例。测试替代了设备、缓存加载和流检查，只证实句柄可复用，未观察到读错 KV 或跨用户泄漏。",
+      "reopen_when": "若需要实例隔离，句柄绑定模型、槽位与安装代次，重建后分别测试相同和不同前缀。另在实卡交替用户、槽序和物理映射，比对即时执行、回放与哨兵。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "G09",
+      "status": "blocked",
+      "criterion": "测核间完成分布、块内有效比例、对齐前后与空尾块。比较均分、负载估计和动态方案，扣除额外调度、同步开销并检查边界写。",
+      "observation": "patches/tp8-select.patch:63–79 用整除端点均分。PG.txt 复算 29 个向量分给 30 个单元时 1 个空单元，1 个向量时 29 个空单元。历史 512K B8，V17 较原图吞吐 +6.480%，含 L20 改动的 V19 +7.544%。",
+      "evidence": [
+        "evidence/PG.md",
+        "evidence/PG.txt",
+        "evidence/probe_pg.py"
+      ],
+      "reason": "均分只能控制向量数量，掩码密度和实际耗时仍可不均。没有核间完成分布、动态调度或越界哨兵证据。",
+      "reopen_when": "以 0、1、29、30、31 和长尾块复测，按有效行或掩码估价对照静态均分和动态领取。记录最后完成单元、调度与同步代价，回查边界写。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "G10",
+      "status": "blocked",
+      "criterion": "按独立流量的频率计算加权净收益，加入首轮编译和驻留成本。对未命中、版本切换及不支持形状测试通用回退，核实质量和切换耗时。",
+      "observation": "ds41_runtime.py:44–90、511–535、687–689 限定图和回退。PG.txt 模拟 V19 双槽，等长 65535→both、65536 至 524288→both_v19、524289→both_v11。DS41-PREFILL-GRAPH.md:7–15 记录旧 64/32 宽度错位 384/192 枚，服务限制图宽 128。",
+      "evidence": [
+        "evidence/PG.md",
+        "evidence/PG.txt",
+        "evidence/probe_pg.py"
+      ],
+      "reason": "确定了分派和显式拒绝边界。没有独立流量的形状频率、预热摊销和未命中执行质量。无法判断应常驻多少特化图。",
+      "reopen_when": "按未用于调优的流量重算分形状收益，扣首编译、预捕获与驻留成本。补测未注册混批、版本切换、缺符号、短尾和原生回退。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "S01",
+      "status": "blocked",
+      "criterion": "覆盖回调先后、重复完成、同号重试和迟到取消。断言只有新请求能交付新文本且仅一次，释放无遗漏。扩展到首包后和异步设备仍在写的情况。",
+      "observation": "hybridinfer/backends/ascend950/ds41_runtime.py:455–501、625–657。AS.txt C1 暂停旧预填 128 位后新请求输出 23，旧迭代器被拒。P-abort 两轮已提交，观察函数抛错后只读一轮且未执行 reducer.check。",
+      "evidence": [
+        "evidence/AS.md",
+        "evidence/AS.txt",
+        "evidence/probe_as.py",
+        "evidence/cpu-suite-with-rsi.txt"
+      ],
+      "reason": "预填有所有权检查，后者是故障替身，未证实设备仍在写或迟到回调串答。缺业务号、尝试号和取消端到端协议。",
+      "reopen_when": "在带尝试代号的入口交换完成顺序，覆盖首包前后、重复完成、同号重试、迟到取消和异步写入排空。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "S02",
+      "status": "blocked",
+      "criterion": "在受控入口用合成标记核验拒绝先于私有状态访问和昂贵资源占用。覆盖撤权、过期引用、输入上界、命中元数据和响应。独占或外部代理也要给出端到端边界证据。",
+      "observation": "hybridinfer/backends/ascend950/ds41_runtime.py:246–247、298–301、438–445、583–591 规定可信快照，句柄取 token 摘要。AS.txt C3 旧句柄在 unpin 后被拒，重装相同前缀后旧值再次命中 2 位。C2 还显示无效图可先改写缓存。",
+      "evidence": [
+        "evidence/AS.md",
+        "evidence/AS.txt",
+        "evidence/probe_as.py",
+        "evidence/cpu-suite-with-rsi.txt"
+      ],
+      "reason": "句柄可用于内容定位，不能单独证明持有者获授权。未见生产入口和撤权记录，不能据此声称客户越权。",
+      "reopen_when": "明确入口和共享范围。两租户同模板测试撤权、过期与超限，用命中元数据和资源计数确认拒绝发生在私有访问之前。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "S03",
+      "status": "blocked",
+      "criterion": "固定开放到达，改变长短比例与优先级。每类分别对账到达、准入、拒绝、取消、超时、完成和在途，核对最大队龄、达标率以及恢复时间。",
+      "observation": "hybridinfer/backends/ascend950/ds41_runtime.py:149–154、461–498、625–656 为逐条预填与固定批解码。hybridinfer/ds41_scale.py:120–155 循环构造批次与重复，不记录开放到达和队龄。",
+      "evidence": [
+        "evidence/AS.md",
+        "evidence/AS.txt",
+        "evidence/probe_as.py",
+        "evidence/cpu-suite-with-rsi.txt"
+      ],
+      "reason": "混合批说明请求体量不同，缺开放队列、准入策略、分级约定和故障恢复记录，无法判定公平性。",
+      "reopen_when": "用开放到达与突发合成流量，变更长短比例、优先级，按类别对账准入、拒绝、取消、超时、完成、在途、最大队龄及恢复时间。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "S04",
+      "status": "blocked",
+      "criterion": "在受控客户端逐级降速、停读和断开。量每连接缓冲峰值、浪费计算、健康客户停顿与回收时间，检查无重复、无乱序及终止通知。",
+      "observation": "hybridinfer/backends/ascend950/ds41_runtime.py:619–659 同步调用观察函数并在结束返回字典。AS.txt F-observer 暂停时调用未结束，手动恢复得到 [3,5]。P-eos 两个原始包中含 EOS 和尾部 73，返回结果仅 [3]。",
+      "evidence": [
+        "evidence/AS.md",
+        "evidence/AS.txt",
+        "evidence/probe_as.py",
+        "evidence/cpu-suite-with-rsi.txt"
+      ],
+      "reason": "这一路是整批内部观察，缺流式客户端和连接级缓冲，不能将回调计时或内容当作交付，也不能认定网络阻塞已发生。",
+      "reopen_when": "获得流式边界后分级限速、停读、断连，量健康客户停顿、每连接缓冲、浪费计算、一次终止与资源回收。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "S05",
+      "status": "fail",
+      "criterion": "仅在替身或授权隔离副本暂停一方，演练超时、摘流、恢复、重加流。记录检测和恢复用时、各笔终态及恢复后基准输出，不能仅靠进程重启判定成功。",
+      "observation": "hybridinfer/backends/ascend950/ds41_runtime.py:112–115、206–216、644–657。AS.txt F-read 暂停替身读包时 health 为真。P-timeout 注入读包超时、P-bad_ctrl 触发真实控制字段异常后 health 仍为真，均已提交 2 轮且未走 reducer.check。",
+      "evidence": [
+        "evidence/AS.md",
+        "evidence/AS.txt",
+        "evidence/probe_as.py",
+        "evidence/cpu-suite-with-rsi.txt",
+        "evidence/probe_host.py",
+        "evidence/probe-host.json"
+      ],
+      "reason": "在当前 worker 边界，健康只看对象存在，已观测错误后仍报健康。该反例否定单靠该接口摘流的充分性，未测外部监督、真实卡挂死或恢复时间。",
+      "reopen_when": "增加全组进度和失败状态，异常后暂停准入、统一终结在途请求。按业务超时模拟停顿并验证恢复后首条基准再接流。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "S06",
+      "status": "fail",
+      "criterion": "对隔离副本制造缺片、混代、过期清单及单卡失败。观察全体一致拒绝或重算，旧版本仍可用。用独立冷算检查首步与后续状态。",
+      "observation": "hybridinfer/backends/ascend950/ds41.py:136–200。AS.txt K2 调用实际存取逻辑，模拟 8 个 rank，共用同一前缀和身份。全新分片得到 8 个 27，换入一份旧片后 7 个 27 与 1 个 17 都被接受。缺片时前 7 个加载成功，仅末个 FileNotFoundError。",
+      "evidence": [
+        "evidence/AS.md",
+        "evidence/AS.txt",
+        "evidence/probe_as.py",
+        "evidence/cpu-suite-with-rsi.txt",
+        "evidence/probe_host.py",
+        "evidence/probe-host.json"
+      ],
+      "reason": "清单没有代次与逐片状态校验，已证实本地加载器接受混代。内存文件与顺序替身未测试 HCCL 传播或实际错答。",
+      "reopen_when": "使用不可变分代目录，核对全组清单、逐片内容与模型构建，全部验证通过后再切换。混代、缺片和单卡失败回归需比对独立冷算。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "S07",
+      "status": "blocked",
+      "criterion": "模拟切换前、首字后、重试中和排空超时。追踪模型、模板、配置与缓存版本，核对错误停止时间、不可用窗口和回退后输出。",
+      "observation": "docs/BACKENDS.md:64–75 支持重建默认 worker，hybridinfer/backends/ascend950/ds41_runtime.py:661–674 关闭本实例。AS.txt K1、K2 说明现有缓存身份不足以保证版本隔离。",
+      "evidence": [
+        "evidence/AS.md",
+        "evidence/AS.txt",
+        "evidence/probe_as.py",
+        "evidence/cpu-suite-with-rsi.txt"
+      ],
+      "reason": "有离线回退选项，缺服务发布策略、在途归属、排空上限、不可用窗口与恢复首答，无法验收不停服承诺。",
+      "reopen_when": "明确允许的切换方式和回退预算，模拟长请求、首包后、重试中、排空超时及资源不足，按版本核对暂停扩流和回退答案。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "S08",
+      "status": "blocked",
+      "criterion": "固定计费契约，模拟确认丢失、取消、部分交付和并发重试。按业务号与尝试号对齐客户端、服务与计量记录。验证重复提交不会重复结算。",
+      "observation": "hybridinfer/backends/ascend950/ds41_runtime.py:609–617、648–659 仅返回输出、命中、轮数与后端。AS.txt P-eos 中两轮已提交，最终返回 1 枚，不能按原始包估计用户用量。",
+      "evidence": [
+        "evidence/AS.md",
+        "evidence/AS.txt",
+        "evidence/probe_as.py",
+        "evidence/cpu-suite-with-rsi.txt"
+      ],
+      "reason": "未给出结算或幂等重试合同，适用性待确认。缺少重试与结算对账资料，不能判定重复收费或默认豁免。",
+      "reopen_when": "确认是否承诺计费或幂等。如适用，固定计量单位与业务号、尝试号，覆盖丢确认、取消、部分交付和并发重试。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "S09",
+      "status": "blocked",
+      "criterion": "用合成标记经过成功、失败、取消和采集路径，检查日志、标签、堆栈、临时文件与最终导出物。核实保留期和清理，演示可定位但无明文外流。",
+      "observation": "hybridinfer/ds41_guard.py:26–44 失败诊断保存预测包。AS.txt D 在内存捕获模拟 JSON 的 71–76 六个原始 ID。hybridinfer/ds41_multi_bench.py:84–99、120–124 还会输出测试 token 或参考包。",
+      "evidence": [
+        "evidence/AS.md",
+        "evidence/AS.txt",
+        "evidence/probe_as.py",
+        "evidence/cpu-suite-with-rsi.txt",
+        "evidence/probe_host.py",
+        "evidence/probe-host.json"
+      ],
+      "reason": "合成诊断证实存在可还原的 ID 字段，当前检查走固定启动基线，未证明实际客户内容外流。缺真实导出边界、保留期和清理记录。",
+      "reopen_when": "将基准快照与普通诊断隔离，按白名单导出。以标记走成功、失败、取消和采集全路径，核对临时文件、日志、跨卡定位与删除。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "S10",
+      "status": "blocked",
+      "criterion": "预先写明观察期、风险预算、回退触发与责任方。隔离环境跑覆盖多个资源生命周期的负载，比较水位斜率、累计错误、分层 SLO 和每卡达标量，保留尚未覆盖的风险。",
+      "observation": "hybridinfer/ds41_service_bench.py:33–52、95–138。AS.txt H2 复算一次启动，309360.893 ms 就绪、582797.6233 ms 关闭。页高水位 204，申请/释放 298/298，映射/解除 1495/1495。",
+      "evidence": [
+        "evidence/AS.md",
+        "evidence/AS.txt",
+        "evidence/probe_as.py",
+        "evidence/cpu-suite-with-rsi.txt"
+      ],
+      "reason": "能证实一次正常关闭的计数平衡。缺多个冷热周期、生产流量、故障恢复、观察期、风险预算和放量责任，不能推断长期无泄漏或上线达标。",
+      "reopen_when": "由业务与值班负责人预定风险和回退条件，跑多轮峰谷、重启、恢复，跟踪水位斜率、错误、分层达标率与每卡达标量。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "E01",
+      "status": "pass",
+      "criterion": "先记查询日、关键词和时间窗。匹配模型结构、硬件与拓扑、精度、负载、服务边界和质量条件。按可比性、证据与近期有效变化排序，核对分支、提交时间和父链去重。可放宽一个维度但须标明差异，未找到时保留负结果。",
+      "observation": "更新三组公开项目元数据检索，复核五个历史窗口。单模型同硬件的 tpot41 两份历史同源，4P4D 为双硬件初始发布，另两组只作机制参照。",
+      "evidence": [
+        "evidence/RE.md",
+        "evidence/prior.json",
+        "evidence/updated.json",
+        "evidence/research.py",
+        "evidence/stock-control.csv"
+      ],
+      "reason": "完成可比性筛选，未将活跃度当速度，也未据此认定全网最优。",
+      "reopen_when": "模型、目标卡型或主瓶颈改变时重搜，记录未命中的查询与时间窗。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "E02",
+      "status": "pass",
+      "criterion": "记录分支、完整标识、父提交、时间、意图、口径、后续修订。合并按父链追，不把旧分支或发布时间当生效顺序。拆开编译、精度、采样、负载与融合的同步变化，缺失数字留空。",
+      "observation": "按父链确认 66e099a→241bc55→ec03562。此前从编译调优进入多项融合与执行图变化，新增记录只概述继续优化及子模块更新。",
+      "evidence": [
+        "evidence/RE.md",
+        "evidence/prior.json",
+        "evidence/updated.json",
+        "evidence/research.py",
+        "evidence/stock-control.csv"
+      ],
+      "reason": "可核实父子与改动范围，无法单独归因，未读取外部源码与补丁。",
+      "reopen_when": "出现单因素提交或明确回退时重新分解。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "E03",
+      "status": "pass",
+      "criterion": "分别登记工作量、输入输出、命中、批量、轮数、交付、总卡数、运行热态、编译、质量与计时范围。区分作者报告和复现数据，按差异设计同条件对照。缺项应写未知。",
+      "observation": "stock-control.csv 两版 B1、1K、每档 5 次的记录与外部 16K 代码/开放生成声明不等价。新提交没给可比工作量。",
+      "evidence": [
+        "evidence/RE.md",
+        "evidence/prior.json",
+        "evidence/updated.json",
+        "evidence/research.py",
+        "evidence/stock-control.csv"
+      ],
+      "reason": "应用明确排除规则，不用作者声明替代当前 HybridInfer 交付。",
+      "reopen_when": "只有模型、数据、运行时、首个 EOS、命中、精度与计时范围一致才重开排名。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "E04",
+      "status": "blocked",
+      "criterion": "区分明确引用、关联可疑和无后续证据。追查相反方向的记录、回退的回退及版本差异。用自造的边界输入对照本地前后路径，核对精度、隔离、时延和回退触发，说明未复现范围。",
+      "observation": "既有提交记录提示长上下文初始化问题，早期 ee32364 与后续 f330dfb 的阈值采用不同单位。新主线提交没有明确回退描述。",
+      "evidence": [
+        "evidence/RE.md",
+        "evidence/prior.json",
+        "evidence/updated.json",
+        "evidence/research.py",
+        "evidence/stock-control.csv"
+      ],
+      "reason": "缺针对本地设备工作区边界的两版本执行证据。",
+      "reopen_when": "由本地块布局推导边界前后各一例，对照全新与复用，测内容、超时、初始化开销。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "E05",
+      "status": "blocked",
+      "criterion": "先封存来源摘要，再审查本地瓶颈。用占比估算可削减上界，预登记一个区分性观测、负对照、失败条件与回退。仅在本地独立设计实现，对照同一交付和质量，复测五项必答结论，记录未移植原因。",
+      "observation": "历史 512K B8 分段中索引占 19.221/46.422 ms。提出减少重复读和减少跨卡等待两种解释，分别要求带宽计数与末卡等待的区分性证据。",
+      "evidence": [
+        "evidence/RE.md",
+        "evidence/prior.json",
+        "evidence/updated.json",
+        "evidence/research.py",
+        "evidence/stock-control.csv"
+      ],
+      "reason": "可设计实验，无对应真机的本地单变量改动和回退对照，不能宣称收益。",
+      "reopen_when": "保持主机交付和精度不变，独立改变分工或预取，先核对逐卡操作量，再配对复测。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "E06",
+      "status": "pass",
+      "criterion": "按项目和分支保存上个快照、查询时间、完整标识与未验证项。检查共同祖先、历史改写、同源复制与窗口截断。将增量映射到原决策的前提，只重开改变边界的题，并明确何时再检索。",
+      "observation": "prior.json 与 updated.json 显示同硬件主线新增一个直接子提交，另一份历史未变。核对另两份固定旧窗口可达性。",
+      "evidence": [
+        "evidence/RE.md",
+        "evidence/prior.json",
+        "evidence/updated.json",
+        "evidence/research.py",
+        "evidence/stock-control.csv"
+      ],
+      "reason": "只重开四核基线可比性核查，不重开无关的功能结论。窗口内位置并非所有分支上的新增数量。",
+      "reopen_when": "出现新父链、历史改写或同负载基线时复核。",
+      "output_tokens": null,
+      "output_exception": ""
+    }
+  ]
+}

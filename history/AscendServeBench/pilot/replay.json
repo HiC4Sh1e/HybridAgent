@@ -1,0 +1,112 @@
+{
+  "A": {
+    "span_ms": 682.0,
+    "tpot_ms": 0.6666666666666666,
+    "itl_ms": 2.0,
+    "per_packet_ms": 3.9883040935672516,
+    "tokens_per_round": 3.0,
+    "acceptance": 0.4
+  },
+  "B": {
+    "span_ms": 768.0,
+    "tpot_ms": 0.750733137829912,
+    "itl_ms": 1.5,
+    "per_packet_ms": 3.0,
+    "tokens_per_round": 1.998046875,
+    "acceptance": 0.199609375
+  },
+  "local": {
+    "goodput": 1.8666666666666667,
+    "compliant": 0.9333333333333333
+  },
+  "remote": {
+    "goodput": 1.65,
+    "compliant": 0.825
+  },
+  "paths": {
+    "delta_us": [
+      20.527859237536656,
+      23.46041055718475,
+      55.71847507331378,
+      23.46041055718475
+    ],
+    "mean_us": 30.791788856304986,
+    "illustrative_ci95_us": [
+      4.25783619523601,
+      57.32574151737396
+    ]
+  },
+  "callback": {
+    "original_cases": 12,
+    "original_failures": [
+      {
+        "same_key": false,
+        "order": "aabb",
+        "out": [
+          [
+            "B",
+            2,
+            "old"
+          ]
+        ]
+      },
+      {
+        "same_key": false,
+        "order": "abab",
+        "out": [
+          [
+            "B",
+            2,
+            "old"
+          ]
+        ]
+      },
+      {
+        "same_key": false,
+        "order": "abba",
+        "out": [
+          [
+            "B",
+            2,
+            "old"
+          ]
+        ]
+      },
+      {
+        "same_key": true,
+        "order": "aabb",
+        "out": [
+          [
+            "A",
+            1,
+            "old"
+          ]
+        ]
+      },
+      {
+        "same_key": true,
+        "order": "abab",
+        "out": [
+          [
+            "A",
+            1,
+            "old"
+          ]
+        ]
+      },
+      {
+        "same_key": true,
+        "order": "abba",
+        "out": [
+          [
+            "A",
+            1,
+            "old"
+          ]
+        ]
+      }
+    ],
+    "fixed_cases": 60,
+    "fixed_failures": 0
+  }
+}

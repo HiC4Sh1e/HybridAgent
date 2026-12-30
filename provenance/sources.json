@@ -14,5 +14,29 @@
     "label": "v1.0",
     "location": "packages/ascend-serving-eval-skill.zip",
     "edited_reports": []
+  },
+  {
+    "original": "AscendServeBench-v1.1.zip",
+    "sha256": "67afaa113213721b514adb5001bf10d1db33d101643fc68dcaae973872982940",
+    "count": 55,
+    "label": "v1.1",
+    "location": "history",
+    "edited_reports": []
+  },
+  {
+    "original": "HybridInfer-Assessment-a706f34.zip",
+    "sha256": "023a3c1065185762471061316c0ac3be5cdae47d150cc89d5c8b5529db64796d",
+    "count": 57,
+    "label": "v1.1",
+    "location": "history",
+    "edited_reports": []
+  },
+  {
+    "original": "ascend-serving-eval-v1.1-skill.zip",
+    "sha256": "de79ea07731bc06d8121d0d979d58d3a6b4c6eab78230c155b92ae80db7f3994",
+    "count": 6,
+    "label": "v1.1",
+    "location": "packages/ascend-serving-eval-v1.1-skill.zip",
+    "edited_reports": []
   }
 ]

@@ -1,0 +1,166 @@
+{
+  "ok": {
+    "tokens": [
+      [
+        3,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        16
+      ],
+      [
+        5,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        16
+      ]
+    ],
+    "observer": [
+      0,
+      1
+    ],
+    "queued": [],
+    "health": true,
+    "reducer": [
+      "checked"
+    ],
+    "error": null
+  },
+  "payload": {
+    "tokens": [
+      [
+        3,
+        -1,
+        17,
+        18,
+        19,
+        20,
+        21,
+        -1
+      ],
+      [
+        5,
+        128,
+        17,
+        18,
+        19,
+        20,
+        21,
+        128
+      ]
+    ],
+    "observer": [
+      0,
+      1
+    ],
+    "queued": [],
+    "health": true,
+    "reducer": [
+      "checked"
+    ],
+    "error": null
+  },
+  "write": {
+    "tokens": [
+      [
+        3,
+        42,
+        17,
+        18,
+        19,
+        20,
+        21,
+        42
+      ],
+      [
+        5,
+        42,
+        17,
+        18,
+        19,
+        20,
+        21,
+        42
+      ]
+    ],
+    "observer": [
+      0,
+      1
+    ],
+    "queued": [],
+    "health": true,
+    "reducer": [
+      "checked"
+    ],
+    "error": null
+  },
+  "raise": {
+    "tokens": null,
+    "observer": [
+      0
+    ],
+    "queued": [
+      1
+    ],
+    "health": true,
+    "reducer": [],
+    "error": "observer failed"
+  },
+  "cursor": {
+    "tokens": null,
+    "observer": [
+      0
+    ],
+    "queued": [
+      1
+    ],
+    "health": true,
+    "reducer": [],
+    "error": "invalid speculative packet"
+  },
+  "bad_plan": {
+    "error": "plan was not captured",
+    "prefills": 4,
+    "handles_before": 4,
+    "handles_after": 0
+  },
+  "miss_False": [
+    128,
+    128,
+    128,
+    128
+  ],
+  "miss_True": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "partial": {
+    "health": true,
+    "handles": 0,
+    "retry": {
+      "token_ids": [
+        [
+          112
+        ],
+        [
+          112
+        ]
+      ],
+      "cache_hits": [
+        2,
+        2
+      ],
+      "rounds": 0,
+      "backend": "ds41"
+    }
+  }
+}

@@ -1,0 +1,352 @@
+{
+  "A01": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "docs/BACKENDS.md:49–64、hybridinfer/ds41_bench.py:15–48、hybridinfer/backends/ascend950/ds41.py:285–298 明确外置 TPOT41、八进程 HCCL 和各 rank 同序调用。AS.txt H2 从历史八卡归档复算 96 次回放，未在本机运行模型。"
+  },
+  "A02": {
+    "revised": true,
+    "verdict": "证据不足",
+    "note": "hybridinfer/backends/ascend950/ds41.py:77–86、285–298 检查进程组且权重身份仅采文件名、大小和修改时间。AS.txt K1 替换等长同时间戳的模拟权重后身份未变，改变大小可识别。hybridinfer/backends/ascend950/ds41_pages.py:382–397 对池启动失败有跨卡回滚，H2 证实历史第二池拒绝后 held=mapped=0。"
+  },
+  "A03": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "hybridinfer/ds41_multi_bench.py:84–99 用同一 encode_turn 结果跑单条与多批，忽略 EOS。hybridinfer/backends/ascend950/ds41_runtime.py:572–591 只接 ID。AS.txt C1 验证替身 ID 路径，不含真实分词器。"
+  },
+  "A04": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "benchmarks/DS41-TPOT41-UPDATE.md:169–187 记录新旧英文第 14 枚分叉。AS.txt H1 复算 64K 同输出但首轮保留数交替为 6、5。hybridinfer/backends/ascend950/ds41_runtime.py:609–618、648–659 在 P-bad_id 中把词表 128 之外的 300 返回，P-mutate 中观察函数可改变输出。均为 CPU 故障注入。"
+  },
+  "A05": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "hybridinfer/models/ds41.py:6–18、hybridinfer/backends/ascend950/ds41_runtime.py:586–605、benchmarks/DS41-POOL.md:58–82。AS.txt L 以真实输入校验测试边界±1。1M、输出 32768 时 B1 用户位置上限 1014772，B2/4/8 每槽 850942。容量 526336 的 B1 输出 1024 时上限 524276。H2 有历史池回收。"
+  },
+  "A06": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "benchmarks/README.md:44–56 的 AgentX 轨迹有版本、许可标注和抽样限制，重放的是轻量模型合成样本。benchmarks/DS41-SCALE.md:17 和 hybridinfer/ds41_scale.py:80–100 的目标负载复用前缀且只补末 128 位。"
+  },
+  "A07": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "hybridinfer/ds41_service_bench.py:81–94 交替图回放。AS.txt H2 复算既有单次启动 12 次预热与 84 次正式回放，bad_ranks 总和 0。H1 的同图相邻两次首轮保留数也有变化。benchmarks/DS41-SCALE.md:13 指出全矩阵使用历史版本。"
+  },
+  "A08": {
+    "revised": true,
+    "verdict": "证据不足",
+    "note": "hybridinfer/core/factory.py:7–10、44–50 只检查 health/infer/close。hybridinfer/backends/ascend950/ds41_runtime.py:534–535、572–605。AS.txt C2 无 token_ids 抛 KeyError，零预算抛 ValueError，未捕获图在预填后才报错且旧前缀已清空。P-abort 观察异常越过收尾。"
+  },
+  "B01": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "ds41_runtime.py:421–427,457–496,593–624。CPU 把 257 分为 128+128+1、256+1 或整段，起点 1024、1152、1280 连续。三档均在整批准备后才触发 first，见 B.txt:16–24。"
+  },
+  "B02": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "ds41_runtime.py:29–36,461–494,619–624。B2 长短互换及全短的 9 次 CPU 调用均先 ready1、ready0，再 first0、first1。短槽提前就绪时也等整批，见 B.txt:16–24。"
+  },
+  "B03": {
+    "revised": true,
+    "verdict": "证据不足",
+    "note": "ds41_runtime.py:587–589,609–656。B8 合成输入 6144，两槽分别在第 1、2 包遇 EOS，仅保留 1、7 枚，仍执行共 1023 轮固定八槽图，另六槽各 1024 枚。见 B.txt:38。"
+  },
+  "B04": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "ds41.py:127–129,253–282。固定 128 个用户 ID，129 个 ID 输入中首处差异从下标 128 移到 127，命中从 128 降为 0，实际提交预填从 1 升为 129，未计系统 1024。见 B.txt:25–27。"
+  },
+  "B05": {
+    "revised": true,
+    "verdict": "证据不足",
+    "note": "ds41_pages.py:61–111,155–172,261–279。512K B8 冷独立槽在 2/4/8/16 MiB 页下需 12944/13056/13312/13824 MiB 每卡。16 MiB 页且共用 524160 ID 时仅需 2624 MiB。见 B.txt:2–5。"
+  },
+  "B06": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "hybridinfer/ds41_pool_bench.py:73–111。归档 B8 混合各 32768 输出，固定池提前映射与分段映射的包间隔最大值为 36.8211、44.4899 ms，分段 4 次共 40 页。见 B.txt:9–12。"
+  },
+  "B07": {
+    "revised": true,
+    "verdict": "证据不足",
+    "note": "ds41.py:69–86,136–200。512K 含系统位置的压缩 KV 和索引为 1603.125 MiB/卡。假设每卡独享 25 GiB/s，单程至少 62.62 ms。旧档长前缀 B8 安装含同步 1625.10 ms。见 B.txt:6–8,13–15,40–42。"
+  },
+  "B08": {
+    "revised": true,
+    "verdict": "发现反例",
+    "note": "ds41_pages.py:261–279,302–322。CPU 三槽两种退出顺序均保留第三槽映射。另在双槽写时复制注入 map 失败，ensure(16384) 后 limit=18432 却缺页 0，再次 writable 抛 KeyError 0。见 B.txt:28–34。"
+  },
+  "B09": {
+    "revised": true,
+    "verdict": "发现反例",
+    "note": "ds41_runtime.py:367–391,586–605,625–645。CPU B8 冷输入每路 126976、上限 32768，默认 298 页。每轮保留数为 1 和七个 6，8 次 first、5972 次 packet 后需 28 页仅余 26，抛 MemoryError。全 6 或预算比例 0 都能完成。见 B.txt:35–37。"
+  },
+  "B10": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "ds41.py:285–298 强制八 rank HCCL，ds41_runtime.py:149–154,593–606 先串行预填再解码。总预算 8 卡无法并置两套现有 TP8。512K 按完整副本逐 rank 搬运需合计 12825 MiB，见 B.txt:8。"
+  },
+  "B11": {
+    "revised": false,
+    "verdict": "发现反例",
+    "note": "ds41.py:136–200、ds41_runtime.py:206–207,280–301。CPU 两个独立加载者模拟少一片，已发布句柄数为 [1,0]，两者 health 均真。另同元数据下有效范围内的 anchor 从 3 改为 4 后可被复用。见 B.txt:40–44。"
+  },
+  "B12": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "ds41.py:52–67,117–134,246–282。固定边界须为偶数，恢复 rings、history、draft 和位置。第 128 枚改写时 129 枚用户 ID 全部重放，改第 129 枚仅重放 1 枚。见 B.txt:25–27。"
+  },
+  "B13": {
+    "revised": true,
+    "verdict": "证据不足",
+    "note": "ds41_runtime.py:609–658。CPU 单轮保留数覆盖 1 至 6，两槽遇 EOS 后各保留 1 和 7 枚，其余截至 1024。非法 kept=0 先触发 packet 回调再被拒绝。见 B.txt:38–39。"
+  },
+  "B14": {
+    "revised": true,
+    "verdict": "证据不足",
+    "note": "ds41_runtime.py:609–624,648–659。EOS 和长度在内部裁剪，最终返回 token_ids、cache_hits、rounds、backend，无逐槽结束原因。原始包可能在拒绝前已进入观察器，见 B.txt:38–39。"
+  },
+  "R01": {
+    "revised": true,
+    "verdict": "证据不足",
+    "note": "performance.py 对 ds41-scale 归档五组 32K 输出配对逐槽重算。混合 B8 优化臂均值/P50/P90/P99 为 5.370372/5.370372/5.370376/5.370376 ms 左右，最坏包间隔由 36.633 增至 40.995 ms。"
+  },
+  "R02": {
+    "revised": true,
+    "verdict": "证据不足",
+    "note": "混合 B8 固定 32768，每槽 5462 轮，交付 5.9991 枚/轮。ITL 35.8713→32.2173 ms，TPOT 5.9795→5.3704 ms。对齐保留数和输出摘要，接受率约 99.99%。"
+  },
+  "R03": {
+    "revised": true,
+    "verdict": "证据不足",
+    "note": "混合 B8 32K 整批原始每卡 token/s 为 164.98→183.44。512K B8 为 128.50→146.80。此处含预填与批内等待，未计外部队列。"
+  },
+  "R04": {
+    "revised": true,
+    "verdict": "证据不足",
+    "note": "ds41_runtime.py:544–565 仅回放，567–659 涉及请求状态和返回。ds41_scale.py:83–116 的观测点在引擎内，非独立客户端。"
+  },
+  "R05": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "ds41_runtime.py:39–41、112–115、648–656 每轮事件等待后复制到 NumPy，再逐槽循环检查控制字及追加输出。"
+  },
+  "R06": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "ds41_runtime.py:619–657 首枚逐槽 item()。循环由主机维护 cursor、终止、页覆盖并检查预测包。"
+  },
+  "R07": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "ds41_runtime.py:101–115、625–657 最多两轮在途。probe-host.json 的 raise 与 cursor 两例中，首包异常后序号 1 未被读取，归约检查未到达，健康仍真。"
+  },
+  "R08": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "ds41_runtime.py:572–581、658 输入输出均为整数 ID。观察器收到原始包，API 同步返回最终列表。"
+  },
+  "R09": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "ds41_runtime.py:157–204、504–541 预建有限批形状，按长度路由。probe-host.json 中非法计划完成 4 次预填后才拒绝，原 4 个句柄清空。"
+  },
+  "R10": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "ds41_runtime.py:587–592、651–655 允许每轮 1 至 6 枚。order.txt 的 (1,6) 与 (6,6) 改变运行期页池结果，说明不能只测重复输入。"
+  },
+  "R11": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "ds41_scale.py:83–116 与 scale_request 日志可区分预热。历史多批共 18 条短预热、162 条正式短批、10 条正式长批。"
+  },
+  "R12": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "ds41.py:285–298 使用八 rank。只有单实例历史分卡材料，无宿主机抢占与提交队列记录。"
+  },
+  "P01": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "ds41.py:285–298 固定八卡 HCCL。PG.txt 复算 ds41-scale-ranks.jsonl.gz 的 512K B8 每轮分层均值之和，普通注意力轮询八卡均值 1144.98 µs，最高 rank 0 为 1303.54 µs，MoE 为 1447.27 和 1660.02 µs。ds41_batch_clock.py:75–99 只采局部工作单元。"
+  },
+  "P02": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "ds41.py:285–298 在加载模型前硬性要求 world_size=8。ds41_slots.py:47–76、141–158 按槽复制历史与环，复用权重。ds41_batch.py:227–246 先逐层注意力和专家，再逐槽验证。DS41-TPOT41-UPDATE.md:94–102 报五核分摊启动最高 68.71 GiB/卡。"
+  },
+  "P03": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "ds41_tpot41_pair.py:28–47、56–80 仅在优化仓切两张主干图。PG.txt 重算每档 8 对、每请求 64 枚，256K/512K 首版 TPOT 降幅 −2.732%/−7.163%，二版 +1.112%/+2.243%，二版 64K −0.212%。64K 相邻回放有 73 个包字段差异。"
+  },
+  "P04": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "ds41_pages.py:30–55 按层识别 KV 与 keys，DS41-POOL.md:58–70 给出每源位置每卡 3200 B。512K 用户部分每卡 1600 MiB，等分八份的理想值为 200 MiB。PG.txt 的 CPU 空片与跨片归一化得到 7.842058，局部结果简单平均仅 4.768941。"
+  },
+  "P05": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "ds41_scale_probe.py:32–60 用两槽同输入、部分重叠、独立输入取最大差异。PG.txt 复算旧初版并集分别为 30–36、21–24、55–66。512K B8 重复模板的分层分卡专家数均值 19.4887，最大均值 25.9167，比值 1.3298。"
+  },
+  "P06": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "patches/tp8-wire.patch:30–34、111–129 改为双槽 BF16 条带。12×80×2=1920 B，占 2048 B 窗口的 93.75%。PG.txt 重算无打点固定轮数，wire 在 6K B8 吞吐 +1.412%，512K B4 −0.153%，6K B8 flow_wire +9.152%。"
+  },
+  "P07": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "patches/tp8-flow.patch:12–42 用 14/30 和 15/31 两组就绪信号。ds41_fused.py:37–53 校验跨槽可写起址。PG.txt 复算 6K B8 本地等待约 2398 µs/轮，flow 增吞吐 7.536%，512K B8 增 4.220%。"
+  },
+  "P08": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "ds41_prefill_graph.py:33–52、70–85 按层捕获静态段并保留动态注意力。ds41_batch.py:227–246 的 40 层依赖串接。DS41-SCALE.md:35–37 的 512K B8 原图 L20 约 4.41 ms，L2 约 1.5 ms。"
+  },
+  "P09": {
+    "revised": true,
+    "verdict": "证据不足",
+    "note": "ds41_batch.py:218–246 仍有逐槽注意力和验证。PG.txt 复算旧矩阵 512K B8 32K 输出，最慢槽 7 用 5480 轮，空转合计 118 槽轮，完成差 830.470→724.352 ms。混批 B8 各槽 5462 轮。统一工厂复测 176 批均仅输出 64 枚。"
+  },
+  "P10": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "ds41_runtime.py:185–196、329–356、511–541、605–645 预捕获并在请求开始选图。PG.txt 的 CPU 模拟只注册 lanes_v13_v19，[6144,524288] 选该图，反序 [524288,6144] 回 both_v11。DS41-TPOT41-UPDATE.md:144 的五核游标分支另属单槽。"
+  },
+  "G01": {
+    "revised": true,
+    "verdict": "发现反例",
+    "note": "ds41_device.py:97–128 仅给 four/five 保存逐卡计数。PG.txt 使用真实 ascend950 归档表头和内存构造的五核事件。期望 11 轮，rank 0 少一轮仍返回 11 和 4.943 任务/轮，rank 1 多一轮后均值为 5.000。Stock 1K 的独立 check_device 拒绝单卡缺轮。"
+  },
+  "G02": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "ds41_stock_1k.py:66–129 与 DS41-STOCK-1K.md:103–118 属独立 Stock。PG.txt 复算 256K 五核到四核设备跨度少 216.076 µs，主干少 187.404 µs。五核优化版 256K 跨度 3966.607 µs 来自另一套 11 轮采集。"
+  },
+  "G03": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "DS41-TPOT41-UPDATE.md:144–162 记录二版 Q 驻留和 L0C 双缓冲。PG.txt 重读 256K 首版与二版主干 3789.479→3607.545 µs，整轮 4159.788→3966.607 µs。ds41_batch_clock.py:75–99 的内部采样来自旧多批图。"
+  },
+  "G04": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "patches/tp8-select.patch:58–60、82–105 把每行计数从 160 扩至 480，FP32 单份 640→1920 B，Many 分支 all_cnts 起点为 UB+163840。PG.txt 的 8209 个向量均分后单元上限 821→274。"
+  },
+  "G05": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "patches/tp8-select.patch:108–115 恢复每卡六行旋转和环操作。ds41_pages.py:340–366 按页共享前缀。PG.txt 以 1024 B 的 KV 行构造同址、部分、独立、反序、重复、页界及空行，前三组的唯一读取下界为 2048、3072、4096 B。"
+  },
+  "G06": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "tpot41_profiles.py:5–17、48–58 同时控制 MX4Direct 与融合。ds41_moe.py:21–34 混用 BF16、FP32 和字节布局。ds41_fp4_rows.py:17–41 使用随机权重和固定比例码 119。DS41-TPOT41-UPDATE.md:189–200 的裸默认四路均未通过 6K 重复参考。"
+  },
+  "G07": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "ds41_tpot41_order.py:30–92、ds41_batch_screen.py:80–100 分别做顺序与掩码检查。PG.txt 复算 64K 首轮保留数为 6/5 交替，最终摘要一致。同序 728 个共同轮无索引差异，128K 中文两对从首轮就无法比较。旧 flow_dual 加强同步后三类单层探针都一致，整图仍有 44/72 次包异常。"
+  },
+  "G08": {
+    "revised": true,
+    "verdict": "发现反例",
+    "note": "ds41_runtime.py:298–301 用 digest(tokens) 生成句柄，439–445 校验当前槽对象，583–585 校验摘要。PG.txt 用两个独立模拟 worker 调实际 load_prefixes 和 prepare_chunks。新实例重装 [7,8] 时旧句柄进入预填，重装 [7,9] 时拒绝。"
+  },
+  "G09": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "patches/tp8-select.patch:63–79 用整除端点均分。PG.txt 复算 29 个向量分给 30 个单元时 1 个空单元，1 个向量时 29 个空单元。历史 512K B8，V17 较原图吞吐 +6.480%，含 L20 改动的 V19 +7.544%。"
+  },
+  "G10": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "ds41_runtime.py:44–90、511–535、687–689 限定图和回退。PG.txt 模拟 V19 双槽，等长 65535→both、65536 至 524288→both_v19、524289→both_v11。DS41-PREFILL-GRAPH.md:7–15 记录旧 64/32 宽度错位 384/192 枚，服务限制图宽 128。"
+  },
+  "S01": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "hybridinfer/backends/ascend950/ds41_runtime.py:455–501、625–657。AS.txt C1 暂停旧预填 128 位后新请求输出 23，旧迭代器被拒。P-abort 两轮已提交，观察函数抛错后只读一轮且未执行 reducer.check。"
+  },
+  "S02": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "hybridinfer/backends/ascend950/ds41_runtime.py:246–247、298–301、438–445、583–591 规定可信快照，句柄取 token 摘要。AS.txt C3 旧句柄在 unpin 后被拒，重装相同前缀后旧值再次命中 2 位。C2 还显示无效图可先改写缓存。"
+  },
+  "S03": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "hybridinfer/backends/ascend950/ds41_runtime.py:149–154、461–498、625–656 为逐条预填与固定批解码。hybridinfer/ds41_scale.py:120–155 循环构造批次与重复，不记录开放到达和队龄。"
+  },
+  "S04": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "hybridinfer/backends/ascend950/ds41_runtime.py:619–659 同步调用观察函数并在结束返回字典。AS.txt F-observer 暂停时调用未结束，手动恢复得到 [3,5]。P-eos 两个原始包中含 EOS 和尾部 73，返回结果仅 [3]。"
+  },
+  "S05": {
+    "revised": true,
+    "verdict": "发现反例",
+    "note": "hybridinfer/backends/ascend950/ds41_runtime.py:112–115、206–216、644–657。AS.txt F-read 暂停替身读包时 health 为真。P-timeout 注入读包超时、P-bad_ctrl 触发真实控制字段异常后 health 仍为真，均已提交 2 轮且未走 reducer.check。"
+  },
+  "S06": {
+    "revised": true,
+    "verdict": "发现反例",
+    "note": "hybridinfer/backends/ascend950/ds41.py:136–200。AS.txt K2 调用实际存取逻辑，模拟 8 个 rank，共用同一前缀和身份。全新分片得到 8 个 27，换入一份旧片后 7 个 27 与 1 个 17 都被接受。缺片时前 7 个加载成功，仅末个 FileNotFoundError。"
+  },
+  "S07": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "docs/BACKENDS.md:64–75 支持重建默认 worker，hybridinfer/backends/ascend950/ds41_runtime.py:661–674 关闭本实例。AS.txt K1、K2 说明现有缓存身份不足以保证版本隔离。"
+  },
+  "S08": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "hybridinfer/backends/ascend950/ds41_runtime.py:609–617、648–659 仅返回输出、命中、轮数与后端。AS.txt P-eos 中两轮已提交，最终返回 1 枚，不能按原始包估计用户用量。"
+  },
+  "S09": {
+    "revised": true,
+    "verdict": "证据不足",
+    "note": "hybridinfer/ds41_guard.py:26–44 失败诊断保存预测包。AS.txt D 在内存捕获模拟 JSON 的 71–76 六个原始 ID。hybridinfer/ds41_multi_bench.py:84–99、120–124 还会输出测试 token 或参考包。"
+  },
+  "S10": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "hybridinfer/ds41_service_bench.py:33–52、95–138。AS.txt H2 复算一次启动，309360.893 ms 就绪、582797.6233 ms 关闭。页高水位 204，申请/释放 298/298，映射/解除 1495/1495。"
+  },
+  "E01": {
+    "revised": false,
+    "verdict": "提交研究完成",
+    "note": "更新三组公开项目元数据检索，复核五个历史窗口。单模型同硬件的 tpot41 两份历史同源，4P4D 为双硬件初始发布，另两组只作机制参照。"
+  },
+  "E02": {
+    "revised": false,
+    "verdict": "提交研究完成",
+    "note": "按父链确认 66e099a→241bc55→ec03562。此前从编译调优进入多项融合与执行图变化，新增记录只概述继续优化及子模块更新。"
+  },
+  "E03": {
+    "revised": false,
+    "verdict": "提交研究完成",
+    "note": "stock-control.csv 两版 B1、1K、每档 5 次的记录与外部 16K 代码/开放生成声明不等价。新提交没给可比工作量。"
+  },
+  "E04": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "既有提交记录提示长上下文初始化问题，早期 ee32364 与后续 f330dfb 的阈值采用不同单位。新主线提交没有明确回退描述。"
+  },
+  "E05": {
+    "revised": false,
+    "verdict": "证据不足",
+    "note": "历史 512K B8 分段中索引占 19.221/46.422 ms。提出减少重复读和减少跨卡等待两种解释，分别要求带宽计数与末卡等待的区分性证据。"
+  },
+  "E06": {
+    "revised": false,
+    "verdict": "提交研究完成",
+    "note": "prior.json 与 updated.json 显示同硬件主线新增一个直接子提交，另一份历史未变。核对另两份固定旧窗口可达性。"
+  }
+}

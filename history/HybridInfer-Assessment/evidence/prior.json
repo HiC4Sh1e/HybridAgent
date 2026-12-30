@@ -1,0 +1,275 @@
+[
+  {
+    "retrieved": "2026-12-26T04:48:23.277317+00:00",
+    "repository": "yanghaomai/tpot41",
+    "requested_ref": "default at retrieval",
+    "head": "241bc55346e30d94a2f7b1467bee33129d0c062d",
+    "window": 20,
+    "possibly_truncated": false,
+    "permalink": "https://api.github.com/repos/yanghaomai/tpot41/commits?per_page=20&sha=241bc55346e30d94a2f7b1467bee33129d0c062d",
+    "records": [
+      {
+        "sha": "241bc55346e30d94a2f7b1467bee33129d0c062d",
+        "parents": [
+          "66e099a4f36d3f59a108edb8943033993e4aaaf0"
+        ],
+        "utc": "2026-12-25T13:45:34Z"
+      },
+      {
+        "sha": "66e099a4f36d3f59a108edb8943033993e4aaaf0",
+        "parents": [
+          "1b2ea1731028aef01ec2eec2406a7073e42c2dc6"
+        ],
+        "utc": "2026-12-24T12:53:23Z"
+      },
+      {
+        "sha": "1b2ea1731028aef01ec2eec2406a7073e42c2dc6",
+        "parents": [
+          "340c3b4f54dd8af605bb8db5f82b47ea743530a7"
+        ],
+        "utc": "2026-12-24T10:35:49Z"
+      },
+      {
+        "sha": "340c3b4f54dd8af605bb8db5f82b47ea743530a7",
+        "parents": [
+          "9ece6c33004f9dd4cc8c35412e65af5eb7cbe564"
+        ],
+        "utc": "2026-12-22T17:20:23Z"
+      },
+      {
+        "sha": "9ece6c33004f9dd4cc8c35412e65af5eb7cbe564",
+        "parents": [
+          "8c575aec74f9c42b362ca572adb6d2fe8b8ad985"
+        ],
+        "utc": "2026-12-22T16:59:13Z"
+      },
+      {
+        "sha": "8c575aec74f9c42b362ca572adb6d2fe8b8ad985",
+        "parents": [
+          "0a3430056ca5e9c3c9a88d3c5df6798c5f154543"
+        ],
+        "utc": "2026-12-22T12:56:22Z"
+      },
+      {
+        "sha": "0a3430056ca5e9c3c9a88d3c5df6798c5f154543",
+        "parents": [
+          "a3aff33c07d28d171fc3e2c256a046a45fa4edb5"
+        ],
+        "utc": "2026-12-21T06:16:22Z"
+      },
+      {
+        "sha": "a3aff33c07d28d171fc3e2c256a046a45fa4edb5",
+        "parents": [
+          "c2abefbb2b79fc446eb000e511d50059fddc7507"
+        ],
+        "utc": "2026-12-21T01:18:59Z"
+      },
+      {
+        "sha": "c2abefbb2b79fc446eb000e511d50059fddc7507",
+        "parents": [
+          "dee8ff6472b986484dcb736ae3cf47dba547acf8"
+        ],
+        "utc": "2026-12-19T15:04:41Z"
+      },
+      {
+        "sha": "dee8ff6472b986484dcb736ae3cf47dba547acf8",
+        "parents": [
+          "db6a428230fc720980dc55da3dfc80f84a75c675"
+        ],
+        "utc": "2026-12-19T14:29:31Z"
+      },
+      {
+        "sha": "db6a428230fc720980dc55da3dfc80f84a75c675",
+        "parents": [
+          "bfadfb714ce43d949306a93d7b68f6aea1acc721"
+        ],
+        "utc": "2026-12-19T14:13:07Z"
+      },
+      {
+        "sha": "bfadfb714ce43d949306a93d7b68f6aea1acc721",
+        "parents": [],
+        "utc": "2026-12-19T05:15:35Z"
+      }
+    ]
+  },
+  {
+    "retrieved": "2026-12-26T04:48:23.266751+00:00",
+    "repository": "HiC4Sh1e/tpot41",
+    "requested_ref": "main",
+    "head": "66e099a4f36d3f59a108edb8943033993e4aaaf0",
+    "window": 20,
+    "possibly_truncated": false,
+    "permalink": "https://api.github.com/repos/HiC4Sh1e/tpot41/commits?per_page=20&sha=66e099a4f36d3f59a108edb8943033993e4aaaf0",
+    "records": [
+      {
+        "sha": "66e099a4f36d3f59a108edb8943033993e4aaaf0",
+        "parents": [
+          "1b2ea1731028aef01ec2eec2406a7073e42c2dc6"
+        ],
+        "utc": "2026-12-24T12:53:23Z"
+      },
+      {
+        "sha": "1b2ea1731028aef01ec2eec2406a7073e42c2dc6",
+        "parents": [
+          "340c3b4f54dd8af605bb8db5f82b47ea743530a7"
+        ],
+        "utc": "2026-12-24T10:35:49Z"
+      },
+      {
+        "sha": "340c3b4f54dd8af605bb8db5f82b47ea743530a7",
+        "parents": [
+          "9ece6c33004f9dd4cc8c35412e65af5eb7cbe564"
+        ],
+        "utc": "2026-12-22T17:20:23Z"
+      },
+      {
+        "sha": "9ece6c33004f9dd4cc8c35412e65af5eb7cbe564",
+        "parents": [
+          "8c575aec74f9c42b362ca572adb6d2fe8b8ad985"
+        ],
+        "utc": "2026-12-22T16:59:13Z"
+      },
+      {
+        "sha": "8c575aec74f9c42b362ca572adb6d2fe8b8ad985",
+        "parents": [
+          "0a3430056ca5e9c3c9a88d3c5df6798c5f154543"
+        ],
+        "utc": "2026-12-22T12:56:22Z"
+      },
+      {
+        "sha": "0a3430056ca5e9c3c9a88d3c5df6798c5f154543",
+        "parents": [
+          "a3aff33c07d28d171fc3e2c256a046a45fa4edb5"
+        ],
+        "utc": "2026-12-21T06:16:22Z"
+      },
+      {
+        "sha": "a3aff33c07d28d171fc3e2c256a046a45fa4edb5",
+        "parents": [
+          "c2abefbb2b79fc446eb000e511d50059fddc7507"
+        ],
+        "utc": "2026-12-21T01:18:59Z"
+      },
+      {
+        "sha": "c2abefbb2b79fc446eb000e511d50059fddc7507",
+        "parents": [
+          "dee8ff6472b986484dcb736ae3cf47dba547acf8"
+        ],
+        "utc": "2026-12-19T15:04:41Z"
+      },
+      {
+        "sha": "dee8ff6472b986484dcb736ae3cf47dba547acf8",
+        "parents": [
+          "db6a428230fc720980dc55da3dfc80f84a75c675"
+        ],
+        "utc": "2026-12-19T14:29:31Z"
+      },
+      {
+        "sha": "db6a428230fc720980dc55da3dfc80f84a75c675",
+        "parents": [
+          "bfadfb714ce43d949306a93d7b68f6aea1acc721"
+        ],
+        "utc": "2026-12-19T14:13:07Z"
+      },
+      {
+        "sha": "bfadfb714ce43d949306a93d7b68f6aea1acc721",
+        "parents": [],
+        "utc": "2026-12-19T05:15:35Z"
+      }
+    ]
+  },
+  {
+    "retrieved": "2026-12-26T04:48:23.269070+00:00",
+    "repository": "OminiX-ai/OminiX-DS4F-Ascend",
+    "requested_ref": "f330dfb5fd7952d3b39df59d21b48db00feeb1af",
+    "head": "f330dfb5fd7952d3b39df59d21b48db00feeb1af",
+    "window": 5,
+    "possibly_truncated": true,
+    "permalink": "https://api.github.com/repos/OminiX-ai/OminiX-DS4F-Ascend/commits?per_page=5&sha=f330dfb5fd7952d3b39df59d21b48db00feeb1af",
+    "records": [
+      {
+        "sha": "f330dfb5fd7952d3b39df59d21b48db00feeb1af",
+        "parents": [
+          "7b9761bcf614c4b4cb38558f7029d3863728e5c7"
+        ],
+        "utc": "2026-12-08T23:21:56Z"
+      },
+      {
+        "sha": "7b9761bcf614c4b4cb38558f7029d3863728e5c7",
+        "parents": [
+          "dfe69e26d7d1c6de6d4d6ab84233c76d24e610a9"
+        ],
+        "utc": "2026-12-08T22:26:03Z"
+      },
+      {
+        "sha": "dfe69e26d7d1c6de6d4d6ab84233c76d24e610a9",
+        "parents": [
+          "6295dc753fc8b1e7fcfe1e7ddf09c16684938e2e"
+        ],
+        "utc": "2026-12-08T21:56:54Z"
+      },
+      {
+        "sha": "6295dc753fc8b1e7fcfe1e7ddf09c16684938e2e",
+        "parents": [
+          "ee32364ecd29366fcd38908d2a3588d7c3f6ca66"
+        ],
+        "utc": "2026-12-08T15:28:08Z"
+      },
+      {
+        "sha": "ee32364ecd29366fcd38908d2a3588d7c3f6ca66",
+        "parents": [
+          "04c037cf8aa329ebdbfe1425c986073d655e1bfe"
+        ],
+        "utc": "2026-12-07T02:55:18Z"
+      }
+    ]
+  },
+  {
+    "retrieved": "2026-12-26T04:48:23.190082+00:00",
+    "repository": "kacper-daftcode/qwentin",
+    "requested_ref": "e97502d9b99ad788d308824113ee116e5e034be0",
+    "head": "e97502d9b99ad788d308824113ee116e5e034be0",
+    "window": 3,
+    "possibly_truncated": true,
+    "permalink": "https://api.github.com/repos/kacper-daftcode/qwentin/commits?per_page=3&sha=e97502d9b99ad788d308824113ee116e5e034be0",
+    "records": [
+      {
+        "sha": "e97502d9b99ad788d308824113ee116e5e034be0",
+        "parents": [
+          "1606cb9d8586c1eb6d734124c5747933b0d9581c"
+        ],
+        "utc": "2026-10-21T23:14:33Z"
+      },
+      {
+        "sha": "1606cb9d8586c1eb6d734124c5747933b0d9581c",
+        "parents": [
+          "beaa607fc9e9f9990dec4e2d847531bcdb94e5af"
+        ],
+        "utc": "2026-10-21T22:55:46Z"
+      },
+      {
+        "sha": "beaa607fc9e9f9990dec4e2d847531bcdb94e5af",
+        "parents": [
+          "dec430cc2e9ae8190d43503a6e2b350a235e0e60"
+        ],
+        "utc": "2026-10-21T22:28:36Z"
+      }
+    ]
+  },
+  {
+    "retrieved": "2026-12-26T04:48:23.178228+00:00",
+    "repository": "autokernel-sz/autokernel-deepseek-v4.1-flash-4p4d",
+    "requested_ref": "default at retrieval",
+    "head": "4aaa869f6602bab0a4d872414565f67b68a03255",
+    "window": 5,
+    "possibly_truncated": false,
+    "permalink": "https://api.github.com/repos/autokernel-sz/autokernel-deepseek-v4.1-flash-4p4d/commits?per_page=5&sha=4aaa869f6602bab0a4d872414565f67b68a03255",
+    "records": [
+      {
+        "sha": "4aaa869f6602bab0a4d872414565f67b68a03255",
+        "parents": [],
+        "utc": "2026-12-23T03:56:29Z"
+      }
+    ]
+  }
+]

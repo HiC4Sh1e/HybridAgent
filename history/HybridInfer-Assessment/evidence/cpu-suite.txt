@@ -1,0 +1,223 @@
+test_external_stream (test_backends.BackendTests) ... ok
+test_graph_output_and_snapshot (test_backends.BackendTests) ... skipped 'requires an allocated NPU'
+test_graph_requires_ascend (test_backends.BackendTests) ... ok
+test_pinned_source_and_ragged_batch (test_bench.TestAgentX) ... ok
+test_cache_reuse_and_token_accounting (test_bench.TestBench) ... ok
+test_cold_vs_primed_and_streaming_vs_block (test_bench.TestBench) ... ok
+test_detect_mismatch (test_bench.TestBench) ... ok
+test_matrix_and_cli (test_bench.TestBench) ... ok
+test_archive_and_references (test_benchmark_lengths.OutputLength) ... ok
+test_capacity_and_rollback (test_benchmark_lengths.OutputLength) ... ok
+test_count_every_lane (test_benchmark_lengths.OutputLength) ... ok
+test_partial_final_delivery_and_warmup (test_benchmark_lengths.OutputLength) ... ok
+test_ping_pong_and_stock_cursor (test_benchmark_lengths.OutputLength) ... ok
+test_request_floor (test_benchmark_lengths.OutputLength) ... ok
+test_cancel_and_partial_restart (test_chunked_prefill.ChunkedTests) ... ok
+test_existing_decode_keeps_moving_and_new_row_waits (test_chunked_prefill.ChunkedTests) ... ok
+test_hits_are_free_and_partial_kv_survives_cache_eviction (test_chunked_prefill.ChunkedTests) ... ok
+test_reject_non_boolean (test_chunked_prefill.ChunkedTests) ... ok
+test_hardware_extension_and_cleanup (test_composition.Composition) ... ok
+test_hardware_route_is_the_original_worker (test_composition.Composition) ... ok
+test_local_roundtrip (test_composition.Composition) ... ok
+test_model_contract (test_composition.Composition) ... ok
+test_adaptive_graphs_and_explicit_reference (test_ds41.TestPrefix) ... ok
+test_admission_and_suffix_rollback (test_ds41.TestPrefix) ... ok
+test_chunked_prefill_odd_tail_and_exact_hit (test_ds41.TestPrefix) ... ok
+test_disk_identity_rank_and_occupied_rows (test_ds41.TestPrefix) ... ok
+test_explicit_mixed_index_plan (test_ds41.TestPrefix) ... ok
+test_graph_chunk_selection (test_ds41.TestPrefix) ... ok
+test_known_sequence_rejects_shared_corruption (test_ds41.TestPrefix) ... ok
+test_lookahead_is_mapped_before_launch_even_with_divergent_acceptance (test_ds41.TestPrefix) ... ok
+test_mixed_dispatch_only_if_captured (test_ds41.TestPrefix) ... ok
+test_no_silent_truncation (test_ds41.TestPrefix) ... ok
+test_optimized_factory (test_ds41.TestPrefix) ... ok
+test_packet_gate_and_ragged_eos (test_ds41.TestPrefix) ... ok
+test_pattern (test_ds41.TestPrefix) ... ok
+test_prefill_abort_and_stale_iterators (test_ds41.TestPrefix) ... ok
+test_prefill_chunk_budget_and_continuation (test_ds41.TestPrefix) ... ok
+test_prefill_kernel_rejects_nested_ids (test_ds41.TestPrefix) ... ok
+test_replacing_bank_invalidates_prepared_request (test_ds41.TestPrefix) ... ok
+test_resident_prefixes_are_slot_local_and_graph_tail_is_eager (test_ds41.TestPrefix) ... ok
+test_serial_prefill_retains_batched_decode_and_slot_order (test_ds41.TestPrefix) ... ok
+test_single_plan (test_ds41.TestPrefix) ... ok
+test_suffix_handles_are_bound_to_the_installed_slot (test_ds41.TestPrefix) ... ok
+test_batch_draft_lookup (test_ds41_batch.DS41BatchTests) ... ok
+test_incompatible_pointer_table (test_ds41_batch.DS41BatchTests) ... ok
+test_layer_major_native_tiles (test_ds41_batch.DS41BatchTests) ... ok
+test_reuse_with_new_request (test_ds41_batch.DS41BatchTests) ... ok
+test_single_and_invalid_batches (test_ds41_batch.DS41BatchTests) ... ok
+test_ablation_binds_only_between_requests (test_ds41_cache_study.CacheStudy) ... ok
+test_analysis_never_passes_a_repeated_prompt_with_bad_probes (test_ds41_cache_study.CacheStudy) ... skipped 'HybridRSI is optional outside the paired evaluation'
+test_capture_closed_pages_and_release_hooks (test_ds41_cache_study.CacheStudy) ... ok
+test_cold_resident_new_return_reset (test_ds41_cache_study.CacheStudy) ... ok
+test_compressed_layer_trace_separates_mapping_from_physical_values (test_ds41_cache_study.CacheStudy) ... ok
+test_each_candidate_alternates_against_the_same_control (test_ds41_cache_study.CacheStudy) ... ok
+test_first_mismatch_in_attention_and_clean_probes (test_ds41_cache_study.CacheStudy) ... ok
+test_fused_plan_hit_reissues_its_own_jobs (test_ds41_cache_study.CacheStudy) ... ok
+test_profile_uses_clean_stock_and_separates_source_pages_from_slot_permutation (test_ds41_cache_study.CacheStudy) ... ok
+test_relocation_and_zeroing_only_touch_private_pages (test_ds41_cache_study.CacheStudy) ... ok
+test_replay_cold_to_two_probes (test_ds41_cache_study.CacheStudy) ... ok
+test_static_metadata_owned_by_one_unused_round_graph (test_ds41_cache_study.CacheStudy) ... ok
+test_trace_comparison_keeps_distinct_causal_stages (test_ds41_cache_study.CacheStudy) ... ok
+test_valid_index_hash_excludes_padding (test_ds41_cache_study.CacheStudy) ... ok
+test_excludes_warmup_and_preserves_same_packet_zeroes (test_ds41_comparison.Comparison) ... ok
+test_graph_evidence_requires_actual_replays (test_ds41_comparison.Comparison) ... ok
+test_rejects_mixed_or_incomplete_evidence (test_ds41_comparison.Comparison) ... ok
+test_async_speculative_call_after_last_delivery_is_outside_capture (test_ds41_device.DeviceTimeline) ... ok
+test_native_barrier_excludes_overlapping_launch (test_ds41_device.DeviceTimeline) ... ok
+test_no_alignment_barrier (test_ds41_device.DeviceTimeline) ... ok
+test_non_overlapping_wall_time_and_deduplication (test_ds41_device.DeviceTimeline) ... ok
+test_profile_window_starts_after_first_token_and_stops_at_last_verify (test_ds41_device.DeviceTimeline) ... ok
+test_steady_intervals_clip_crossing_work_and_keep_idle_time (test_ds41_device.DeviceTimeline) ... ok
+test_admission_is_atomic (test_ds41_direct.Cache) ... ok
+test_cache_complete_warm_pages_excludes_tail_and_resets_ring (test_ds41_direct.Cache) ... ok
+test_group_offsets_and_ring_recycling (test_ds41_direct.Cache) ... ok
+test_metadata_joins_on_success_and_error (test_ds41_direct.Cache) ... ok
+test_new_cache_is_published_only_after_successful_cold_request (test_ds41_direct.Cache) ... ok
+test_cannot_load_an_engine_or_start_a_second_request (test_ds41_direct.Direct) ... ok
+test_chunk_tail_lookback_eos_and_release (test_ds41_direct.Direct) ... ok
+test_failed_forward_releases_pages_and_poisons_rank (test_ds41_direct.Direct) ... ok
+test_missing_tp_logits_fails_collectively (test_ds41_direct.Direct) ... ok
+test_terminal_verification_and_rollback_boundary (test_ds41_direct.Direct) ... ok
+test_boundary_probe_uses_real_model_outputs_and_records_actual_hit_counts (test_ds41_four_way.FourWay) ... ok
+test_compilation_and_full_prompt_are_independent_controls (test_ds41_four_way.FourWay) ... ok
+test_diagnostic_taps_removed_and_record_only_digests (test_ds41_four_way.FourWay) ... ok
+test_greedy_and_compressed_deliveries (test_ds41_four_way.FourWay) ... ok
+test_original_engine_rechecks_start_with_a_fresh_cache (test_ds41_four_way.FourWay) ... ok
+test_packet_count_is_not_verification_count (test_ds41_four_way.FourWay) ... ok
+test_prefill_matrix_holds_query_and_decode_fixed (test_ds41_four_way.FourWay) ... ok
+test_recorded_full_engine_and_direct_are_not_interchangeable (test_ds41_four_way.FourWay) ... ok
+test_recorded_original_engine_is_stable_across_starts_but_not_cache_resets (test_ds41_four_way.FourWay) ... ok
+test_stock_engine_uses_verified_rounds_not_token_gaps (test_ds41_four_way.FourWay) ... ok
+test_stock_is_the_output_reference_even_if_tp8_differs (test_ds41_four_way.FourWay) ... ok
+test_user_prefix_excludes_system_anchor (test_ds41_four_way.FourWay) ... ok
+test_verified_rounds_report_different_units (test_ds41_four_way.FourWay) ... ok
+test_dsl_metadata_matches_scalar_order_with_duplicate_and_padded_ids (test_ds41_fp4.RowLayout) ... ok
+test_every_valid_route_has_one_owner_and_never_shares_its_down_splits (test_ds41_fp4.RowLayout) ... ok
+test_preserves_both_ub_layouts (test_ds41_fp4.RowLayout) ... ok
+test_refuse_mismatch_before_touching_first_file (test_ds41_fp4.RowLayout) ... ok
+test_normal_reuses_device_table (test_ds41_fused.FusedTest) ... ok
+test_overlap_rejects_shared_writes (test_ds41_fused.FusedTest) ... ok
+test_rejects_aliasing_and_bad_layout (test_ds41_fused.FusedTest) ... ok
+test_abi_and_launch_errors (test_ds41_moe.NativeMoETest) ... ok
+test_bad_inputs_do_not_launch (test_ds41_moe.NativeMoETest) ... ok
+test_one_call_per_layer_and_stable_pointers (test_ds41_moe.NativeMoETest) ... ok
+test_paired_prefill_tiles_cover_padded_rows (test_ds41_moe.NativeMoETest) ... ok
+test_paired_wire_abi (test_ds41_moe.NativeMoETest) ... ok
+test_detect_missing_replay_or_corrupt_counter (test_ds41_page_evidence.Evidence) ... skipped 'needs the sibling HybridRSI checkout'
+test_page_trace_matches_historical_tp8 (test_ds41_page_evidence.Evidence) ... skipped 'needs the sibling HybridRSI checkout'
+test_warmed_page_controls (test_ds41_page_evidence.Evidence) ... skipped 'needs the sibling HybridRSI checkout'
+test_alias_unavailable (test_ds41_pages.Pages) ... ok
+test_attach_rebinds_all_fields_and_preserves_system_prefix (test_ds41_pages.Pages) ... ok
+test_fixed_slots_recycle_without_physical_calls (test_ds41_pages.Pages) ... ok
+test_invalid_choices_fail_before_weight_load (test_ds41_pages.Pages) ... ok
+test_nested_prefix_and_private_index_pages (test_ds41_pages.Pages) ... ok
+test_nested_snapshots_validate_tokens_and_keep_the_short_ring (test_ds41_pages.Pages) ... ok
+test_no_page_activity_on_reserved_decode (test_ds41_pages.Pages) ... ok
+test_partial_failure_releases_physical_page (test_ds41_pages.Pages) ... ok
+test_partial_oom_and_map_failure_return_handles (test_ds41_pages.Pages) ... ok
+test_peer_oom_rolls_back_local_success (test_ds41_pages.Pages) ... ok
+test_service_budget_counts_complete_pages_only (test_ds41_pages.Pages) ... ok
+test_share_edges_write_and_shrink (test_ds41_pages.Pages) ... ok
+test_unaligned_fields_and_odd_tail (test_ds41_pages.Pages) ... ok
+test_admission_before_mutation (test_ds41_prefill.TestPrefill) ... ok
+test_attention_gathers_once_and_updates_private_windows (test_ds41_prefill.TestPrefill) ... ok
+test_grouped_entry_is_disabled_before_any_state_change (test_ds41_prefill.TestPrefill) ... ok
+test_native_tiles (test_ds41_prefill.TestPrefill) ... ok
+test_selected_rows_are_lane_local (test_ds41_prefill.TestPrefill) ... ok
+test_single_request_variable_native_tiles (test_ds41_prefill.TestPrefill) ... ok
+test_slot_boundaries_and_reuse (test_ds41_prefill.TestPrefill) ... ok
+test_marker_cost (test_ds41_profile.ProfileTest) ... ok
+test_mixed_paths (test_ds41_profile.ProfileTest) ... ok
+test_clock_calibration (test_ds41_scale.ScalingTests) ... ok
+test_kernel_selection (test_ds41_scale.ScalingTests) ... ok
+test_layer_probe (test_ds41_scale.ScalingTests) ... ok
+test_select_boundary (test_ds41_scale.ScalingTests) ... ok
+test_timing_includes_first_anchor_and_lagging_row (test_ds41_scale.ScalingTests) ... ok
+test_arrivals_and_clipped_drafts (test_ds41_scale_evidence.ScaleEvidence) ... skipped 'needs the sibling HybridRSI checkout'
+test_completed_clock_and_negative_control (test_ds41_scale_evidence.ScaleEvidence) ... skipped 'needs the sibling HybridRSI checkout'
+test_finish_spread_is_not_the_sum_of_idle_slot_rounds (test_ds41_scale_evidence.ScaleEvidence) ... skipped 'needs the sibling HybridRSI checkout'
+test_independent_factory_run (test_ds41_scale_evidence.ScaleEvidence) ... skipped 'needs the sibling HybridRSI checkout'
+test_matrix_and_plan_integrity (test_ds41_scale_evidence.ScaleEvidence) ... skipped 'needs the sibling HybridRSI checkout'
+test_packet_counts_match_all_four_milestones (test_ds41_scale_evidence.ScaleEvidence) ... skipped 'needs the sibling HybridRSI checkout'
+test_single_variant_on_long_contexts (test_ds41_scale_evidence.ScaleEvidence) ... skipped 'needs the sibling HybridRSI checkout'
+test_eight_slots (test_ds41_slots.LaneTests) ... ok
+test_packet_aliases (test_ds41_slots.LaneTests) ... ok
+test_prefill_copy_and_reuse (test_ds41_slots.LaneTests) ... ok
+test_reject_unsafe_copy (test_ds41_slots.LaneTests) ... ok
+test_grouped_component_copy_and_budget (test_ds41_speculation.BlockTables) ... ok
+test_window_wrap_and_pinned_tail (test_ds41_speculation.BlockTables) ... ok
+test_maps_only_committed_auxiliary_rows_and_chains_markov_tokens (test_ds41_speculation.DraftContext) ... ok
+test_shape_buckets_and_private_results (test_ds41_speculation.Replay) ... ok
+test_controlled_rejections_are_not_included_in_normal_draft_counts (test_ds41_speculation.Speculation) ... ok
+test_eos_and_budget_clip_the_last_commit (test_ds41_speculation.Speculation) ... ok
+test_reject_each_position_then_full_accept_and_repeat (test_ds41_speculation.Speculation) ... ok
+test_short_pinned_prefix_and_exception (test_ds41_speculation.Speculation) ... ok
+test_archived_probe_separates_optimization_parity_from_greedy_parity (test_ds41_steps.PairEvidence) ... ok
+test_context_evidence_requires_replay_only_for_full_commits (test_ds41_steps.PairEvidence) ... ok
+test_ordinary_reconstruction_is_diagnostic_only (test_ds41_steps.PairEvidence) ... ok
+test_profiles_and_fp4_probes_are_separate_from_steady_state (test_ds41_steps.PairEvidence) ... ok
+test_validates_order_rollback_replays_and_itl (test_ds41_steps.PairEvidence) ... ok
+test_context_replay_only_after_six_committed_rows (test_ds41_steps.Steps) ... ok
+test_deferred_outputs_resolved_only_for_matching_pointer (test_ds41_steps.Steps) ... ok
+test_inline_round_copy_uses_one_submission_and_detached_tokens (test_ds41_steps.Steps) ... ok
+test_inline_staging_does_not_publish_the_rejected_suffix (test_ds41_steps.Steps) ... ok
+test_joint_round_rereads_page_table_and_stages_only_verified_inputs (test_ds41_steps.Steps) ... ok
+test_mixed_heads_consume_handoff_and_restore_draft_state (test_ds41_steps.Steps) ... ok
+test_paired_engram_reuses_stock_graph_buffers_not_history (test_ds41_steps.Steps) ... ok
+test_requires_draft_and_strict_bool (test_ds41_steps.Steps) ... ok
+test_sharded_head_uses_distinct_graph_and_requires_joint_replay (test_ds41_steps.Steps) ... ok
+test_train_of_calls_uses_current_positions_and_slot_rows (test_ds41_steps.Steps) ... ok
+test_vocab_pairs_choose_lowest_rank_then_tile_in_ties (test_ds41_steps.Steps) ... ok
+test_diagnostic_width_preserves_keys_and_restores_selection (test_ds41_timeline.TimelineTests) ... ok
+test_matrix (test_ds41_timeline.TimelineTests) ... ok
+test_reject_incomplete_or_changed_evidence (test_ds41_timeline.TimelineTests) ... ok
+test_speculative_packet_clipping (test_ds41_timeline.TimelineTests) ... ok
+test_disabled_prefill_options_fail_before_worker_launch (test_ds41_trials.TrialOptionsTests) ... ok
+test_fixed_selection_keeps_negative_results (test_ds41_trials.TrialTests) ... skipped 'requires HybridRSI offline analysis'
+test_incomplete_or_duplicate (test_ds41_trials.TrialTests) ... skipped 'requires HybridRSI offline analysis'
+test_mismatched_prefill (test_ds41_trials.TrialTests) ... skipped 'requires HybridRSI offline analysis'
+test_rank_tile_tie (test_ds41_triton_round.RoundIO) ... skipped 'optional Triton CPU interpreter'
+test_triton_slot_rows_cross_page_and_ring (test_ds41_triton_round.RoundIO) ... skipped 'optional Triton CPU interpreter'
+test_abort_and_retry (test_ds41_vllm.Controller) ... ok
+test_bad_launch (test_ds41_vllm.Controller) ... ok
+test_isolated_cache_namespace_preserves_prompt_and_never_resets (test_ds41_vllm.Controller) ... ok
+test_one_token_stop_and_unknown_measurements (test_ds41_vllm.Controller) ... ok
+test_optional_stack_is_checked_lazily (test_ds41_vllm.Controller) ... ok
+test_profile_and_delivery (test_ds41_vllm.Controller) ... ok
+test_protocol_failure_and_failed_abort (test_ds41_vllm.Controller) ... ok
+test_rejects_unsafe_or_invalid_inputs_before_queueing (test_ds41_vllm.Controller) ... ok
+test_matching_abi_is_insufficient (test_ds41_vllm.KernelContract) ... ok
+test_checkpoint_and_adapter (test_engine.TestEngine) ... ok
+test_continuous_batch (test_engine.TestEngine) ... ok
+test_dense_reference (test_engine.TestEngine) ... ok
+test_failed_scheduler_import_preserves_active_session (test_engine.TestEngine) ... ok
+test_limits_and_errors (test_engine.TestEngine) ... ok
+test_multi_step_graph_contract (test_engine.TestEngine) ... ok
+test_only_prefill_is_serial (test_engine.TestEngine) ... ok
+test_ragged_prefix_hits_and_misses (test_engine.TestEngine) ... ok
+test_restart_continuous_batch (test_engine.TestEngine) ... ok
+test_restart_snapshot_with_shared_pages (test_engine.TestEngine) ... ok
+test_shared_window_evict_while_referenced (test_engine.TestEngine) ... ok
+test_cache_survives_reset (test_packed.PackedTests) ... ok
+test_mixed_rows_and_reuse (test_packed.PackedTests) ... ok
+test_restore_pending_and_active (test_packed.PackedTests) ... ok
+test_fixed_length_pipelined_replays (test_stock_1k.StockProtocol) ... ok
+test_recorded_stock_matrix (test_stock_1k.StockProtocol) ... ok
+test_compare_only_same_inputs (test_tpot41_order.SameOrder) ... ok
+test_own_arm_and_reverse_controls (test_tpot41_order.SameOrder) ... ok
+test_same_input_error_visible (test_tpot41_order.SameOrder) ... ok
+test_captured_addresses_are_stable (test_tpot41_profiles.NativeProfile) ... ok
+test_controls_scoped_to_initialization (test_tpot41_profiles.NativeProfile) ... ok
+test_reject_missing_or_mismatched_graph (test_tpot41_profiles.NativeProfile) ... ok
+test_default_audit_is_not_a_benchmark (test_tpot41_update.Evidence) ... ok
+test_detect_different_token_and_ignore_warmup (test_tpot41_update.Evidence) ... ok
+test_legacy_controls (test_tpot41_update.Evidence) ... ok
+test_order_report_excludes_diverged_drafts (test_tpot41_update.Evidence) ... ok
+test_strict_paired_screen (test_tpot41_update.Evidence) ... skipped 'HybridRSI is an optional offline dependency'
+test_switches_and_evidence (test_tpot41_update.Evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 218 tests in 63.287s
+
+OK (skipped=18)
