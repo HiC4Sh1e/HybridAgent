@@ -71,12 +71,17 @@ def panels():
 
 def skills():
     q = read(SKILLS / EXPERT / "references/questions.json")
-    require(len({x["id"] for x in q}) == len(q) == 70, "question IDs")
-    require({x["id"] for x in q if x["required"]} == {"B07", "B10", "R01", "R02", "R03"}, "required IDs")
-    require(files(SKILLS) == files(PANEL / "skills"), "panel 3 default")
+    require(len({x["id"] for x in q}) == len(q) == 74, "question IDs")
+    require({x["id"] for x in q if x["required"]} == {"B07", "B10", "R01", "R02", "R03", "R13", "R14"}, "required IDs")
+    baseline = PANEL / "skills"
+    require([x for x in q if x["id"] not in ("R13", "R14", "R15", "R16")] ==
+            read(baseline / EXPERT / "references/questions.json"), "original 70")
+    with ZipFile(ROOT / "packages/BenchRSI-ITL.zip") as z:
+        require({k: hashlib.sha256(z.read(k)).hexdigest() for k in z.namelist()}
+                == files(SKILLS), "ITL ZIP contents")
     with ZipFile(ROOT / "packages/BenchRSI-baseline.zip") as z:
         require({k: hashlib.sha256(z.read(k)).hexdigest() for k in z.namelist()}
-                == files(SKILLS), "baseline ZIP contents")
+                == files(baseline), "baseline ZIP contents")
     print("Questions:", dict(Counter(x["priority"] for x in q)))
     with TemporaryDirectory() as temp:
         work = Path(temp)
@@ -86,12 +91,24 @@ def skills():
         export(work / "next", reviewer="J3", signals=["restore"], refined=True)
         require(read(PANEL / "next/trigger.json")["restore"]["ask"] in
                 (work / "next" / EXPERT / "SKILL.md").read_text(encoding="utf-8"), "refined export")
+        export(work / "original", method="baseline", reviewer="J0")
+        for name in (EXPERT, REVIEW):
+            require(files(work / "original" / name) == files(baseline / name), name)
         export(work / "base")
         require(files(work / "base") == files(SKILLS), "default export")
         for label, src in REVIEWERS.items():
             target = work / label
             export(target, method="old", reviewer=label, signals=["delivery", "delivery"])
-            require(files(target / REVIEW) == files(src), label)
+            if label == "J3-ITL":
+                review = target / REVIEW
+                original = files(src)
+                updated = files(review)
+                require(set(updated) == set(original) | {"references/itl.md"} and
+                        all(updated[k] == old for k, old in original.items() if k != "SKILL.md")
+                        and "references/itl.md" in (review / "SKILL.md").read_text(encoding="utf-8"),
+                        label)
+            else:
+                require(files(target / REVIEW) == files(src), label)
             text = (target / EXPERT / "SKILL.md").read_text(encoding="utf-8")
             rules = read(PANEL / "trigger.json")
             for key, rule in rules.items():

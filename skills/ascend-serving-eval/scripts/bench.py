@@ -3,6 +3,7 @@
   python bench.py list [筛选条件]
   python bench.py ask  [筛选条件]
   python bench.py init [筛选条件] --out 实验目录/记录.json
+  python bench.py itl 文件.itl.json
   python bench.py check 实验目录/记录.json [--full-review | --all-questions] [--plan 预登记.json] [--previous 上轮记录.json]
 
 可用 --ids A01,B02 指定顺序，--group A 指定组，--priority P0 指定优先级。
@@ -10,7 +11,7 @@
 ask 仅输出给作答者看的题面。普通 check 会列出必答遗漏，允许局部检查。
 check --full-review 要求选齐 P0 和必答题，必答题不可跳过。遗漏或未解决时返回 1。
 check --all-questions 要求 --plan，另核对全库覆盖与受阻项的已有证据和重开条件。
-init 新建记录，check 只核对选题、记录和证据文件，不判定生产验收。
+init 新建记录，check 核对选题、记录和文件，复算 R13、R14 通过证据，不判定生产验收。
 """
 
 import argparse
@@ -23,8 +24,8 @@ from pathlib import Path, PureWindowsPath
 
 
 QUESTIONS = Path(__file__).resolve().parents[1] / "references" / "questions.json"
-GROUPS = {"A": 8, "B": 14, "R": 12, "P": 10, "G": 10, "S": 10, "E": 6}
-REQUIRED_IDS = {"B07", "B10", "R01", "R02", "R03"}
+GROUPS = {"A": 8, "B": 14, "R": 16, "P": 10, "G": 10, "S": 10, "E": 6}
+REQUIRED_IDS = {"B07", "B10", "R01", "R02", "R03", "R13", "R14"}
 PRIORITIES = ("P0", "P1", "P2")
 DEVICE = re.compile(r"CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|(?:COM|LPT)[1-9¹²³]", re.I)
 STATUS = {"pending": "待评", "pass": "通过", "fail": "失败", "skipped": "不适用", "blocked": "受阻"}
@@ -37,6 +38,7 @@ GUIDE = """请填写 scope 中的模型、硬件、负载、服务目标和版�
 不适用填 skipped，说明 reason 理由和 reopen_when 重新评测条件。缺证据填 blocked 并写明 reason。
 整轮复核时，必答题即使不实施某方案，也要在 observation 中说明取舍并提供证据。
 通过、失败和不适用均须填写 evidence，列出相对记录目录的非空证据文件路径。
+R13、R14 通过时各引用一个 .itl.json，可共用。判据中写明相对容差 itl_limit=0.02 等，参阅 references/itl.md。
 基准测试的目标输出至少为 1024 个 token。实测长度填 output_tokens，非生成项保留 null。
 短于指定目标时，output_exception 仅允许 natural_eos 或 negative_case，并在 reason 中说明。"""
 
@@ -160,6 +162,19 @@ def result_status(row, record, target):
     if missing or (not files and status in ("pass", "fail", "skipped")):
         print(f"{key} 证据缺失或为空，按受阻计入", *missing)
         return "blocked"
+    if key in ("R13", "R14") and status == "pass":
+        from itl import analyze
+        sources = [name for name in files if name.endswith(".itl.json")]
+        bounds = re.findall(r"(?<![a-zA-Z0-9_])itl_limit=(0(?:\.[0-9]+)?)(?=$|[\s，。,])", row["criterion"])
+        if len(sources) != 1 or len(bounds) != 1 or length != target:
+            print(f"{key} 缺少唯一逐轮证据、判据容差或完整定长样本")
+            return "blocked"
+        path = record.parent.joinpath(*PureWindowsPath(sources[0]).parts)
+        report = analyze(read_json(path), target)
+        require(report["limit"] == float(bounds[0]), f"{key} 证据与判据容差不同")
+        if report["review"]:
+            print(f"{key} 存在独立退化，需复核", report["review"])
+            return "blocked"
     return status
 
 
@@ -269,6 +284,8 @@ def main(argv=None):
         sub.add_argument("--required", action="store_true")
         if command == "init":
             sub.add_argument("--out", type=Path, required=True)
+    paired = commands.add_parser("itl", allow_abbrev=False)
+    paired.add_argument("data", type=Path)
     audit = commands.add_parser("check", allow_abbrev=False)
     audit.add_argument("record", type=Path)
     audit.add_argument("--plan", type=Path)
@@ -278,6 +295,11 @@ def main(argv=None):
     mode.add_argument("--all-questions", action="store_true")
     try:
         args = parser.parse_args(argv)
+        if args.command == "itl":
+            from itl import analyze
+            report = analyze(read_json(args.data))
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+            return int(bool(report["review"]))
         cards = load_cards()
         if args.command == "check":
             return check(args.record.resolve(strict=True), cards, args.plan, args.previous, args.full_review, args.all_questions)
