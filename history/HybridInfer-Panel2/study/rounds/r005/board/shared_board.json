@@ -1,0 +1,54 @@
+{
+  "pid": 35976,
+  "deadline": 1798595520.7138336,
+  "backend": "proposal-review",
+  "revision": 1,
+  "head": "incumbent",
+  "rejected": 1,
+  "rounds": 1,
+  "stage": "finished",
+  "heartbeat": 1798593088.6105175,
+  "progress_at": 1798593088.6105175,
+  "options": [
+    "panel"
+  ],
+  "reply_by": 1798595520.7138336,
+  "plan_digest": "8eb71432175b42df8f36e6ae220ccf5138e5c4ab82325d30de4975790532c6db",
+  "scenarios": [
+    "prefill"
+  ],
+  "target": "mean_ttft_ms",
+  "request": {
+    "id": "ed3460f3bd2a4385a77fd0474d8451a0",
+    "op": "try",
+    "revision": 1,
+    "candidate": "panel",
+    "why": "同卷评审与分离验证，冻结后检查正确性和局部成本"
+  },
+  "collected": 2,
+  "total": 2,
+  "last": {
+    "guidance": {
+      "state": "quality_or_evidence_gap",
+      "acceptable": false,
+      "design_close": false,
+      "gain_observed": false,
+      "improvement_claim": false,
+      "model_limit": "unproven",
+      "next_step": "不得以双失败或缺少对照证明接近"
+    },
+    "preferred": "plain",
+    "measured": "both_invalid",
+    "outcome": "both_invalid",
+    "advice": [
+      "reviewer: 检查定量区间与缺失估计，禁止只扩大区间",
+      "evidence: 缺少可判配对，保持未定，不给评审员记正确",
+      "transfer: 不能作为新设备的发布证据"
+    ],
+    "result": "10704d2e99c54bed1f68b5d7d240726ff95cbeec0fffbe4987d6832bb0d620e4"
+  },
+  "accepted": false,
+  "advice": "review evidence",
+  "refresh": false,
+  "adopted": false
+}

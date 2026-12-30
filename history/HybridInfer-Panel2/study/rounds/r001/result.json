@@ -1,0 +1,46 @@
+{
+  "outcome": "A",
+  "stats": {
+    "winner": "A",
+    "noise_screen": "A",
+    "ci": [
+      0.33549264433180853,
+      0.42965897954298743
+    ],
+    "margin": 0.16986851648658205,
+    "noise": 0.16986851648658205,
+    "values": {
+      "A": 2.666369778869779,
+      "B": 3.9212121212121214
+    },
+    "n": 18
+  },
+  "brier": 0.7098000000000001,
+  "correct_choice": false,
+  "regret": 0.4706182736867972,
+  "coverage": {
+    "A": false,
+    "B": false
+  },
+  "preferred": "plain",
+  "measured": "guided",
+  "scope": "cpu",
+  "family": "tenant",
+  "versions": {
+    "guide": "4205979a8355576bfa52251069c64fb6956f2a75b8d10104c5ad59b0416db7f1",
+    "reviewer": "87d980779edab723ff66daaa329e04ff26c2e448cd40b27eaae0f0bb6ed3f2a9"
+  },
+  "evidence": {
+    "measurement.json": "57eb1bdbd5948aaf3187a9f00eea2163567e0bf291533348b1418d5efb520a1d",
+    "receipt.json": "183e543fd47ff2d3b7d536eaaab64a9604b589093bb9654eaeb1b7dab49ecfd9",
+    "runner.json": "acb0dae09bf50dc0cce7b1b6dcb3375ec73004b4ce427d8053f59744b8f4582f",
+    "source-log.json": "433534b1ce6cb23e2f52ddcb3ed9a9824c303e111088057894901883c3391b6a"
+  },
+  "authorization": "e8281396119f3cf6b0105c4f4fc577d2fd89fce5115ac1680b47d32208e4ad00",
+  "scorer": "79fe758ab794127e445092a21ac8fecb4dc195144883e490e0165d08250961d7",
+  "advice": [
+    "reviewer: 重算成本模型、风险或等价阈值，另用留出题复验",
+    "reviewer: 检查定量区间与缺失估计，禁止只扩大区间",
+    "transfer: 不能作为新设备的发布证据"
+  ]
+}

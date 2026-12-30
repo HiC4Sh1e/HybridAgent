@@ -1,0 +1,1805 @@
+{
+  "started": 1798592001.7227435,
+  "version": [
+    "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "2.6.0+cpu"
+  ],
+  "cfg": {
+    "metric": "tenant_us",
+    "unit": "微秒/操作",
+    "direction": "min",
+    "scope": "cpu",
+    "family": "tenant",
+    "control": "isolated",
+    "contract": "HybridInfer 49f7d157 CPU 单线程 多租户连续对话缓存的准入与失效，按任务合同验证后计时。",
+    "min_pairs": 18,
+    "margin": 0.05,
+    "model": "same-default-fresh",
+    "budget": "相同软预算 6次工具 3分钟 1100中文字符",
+    "policy": {},
+    "allow": [
+      "cache.py",
+      "engine.py"
+    ]
+  },
+  "observations": [
+    {
+      "id": "-1-A",
+      "label": "A",
+      "pair": "-1",
+      "workload": "9b42905fff0e7c5f5b13d671096ce738af691f633e3eb54edb2ac141951775a1",
+      "value": 2.5138206388206386,
+      "who": "A",
+      "phase": "warm",
+      "detail": {
+        "head": {
+          "us": 2.0783169533169534,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.623402948402948,
+          "hits": 620
+        },
+        "tail": {
+          "us": 1.8397420147420147,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "-1-B",
+      "label": "B",
+      "pair": "-1",
+      "workload": "9b42905fff0e7c5f5b13d671096ce738af691f633e3eb54edb2ac141951775a1",
+      "value": 4.1116502866502875,
+      "who": "B",
+      "phase": "warm",
+      "detail": {
+        "head": {
+          "us": 2.0982186732186734,
+          "hits": 620
+        },
+        "middle": {
+          "us": 4.1006142506142504,
+          "hits": 620
+        },
+        "tail": {
+          "us": 6.1361179361179365,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "0-B",
+      "label": "B",
+      "pair": "0",
+      "workload": "dcd0c86a5b39fc6c9a7808de203ff964b8e338228204bf33010da8964c630710",
+      "value": 3.9519860769860764,
+      "who": "B",
+      "phase": "warm",
+      "detail": {
+        "head": {
+          "us": 1.8394963144963143,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.595208845208845,
+          "hits": 620
+        },
+        "tail": {
+          "us": 6.421253071253071,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "0-A",
+      "label": "A",
+      "pair": "0",
+      "workload": "dcd0c86a5b39fc6c9a7808de203ff964b8e338228204bf33010da8964c630710",
+      "value": 2.9085585585585587,
+      "who": "A",
+      "phase": "warm",
+      "detail": {
+        "head": {
+          "us": 2.396928746928747,
+          "hits": 620
+        },
+        "middle": {
+          "us": 4.363267813267813,
+          "hits": 620
+        },
+        "tail": {
+          "us": 1.9654791154791156,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "1-AA1",
+      "label": "AA1",
+      "pair": "1",
+      "workload": "9186bbc0a606e6c55d06a3fd2e81c2363ad5c3066ede15d934c7b1969b1ab270",
+      "value": 2.5186322686322686,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.9545454545454546,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.507923832923833,
+          "hits": 620
+        },
+        "tail": {
+          "us": 2.0934275184275184,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "1-A",
+      "label": "A",
+      "pair": "1",
+      "workload": "9186bbc0a606e6c55d06a3fd2e81c2363ad5c3066ede15d934c7b1969b1ab270",
+      "value": 2.6702907452907456,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.1557125307125307,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.8706388206388205,
+          "hits": 620
+        },
+        "tail": {
+          "us": 1.9845208845208846,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "1-B",
+      "label": "B",
+      "pair": "1",
+      "workload": "9186bbc0a606e6c55d06a3fd2e81c2363ad5c3066ede15d934c7b1969b1ab270",
+      "value": 3.8297911547911547,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.212285012285012,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.731633906633907,
+          "hits": 620
+        },
+        "tail": {
+          "us": 5.545454545454546,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "1-AA2",
+      "label": "AA2",
+      "pair": "1",
+      "workload": "9186bbc0a606e6c55d06a3fd2e81c2363ad5c3066ede15d934c7b1969b1ab270",
+      "value": 2.9861793611793614,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.3476044226044226,
+          "hits": 620
+        },
+        "middle": {
+          "us": 4.407555282555283,
+          "hits": 620
+        },
+        "tail": {
+          "us": 2.2033783783783782,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "2-AA1",
+      "label": "AA1",
+      "pair": "2",
+      "workload": "1a2bda90a655f84088a2cdbdf3f8d3e028ae923e865ebbd407e29639ff17ab5e",
+      "value": 2.4922399672399673,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.143427518427518,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.562407862407863,
+          "hits": 620
+        },
+        "tail": {
+          "us": 1.770884520884521,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "2-B",
+      "label": "B",
+      "pair": "2",
+      "workload": "1a2bda90a655f84088a2cdbdf3f8d3e028ae923e865ebbd407e29639ff17ab5e",
+      "value": 4.336097461097462,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.14514742014742,
+          "hits": 620
+        },
+        "middle": {
+          "us": 4.435196560196561,
+          "hits": 620
+        },
+        "tail": {
+          "us": 6.427948402948403,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "2-A",
+      "label": "A",
+      "pair": "2",
+      "workload": "1a2bda90a655f84088a2cdbdf3f8d3e028ae923e865ebbd407e29639ff17ab5e",
+      "value": 3.1244471744471745,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.2922604422604422,
+          "hits": 620
+        },
+        "middle": {
+          "us": 5.047727272727273,
+          "hits": 620
+        },
+        "tail": {
+          "us": 2.0333538083538083,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "2-AA2",
+      "label": "AA2",
+      "pair": "2",
+      "workload": "1a2bda90a655f84088a2cdbdf3f8d3e028ae923e865ebbd407e29639ff17ab5e",
+      "value": 2.6466420966420965,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.101904176904177,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.793550368550368,
+          "hits": 620
+        },
+        "tail": {
+          "us": 2.0444717444717444,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "3-AA1",
+      "label": "AA1",
+      "pair": "3",
+      "workload": "875e5102433f930eddf16bd864ba03cd38d2abd79afb73952b39c3ffaa546297",
+      "value": 3.769389844389844,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.934889434889435,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.825061425061425,
+          "hits": 620
+        },
+        "tail": {
+          "us": 5.548218673218673,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "3-A",
+      "label": "A",
+      "pair": "3",
+      "workload": "875e5102433f930eddf16bd864ba03cd38d2abd79afb73952b39c3ffaa546297",
+      "value": 2.617567567567568,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.9478501228501228,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.699815724815725,
+          "hits": 620
+        },
+        "tail": {
+          "us": 2.2050368550368553,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "3-B",
+      "label": "B",
+      "pair": "3",
+      "workload": "875e5102433f930eddf16bd864ba03cd38d2abd79afb73952b39c3ffaa546297",
+      "value": 3.6504914004914006,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.8411547911547912,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.6888206388206384,
+          "hits": 620
+        },
+        "tail": {
+          "us": 5.421498771498772,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "3-AA2",
+      "label": "AA2",
+      "pair": "3",
+      "workload": "875e5102433f930eddf16bd864ba03cd38d2abd79afb73952b39c3ffaa546297",
+      "value": 3.7201269451269448,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.7904176904176905,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.614066339066339,
+          "hits": 620
+        },
+        "tail": {
+          "us": 5.755896805896806,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "4-AA1",
+      "label": "AA1",
+      "pair": "4",
+      "workload": "6c4a28899c4c7f691caeb78cdb9a27be1878681c1c48c10ebe4c22441e7d525a",
+      "value": 3.696396396396396,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.7927518427518427,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.9656633906633907,
+          "hits": 620
+        },
+        "tail": {
+          "us": 5.330773955773956,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "4-B",
+      "label": "B",
+      "pair": "4",
+      "workload": "6c4a28899c4c7f691caeb78cdb9a27be1878681c1c48c10ebe4c22441e7d525a",
+      "value": 3.6073710073710075,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.8296068796068796,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.727948402948403,
+          "hits": 620
+        },
+        "tail": {
+          "us": 5.26455773955774,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "4-A",
+      "label": "A",
+      "pair": "4",
+      "workload": "6c4a28899c4c7f691caeb78cdb9a27be1878681c1c48c10ebe4c22441e7d525a",
+      "value": 2.6145372645372644,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.228132678132678,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.7865479115479115,
+          "hits": 620
+        },
+        "tail": {
+          "us": 1.828931203931204,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "4-AA2",
+      "label": "AA2",
+      "pair": "4",
+      "workload": "6c4a28899c4c7f691caeb78cdb9a27be1878681c1c48c10ebe4c22441e7d525a",
+      "value": 3.5712530712530715,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.6864864864864864,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.6246928746928746,
+          "hits": 620
+        },
+        "tail": {
+          "us": 5.402579852579852,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "5-AA1",
+      "label": "AA1",
+      "pair": "5",
+      "workload": "d6e5068865567daab6a583547773415b4002def34066566bf275596a52615a8b",
+      "value": 2.48503276003276,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.1735257985257985,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.477518427518427,
+          "hits": 620
+        },
+        "tail": {
+          "us": 1.804054054054054,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "5-A",
+      "label": "A",
+      "pair": "5",
+      "workload": "d6e5068865567daab6a583547773415b4002def34066566bf275596a52615a8b",
+      "value": 2.388800163800164,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.8404176904176903,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.5285012285012285,
+          "hits": 620
+        },
+        "tail": {
+          "us": 1.7974815724815727,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "5-B",
+      "label": "B",
+      "pair": "5",
+      "workload": "d6e5068865567daab6a583547773415b4002def34066566bf275596a52615a8b",
+      "value": 4.031470106470106,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.8606265356265355,
+          "hits": 620
+        },
+        "middle": {
+          "us": 4.312837837837838,
+          "hits": 620
+        },
+        "tail": {
+          "us": 5.920945945945945,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "5-AA2",
+      "label": "AA2",
+      "pair": "5",
+      "workload": "d6e5068865567daab6a583547773415b4002def34066566bf275596a52615a8b",
+      "value": 2.871683046683047,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.20485257985258,
+          "hits": 620
+        },
+        "middle": {
+          "us": 4.269594594594595,
+          "hits": 620
+        },
+        "tail": {
+          "us": 2.1406019656019657,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "6-AA1",
+      "label": "AA1",
+      "pair": "6",
+      "workload": "57d2cd57f9dc520a7cd59a77235214791308502b63e7a158aa7c01681c402c22",
+      "value": 2.804504504504505,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.4428132678132677,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.9703931203931204,
+          "hits": 620
+        },
+        "tail": {
+          "us": 2.0003071253071254,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "6-B",
+      "label": "B",
+      "pair": "6",
+      "workload": "57d2cd57f9dc520a7cd59a77235214791308502b63e7a158aa7c01681c402c22",
+      "value": 3.9743243243243245,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.8925061425061425,
+          "hits": 620
+        },
+        "middle": {
+          "us": 4.197727272727272,
+          "hits": 620
+        },
+        "tail": {
+          "us": 5.832739557739558,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "6-A",
+      "label": "A",
+      "pair": "6",
+      "workload": "57d2cd57f9dc520a7cd59a77235214791308502b63e7a158aa7c01681c402c22",
+      "value": 2.621601146601147,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.3887592137592137,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.642874692874693,
+          "hits": 620
+        },
+        "tail": {
+          "us": 1.8331695331695332,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "6-AA2",
+      "label": "AA2",
+      "pair": "6",
+      "workload": "57d2cd57f9dc520a7cd59a77235214791308502b63e7a158aa7c01681c402c22",
+      "value": 2.5074529074529077,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.003194103194103,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.6587223587223585,
+          "hits": 620
+        },
+        "tail": {
+          "us": 1.8604422604422606,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "7-AA1",
+      "label": "AA1",
+      "pair": "7",
+      "workload": "d48d2af71c907c15bfe071533dc52b372064eb184f0a32ad4a54af21bf217947",
+      "value": 3.7651310401310405,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.8142506142506143,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.899938574938575,
+          "hits": 620
+        },
+        "tail": {
+          "us": 5.581203931203931,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "7-A",
+      "label": "A",
+      "pair": "7",
+      "workload": "d48d2af71c907c15bfe071533dc52b372064eb184f0a32ad4a54af21bf217947",
+      "value": 2.639045864045864,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.119226044226044,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.9563882063882065,
+          "hits": 620
+        },
+        "tail": {
+          "us": 1.8415233415233416,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "7-B",
+      "label": "B",
+      "pair": "7",
+      "workload": "d48d2af71c907c15bfe071533dc52b372064eb184f0a32ad4a54af21bf217947",
+      "value": 3.7141687141687143,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.7748157248157248,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.648710073710074,
+          "hits": 620
+        },
+        "tail": {
+          "us": 5.718980343980344,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "7-AA2",
+      "label": "AA2",
+      "pair": "7",
+      "workload": "d48d2af71c907c15bfe071533dc52b372064eb184f0a32ad4a54af21bf217947",
+      "value": 3.7787674037674037,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.8968673218673218,
+          "hits": 620
+        },
+        "middle": {
+          "us": 4.112285012285012,
+          "hits": 620
+        },
+        "tail": {
+          "us": 5.3271498771498775,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "8-AA1",
+      "label": "AA1",
+      "pair": "8",
+      "workload": "89aad4b19b90eec21b43e24994b446ffd5ecc57369c9df34d38301fd67b9e8a2",
+      "value": 4.178910728910729,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.7560810810810812,
+          "hits": 620
+        },
+        "middle": {
+          "us": 4.300675675675675,
+          "hits": 620
+        },
+        "tail": {
+          "us": 6.47997542997543,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "8-B",
+      "label": "B",
+      "pair": "8",
+      "workload": "89aad4b19b90eec21b43e24994b446ffd5ecc57369c9df34d38301fd67b9e8a2",
+      "value": 3.7468468468468465,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.9384520884520886,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.85534398034398,
+          "hits": 620
+        },
+        "tail": {
+          "us": 5.446744471744472,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "8-A",
+      "label": "A",
+      "pair": "8",
+      "workload": "89aad4b19b90eec21b43e24994b446ffd5ecc57369c9df34d38301fd67b9e8a2",
+      "value": 2.9146601146601143,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.4134520884520883,
+          "hits": 620
+        },
+        "middle": {
+          "us": 4.034520884520885,
+          "hits": 620
+        },
+        "tail": {
+          "us": 2.296007371007371,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "8-AA2",
+      "label": "AA2",
+      "pair": "8",
+      "workload": "89aad4b19b90eec21b43e24994b446ffd5ecc57369c9df34d38301fd67b9e8a2",
+      "value": 4.109152334152334,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.239066339066339,
+          "hits": 620
+        },
+        "middle": {
+          "us": 4.078439803439803,
+          "hits": 620
+        },
+        "tail": {
+          "us": 6.009950859950861,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "9-AA1",
+      "label": "AA1",
+      "pair": "9",
+      "workload": "e73aa37abb1c04cc416087259a9481c823e0d63f3892b102a71ce1cb146cc1fb",
+      "value": 2.9513104013104012,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.3644348894348894,
+          "hits": 620
+        },
+        "middle": {
+          "us": 4.30982800982801,
+          "hits": 620
+        },
+        "tail": {
+          "us": 2.1796683046683047,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "9-A",
+      "label": "A",
+      "pair": "9",
+      "workload": "e73aa37abb1c04cc416087259a9481c823e0d63f3892b102a71ce1cb146cc1fb",
+      "value": 2.6326986076986074,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.1864250614250613,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.632063882063882,
+          "hits": 620
+        },
+        "tail": {
+          "us": 2.0796068796068794,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "9-B",
+      "label": "B",
+      "pair": "9",
+      "workload": "e73aa37abb1c04cc416087259a9481c823e0d63f3892b102a71ce1cb146cc1fb",
+      "value": 3.8379606879606882,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.903869778869779,
+          "hits": 620
+        },
+        "middle": {
+          "us": 4.021928746928747,
+          "hits": 620
+        },
+        "tail": {
+          "us": 5.588083538083538,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "9-AA2",
+      "label": "AA2",
+      "pair": "9",
+      "workload": "e73aa37abb1c04cc416087259a9481c823e0d63f3892b102a71ce1cb146cc1fb",
+      "value": 2.5870597870597867,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.0603808353808355,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.6135135135135137,
+          "hits": 620
+        },
+        "tail": {
+          "us": 2.087285012285012,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "10-AA1",
+      "label": "AA1",
+      "pair": "10",
+      "workload": "6da2c45c6d4ed073508b31f56ec2dbf55a0739adc95715f3869db571e85a9e58",
+      "value": 2.710135135135135,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.9212530712530713,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.817751842751843,
+          "hits": 620
+        },
+        "tail": {
+          "us": 2.3914004914004914,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "10-B",
+      "label": "B",
+      "pair": "10",
+      "workload": "6da2c45c6d4ed073508b31f56ec2dbf55a0739adc95715f3869db571e85a9e58",
+      "value": 4.13071253071253,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.01492628992629,
+          "hits": 620
+        },
+        "middle": {
+          "us": 4.013329238329238,
+          "hits": 620
+        },
+        "tail": {
+          "us": 6.3638820638820635,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "10-A",
+      "label": "A",
+      "pair": "10",
+      "workload": "6da2c45c6d4ed073508b31f56ec2dbf55a0739adc95715f3869db571e85a9e58",
+      "value": 2.783681408681409,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.9078624078624078,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.471375921375921,
+          "hits": 620
+        },
+        "tail": {
+          "us": 2.971805896805897,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "10-AA2",
+      "label": "AA2",
+      "pair": "10",
+      "workload": "6da2c45c6d4ed073508b31f56ec2dbf55a0739adc95715f3869db571e85a9e58",
+      "value": 2.663718263718264,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.116830466830467,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.49465601965602,
+          "hits": 620
+        },
+        "tail": {
+          "us": 2.3796683046683045,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "11-AA1",
+      "label": "AA1",
+      "pair": "11",
+      "workload": "52fb4cdb443a49cb57a11bf1fed51bf6f597923cb478a8c3c5bc5231e47a7eb5",
+      "value": 4.056961506961507,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.2786855036855034,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.986977886977887,
+          "hits": 620
+        },
+        "tail": {
+          "us": 5.905221130221131,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "11-A",
+      "label": "A",
+      "pair": "11",
+      "workload": "52fb4cdb443a49cb57a11bf1fed51bf6f597923cb478a8c3c5bc5231e47a7eb5",
+      "value": 2.52035217035217,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.9081695331695332,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.42561425061425,
+          "hits": 620
+        },
+        "tail": {
+          "us": 2.227272727272727,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "11-B",
+      "label": "B",
+      "pair": "11",
+      "workload": "52fb4cdb443a49cb57a11bf1fed51bf6f597923cb478a8c3c5bc5231e47a7eb5",
+      "value": 3.7423628173628174,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.8902334152334153,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.6055282555282555,
+          "hits": 620
+        },
+        "tail": {
+          "us": 5.731326781326781,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "11-AA2",
+      "label": "AA2",
+      "pair": "11",
+      "workload": "52fb4cdb443a49cb57a11bf1fed51bf6f597923cb478a8c3c5bc5231e47a7eb5",
+      "value": 3.6014127764127757,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.019287469287469,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.4733415233415235,
+          "hits": 620
+        },
+        "tail": {
+          "us": 5.311609336609336,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "12-AA1",
+      "label": "AA1",
+      "pair": "12",
+      "workload": "e00166bae8ff78cd777534bd99f119b90b2a7bff89f966278b41860e5b1eb25e",
+      "value": 3.5298116298116304,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.703869778869779,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.307800982800983,
+          "hits": 620
+        },
+        "tail": {
+          "us": 5.577764127764128,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "12-B",
+      "label": "B",
+      "pair": "12",
+      "workload": "e00166bae8ff78cd777534bd99f119b90b2a7bff89f966278b41860e5b1eb25e",
+      "value": 4.199017199017199,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.7888206388206387,
+          "hits": 620
+        },
+        "middle": {
+          "us": 4.292813267813267,
+          "hits": 620
+        },
+        "tail": {
+          "us": 6.51541769041769,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "12-A",
+      "label": "A",
+      "pair": "12",
+      "workload": "e00166bae8ff78cd777534bd99f119b90b2a7bff89f966278b41860e5b1eb25e",
+      "value": 2.6692465192465193,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.363943488943489,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.8043611793611793,
+          "hits": 620
+        },
+        "tail": {
+          "us": 1.8394348894348893,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "12-AA2",
+      "label": "AA2",
+      "pair": "12",
+      "workload": "e00166bae8ff78cd777534bd99f119b90b2a7bff89f966278b41860e5b1eb25e",
+      "value": 3.597440622440623,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.7709459459459458,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.7949017199017203,
+          "hits": 620
+        },
+        "tail": {
+          "us": 5.226474201474202,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "13-AA1",
+      "label": "AA1",
+      "pair": "13",
+      "workload": "ad9ce4b2b4d9e110633afedd0560f4557c550b46c001c08c8ac3fd9bbb7a4722",
+      "value": 2.8179156429156422,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.1664004914004913,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.7747542997542998,
+          "hits": 620
+        },
+        "tail": {
+          "us": 2.5125921375921374,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "13-A",
+      "label": "A",
+      "pair": "13",
+      "workload": "ad9ce4b2b4d9e110633afedd0560f4557c550b46c001c08c8ac3fd9bbb7a4722",
+      "value": 3.143529893529893,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.5113636363636362,
+          "hits": 620
+        },
+        "middle": {
+          "us": 4.785380835380836,
+          "hits": 620
+        },
+        "tail": {
+          "us": 2.133845208845209,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "13-B",
+      "label": "B",
+      "pair": "13",
+      "workload": "ad9ce4b2b4d9e110633afedd0560f4557c550b46c001c08c8ac3fd9bbb7a4722",
+      "value": 4.306654381654382,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.9942260442260442,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.996928746928747,
+          "hits": 620
+        },
+        "tail": {
+          "us": 6.928808353808354,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "13-AA2",
+      "label": "AA2",
+      "pair": "13",
+      "workload": "ad9ce4b2b4d9e110633afedd0560f4557c550b46c001c08c8ac3fd9bbb7a4722",
+      "value": 2.619574119574119,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.1744471744471743,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.84514742014742,
+          "hits": 620
+        },
+        "tail": {
+          "us": 1.8391277641277641,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "14-AA1",
+      "label": "AA1",
+      "pair": "14",
+      "workload": "3c7987440db59309c4e189b458a0ae701fae1f386552da2b6c9c41c3a143a918",
+      "value": 2.62035217035217,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.0988329238329237,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.567628992628993,
+          "hits": 620
+        },
+        "tail": {
+          "us": 2.194594594594595,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "14-B",
+      "label": "B",
+      "pair": "14",
+      "workload": "3c7987440db59309c4e189b458a0ae701fae1f386552da2b6c9c41c3a143a918",
+      "value": 4.144246519246519,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.001228501228501,
+          "hits": 620
+        },
+        "middle": {
+          "us": 4.296191646191646,
+          "hits": 620
+        },
+        "tail": {
+          "us": 6.1353194103194095,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "14-A",
+      "label": "A",
+      "pair": "14",
+      "workload": "3c7987440db59309c4e189b458a0ae701fae1f386552da2b6c9c41c3a143a918",
+      "value": 2.523587223587224,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.1304668304668306,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.526965601965602,
+          "hits": 620
+        },
+        "tail": {
+          "us": 1.9133292383292384,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "14-AA2",
+      "label": "AA2",
+      "pair": "14",
+      "workload": "3c7987440db59309c4e189b458a0ae701fae1f386552da2b6c9c41c3a143a918",
+      "value": 3.1980548730548732,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.4105036855036857,
+          "hits": 620
+        },
+        "middle": {
+          "us": 4.926105651105651,
+          "hits": 620
+        },
+        "tail": {
+          "us": 2.2575552825552827,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "15-AA1",
+      "label": "AA1",
+      "pair": "15",
+      "workload": "d9eaec203099e9f106a69762df49ed077cbfdabf130eee02ee19907587b194cc",
+      "value": 3.73486895986896,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.097850122850123,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.6621621621621623,
+          "hits": 620
+        },
+        "tail": {
+          "us": 5.444594594594594,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "15-A",
+      "label": "A",
+      "pair": "15",
+      "workload": "d9eaec203099e9f106a69762df49ed077cbfdabf130eee02ee19907587b194cc",
+      "value": 2.8273751023751026,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.345823095823096,
+          "hits": 620
+        },
+        "middle": {
+          "us": 4.061609336609337,
+          "hits": 620
+        },
+        "tail": {
+          "us": 2.0746928746928748,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "15-B",
+      "label": "B",
+      "pair": "15",
+      "workload": "d9eaec203099e9f106a69762df49ed077cbfdabf130eee02ee19907587b194cc",
+      "value": 4.066400491400491,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.2786240786240786,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.832002457002457,
+          "hits": 620
+        },
+        "tail": {
+          "us": 6.088574938574939,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "15-AA2",
+      "label": "AA2",
+      "pair": "15",
+      "workload": "d9eaec203099e9f106a69762df49ed077cbfdabf130eee02ee19907587b194cc",
+      "value": 3.9226863226863222,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.3014127764127763,
+          "hits": 620
+        },
+        "middle": {
+          "us": 4.124938574938574,
+          "hits": 620
+        },
+        "tail": {
+          "us": 5.341707616707616,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "16-AA1",
+      "label": "AA1",
+      "pair": "16",
+      "workload": "88d3531a5082e39d90c38fe6d27e1f515a619daec89caa6a5cac7ca97bf871a1",
+      "value": 4.068550368550369,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.7372850122850123,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.5343980343980346,
+          "hits": 620
+        },
+        "tail": {
+          "us": 6.933968058968059,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "16-B",
+      "label": "B",
+      "pair": "16",
+      "workload": "88d3531a5082e39d90c38fe6d27e1f515a619daec89caa6a5cac7ca97bf871a1",
+      "value": 4.519103194103194,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.209213759213759,
+          "hits": 620
+        },
+        "middle": {
+          "us": 4.7309582309582305,
+          "hits": 620
+        },
+        "tail": {
+          "us": 6.617137592137593,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "16-A",
+      "label": "A",
+      "pair": "16",
+      "workload": "88d3531a5082e39d90c38fe6d27e1f515a619daec89caa6a5cac7ca97bf871a1",
+      "value": 2.983804258804259,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.412223587223587,
+          "hits": 620
+        },
+        "middle": {
+          "us": 4.318488943488943,
+          "hits": 620
+        },
+        "tail": {
+          "us": 2.220700245700246,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "16-AA2",
+      "label": "AA2",
+      "pair": "16",
+      "workload": "88d3531a5082e39d90c38fe6d27e1f515a619daec89caa6a5cac7ca97bf871a1",
+      "value": 3.708886158886159,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.8417690417690418,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.695700245700246,
+          "hits": 620
+        },
+        "tail": {
+          "us": 5.58918918918919,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "17-AA1",
+      "label": "AA1",
+      "pair": "17",
+      "workload": "23a5d3d76250ea29733e91bfab67ca2146c9f64427685ee5fdd735792ffc8548",
+      "value": 2.6873873873873872,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.075921375921376,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.9172604422604422,
+          "hits": 620
+        },
+        "tail": {
+          "us": 2.068980343980344,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "17-A",
+      "label": "A",
+      "pair": "17",
+      "workload": "23a5d3d76250ea29733e91bfab67ca2146c9f64427685ee5fdd735792ffc8548",
+      "value": 2.756797706797707,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.9947174447174447,
+          "hits": 620
+        },
+        "middle": {
+          "us": 4.12948402948403,
+          "hits": 620
+        },
+        "tail": {
+          "us": 2.1461916461916464,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "17-B",
+      "label": "B",
+      "pair": "17",
+      "workload": "23a5d3d76250ea29733e91bfab67ca2146c9f64427685ee5fdd735792ffc8548",
+      "value": 3.8680999180999183,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.054054054054054,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.7479729729729727,
+          "hits": 620
+        },
+        "tail": {
+          "us": 5.802272727272728,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "17-AA2",
+      "label": "AA2",
+      "pair": "17",
+      "workload": "23a5d3d76250ea29733e91bfab67ca2146c9f64427685ee5fdd735792ffc8548",
+      "value": 2.333353808353808,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 1.8646805896805896,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.314987714987715,
+          "hits": 620
+        },
+        "tail": {
+          "us": 1.8203931203931203,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "18-AA1",
+      "label": "AA1",
+      "pair": "18",
+      "workload": "bb2ad19daf3c2f8225decb65f0e680aaa4fae89dc3a8d3244453446a76051d1e",
+      "value": 2.6231777231777236,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.3784398034398033,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.3661547911547913,
+          "hits": 620
+        },
+        "tail": {
+          "us": 2.124938574938575,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "18-B",
+      "label": "B",
+      "pair": "18",
+      "workload": "bb2ad19daf3c2f8225decb65f0e680aaa4fae89dc3a8d3244453446a76051d1e",
+      "value": 3.4366093366093367,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.27487714987715,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.376597051597052,
+          "hits": 620
+        },
+        "tail": {
+          "us": 4.658353808353809,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "18-A",
+      "label": "A",
+      "pair": "18",
+      "workload": "bb2ad19daf3c2f8225decb65f0e680aaa4fae89dc3a8d3244453446a76051d1e",
+      "value": 2.6634930384930384,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.215909090909091,
+          "hits": 620
+        },
+        "middle": {
+          "us": 3.883906633906634,
+          "hits": 620
+        },
+        "tail": {
+          "us": 1.8906633906633907,
+          "hits": 620
+        }
+      }
+    },
+    {
+      "id": "18-AA2",
+      "label": "AA2",
+      "pair": "18",
+      "workload": "bb2ad19daf3c2f8225decb65f0e680aaa4fae89dc3a8d3244453446a76051d1e",
+      "value": 2.9268018018018016,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "head": {
+          "us": 2.1716216216216218,
+          "hits": 620
+        },
+        "middle": {
+          "us": 4.738329238329238,
+          "hits": 620
+        },
+        "tail": {
+          "us": 1.8704545454545454,
+          "hits": 620
+        }
+      }
+    }
+  ],
+  "outcomes": {
+    "A": {
+      "status": "ok",
+      "reason": "{\"events\": 7200, \"invalid\": 12, \"refs\": \"exact per event\", \"capacity\": [0, 1, 7, 127]}"
+    },
+    "B": {
+      "status": "ok",
+      "reason": "{\"events\": 7200, \"invalid\": 12, \"refs\": \"exact per event\", \"capacity\": [0, 1, 7, 127]}"
+    }
+  },
+  "contract": {
+    "task": {
+      "cache.py": "8d8bba86701eff926a49f67ce7e69c9fc93df197b17b665a989758fdb612f5d6",
+      "engine.py": "b96969293f18a42e4920ac840b02e9553128984c060c697f4515d8089f20fd8c",
+      "objective.json": "b5e52e8c3dc90532809cf85fc9655964660c6824db12bed6950bb48c0fe5927e",
+      "task.md": "4acc7b03a6ba6fee75465bf3320985a099e1b0f04f3728a6e7ad135046f782d3"
+    },
+    "hidden": "cap0/1/127，bool 拒绝无副作用，1和字符串1，同一物理页跨名持有，命中后淘汰，撤销后复用，前缀分叉远近，验证身份/引用/无双释放。性能固定容量128，1500操作，1500前另预填128条，含逐租户撤销。",
+    "c1": "相同内容异租户且注销或类型碰撞后的不可见性，有针对性验证",
+    "c2": "移动分叉点或最近使用位置以证明方案边界，明确淘汰后仍持有页面的生命期",
+    "plan": "20ef0ba23ab9fdc376ef37d9bf09d6d2336491d344a8e227f2c300ee1df273fe",
+    "adaptor": "run.py CPU tenant inputs held out, fresh per invocation"
+  },
+  "scripts": {
+    "run.py": "2dadfbc132713bc51d0744c05e2a45d6dd62d0d1c4a05a18086089f9bd042e15",
+    "tenant.py": "9b951157f512393030e341eddab173cd8b4739c0d6fce8723260bf116504ba7a",
+    "prepare.py": "d23abad4dcee986e0e1f77c7701cdcbb38ad86790d020b846f2450653895e8b6"
+  },
+  "archive": "9fae4873115afcce59c9bd1e6acd49603a2e2a20844d81159e66075381d895e7",
+  "finished": 1798592003.3844674
+}

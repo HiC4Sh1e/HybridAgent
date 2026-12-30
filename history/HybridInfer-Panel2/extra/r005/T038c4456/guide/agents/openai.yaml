@@ -1,0 +1,4 @@
+interface:
+  display_name: "昇腾推理服务场景评测"
+  short_description: "从零搭建单模型单硬件推理服务，用场景问题和实测证据持续优化"
+  default_prompt: "使用 $ascend-serving-eval，根据当前模型、硬件和业务目标选择场景，复现实测问题并验证改进。"

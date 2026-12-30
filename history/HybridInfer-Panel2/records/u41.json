@@ -1,0 +1,63 @@
+{
+  "mapping": {
+    "X01": {
+      "k": "r005",
+      "role": "plain",
+      "path": "study/rounds/r005/review/B.json",
+      "hash": "68b4799ee519a33f4d969fed47d2a8cfab000996bdebebc8161b801c51264a7f"
+    },
+    "X02": {
+      "k": "r005",
+      "role": "guided",
+      "path": "study/rounds/r005/review/A.json",
+      "hash": "0658f4a7436d9b2f39aa244c61d93724b1322bee5357ae15f2496d1f1596cf4b"
+    },
+    "X03": {
+      "k": "r005",
+      "role": "method",
+      "path": "extra/r005/Tbdef80ed/proposal.json",
+      "hash": "7f468e8c5263fc61fb7ee04e13b83afd81d4edeab73a1019ed7c1cd46b74a3f8"
+    },
+    "X04": {
+      "k": "r004",
+      "role": "method",
+      "path": "extra/r004/T5aae21d4/proposal.json",
+      "hash": "dafa615feb797b4a2843e0dd64cad8391ee2f8218b498197a23a0d2877e2b1db"
+    },
+    "X05": {
+      "k": "r004",
+      "role": "plain",
+      "path": "study/rounds/r004/review/A.json",
+      "hash": "847d833d809698e061fa69dca1fcd0718ad96d53b575507527ca0a0eda020ef9"
+    },
+    "X06": {
+      "k": "r004",
+      "role": "old",
+      "path": "extra/r004/T994aca11/proposal.json",
+      "hash": "afbb9142654fc2b84660443a34465d86d884d364fc91d27a67d058fd052be49e"
+    },
+    "X07": {
+      "k": "r004",
+      "role": "guided",
+      "path": "study/rounds/r004/review/B.json",
+      "hash": "20751086c037232d9680b983a63d577e6c6209b11c0735f765653307c26bd73a"
+    },
+    "X08": {
+      "k": "r005",
+      "role": "old",
+      "path": "extra/r005/T038c4456/proposal.json",
+      "hash": "2f3cf4ac4b2ed3764abe298ffe21eb1fa610bb4f0a037caac719179f6500a75c"
+    }
+  },
+  "tree": {
+    "read.md": "182dd250b1526b4b96143ec6f7938d840c81d309275a2f175d73789af8f2eda1",
+    "X01.json": "bfb450c608160500f16e5d073d04ecfaebe9e69d3117195e71804b7f60967324",
+    "X02.json": "a4fe166b62d69551b2c0de05650c2942e1c23349333afa2ec2a21101ca326053",
+    "X03.json": "37e6173b8b93b76d350caf8f893b910e97800699265eea05de0fa7e3b6d78909",
+    "X04.json": "ce924c98f812506700895d7ee05ce4c6e6c987f490feb75c163cbbe722b4d387",
+    "X05.json": "96e8d78d4face5c1e77a232ad35c7552c2634b9635b10ea012d4065fa4fa03e3",
+    "X06.json": "45834b08f3440161d013578fe0fba539a193a5f3b2e40484e6281701ad4c42ef",
+    "X07.json": "ea674dff6f186e4397013928f7395617bf1404c4cbebd11e5dc6c7b788f93a75",
+    "X08.json": "6a957493677e182a97c4b304464d532e7a9118228c333957c3f835adb2e5cf6e"
+  }
+}

@@ -1,0 +1,19 @@
+--- test_prefill.py
++++ test_prefill_delta.py
+@@ -22,6 +22,7 @@
+         return e
+     def perform(engine,fn,sizes,full):
+         prompts=[ids[n].copy() for n in sizes]
++        before=engine.stats()["sampled_tokens"]
+         start=time.perf_counter_ns()
+         ans=fn(engine,prompts)
+         end=time.perf_counter_ns()
+@@ -36,7 +37,7 @@
+         if full:
+             more=engine.decode(1023)
+             assert all(row==gold[sizes[i]][1:] for row,i in zip(more,engine.active_ids))
+-        assert engine.stats()["sampled_tokens"]==(8*1024 if full else 8)
++        assert engine.stats()["sampled_tokens"]-before==(8*1024 if full else 8)
+         assert prompts==[ids[n] for n in sizes]
+         engine.reset()
+         assert engine.health() and engine.export_state()==state

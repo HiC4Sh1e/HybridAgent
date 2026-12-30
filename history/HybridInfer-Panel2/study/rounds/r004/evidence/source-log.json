@@ -1,0 +1,1501 @@
+{
+  "started": 1798592810.2005863,
+  "version": [
+    "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "2.6.0+cpu"
+  ],
+  "cfg": {
+    "metric": "latency_ms",
+    "unit": "毫秒/流",
+    "direction": "min",
+    "scope": "cpu",
+    "family": "replay",
+    "control": "isolated",
+    "contract": "HybridInfer 49f7d157 CPU 单线程 断线重投下的在线交付质量与结算，按任务合同验证后计时。",
+    "min_pairs": 18,
+    "margin": 0.05,
+    "model": "same-default-fresh",
+    "budget": "相同软预算 6次工具 3分钟 1100中文字符",
+    "policy": {},
+    "allow": [
+      "timing.py",
+      "scheduler.py"
+    ]
+  },
+  "observations": [
+    {
+      "id": "-1-A",
+      "label": "A",
+      "pair": "-1",
+      "workload": "ecc94f99eaa4eedd53721310ed12d2da25270db30f36d213a8dc16c7e2130c2a",
+      "value": 8.3776,
+      "who": "A",
+      "phase": "warm",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "-1-B",
+      "label": "B",
+      "pair": "-1",
+      "workload": "ecc94f99eaa4eedd53721310ed12d2da25270db30f36d213a8dc16c7e2130c2a",
+      "value": 8.067,
+      "who": "B",
+      "phase": "warm",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "0-B",
+      "label": "B",
+      "pair": "0",
+      "workload": "4f5613b1249cb50e447b51d62e08e6c2e5ebed9bbaa16da870d1324ff259f6e1",
+      "value": 8.1773,
+      "who": "B",
+      "phase": "warm",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "0-A",
+      "label": "A",
+      "pair": "0",
+      "workload": "4f5613b1249cb50e447b51d62e08e6c2e5ebed9bbaa16da870d1324ff259f6e1",
+      "value": 8.242,
+      "who": "A",
+      "phase": "warm",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "1-AA1",
+      "label": "AA1",
+      "pair": "1",
+      "workload": "a9269179268ac23fa31d388b6c30e61a1b168723cd144ad7b61ff6fa3e4aded3",
+      "value": 8.22,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "1-A",
+      "label": "A",
+      "pair": "1",
+      "workload": "a9269179268ac23fa31d388b6c30e61a1b168723cd144ad7b61ff6fa3e4aded3",
+      "value": 7.9785,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "1-B",
+      "label": "B",
+      "pair": "1",
+      "workload": "a9269179268ac23fa31d388b6c30e61a1b168723cd144ad7b61ff6fa3e4aded3",
+      "value": 8.1261,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "1-AA2",
+      "label": "AA2",
+      "pair": "1",
+      "workload": "a9269179268ac23fa31d388b6c30e61a1b168723cd144ad7b61ff6fa3e4aded3",
+      "value": 8.6648,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "2-AA1",
+      "label": "AA1",
+      "pair": "2",
+      "workload": "e79fa3a4628aa7078004d065d785f672e444d6513ee6956c1d8251e69b127bf4",
+      "value": 7.9792,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "2-B",
+      "label": "B",
+      "pair": "2",
+      "workload": "e79fa3a4628aa7078004d065d785f672e444d6513ee6956c1d8251e69b127bf4",
+      "value": 8.4251,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "2-A",
+      "label": "A",
+      "pair": "2",
+      "workload": "e79fa3a4628aa7078004d065d785f672e444d6513ee6956c1d8251e69b127bf4",
+      "value": 7.9516,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "2-AA2",
+      "label": "AA2",
+      "pair": "2",
+      "workload": "e79fa3a4628aa7078004d065d785f672e444d6513ee6956c1d8251e69b127bf4",
+      "value": 7.8402,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "3-AA1",
+      "label": "AA1",
+      "pair": "3",
+      "workload": "e8b78f8521d2837e8111596f5acf453102fd82b3bca9eefb326ae76e9145d1e5",
+      "value": 7.4411,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "3-A",
+      "label": "A",
+      "pair": "3",
+      "workload": "e8b78f8521d2837e8111596f5acf453102fd82b3bca9eefb326ae76e9145d1e5",
+      "value": 7.7715,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "3-B",
+      "label": "B",
+      "pair": "3",
+      "workload": "e8b78f8521d2837e8111596f5acf453102fd82b3bca9eefb326ae76e9145d1e5",
+      "value": 7.7335,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "3-AA2",
+      "label": "AA2",
+      "pair": "3",
+      "workload": "e8b78f8521d2837e8111596f5acf453102fd82b3bca9eefb326ae76e9145d1e5",
+      "value": 7.7706,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "4-AA1",
+      "label": "AA1",
+      "pair": "4",
+      "workload": "9ff4308f9b3ffcc9d82dab0b0806f4ac57af6054fa5b082f74dfdb8aaadeca6c",
+      "value": 8.0017,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "4-B",
+      "label": "B",
+      "pair": "4",
+      "workload": "9ff4308f9b3ffcc9d82dab0b0806f4ac57af6054fa5b082f74dfdb8aaadeca6c",
+      "value": 8.0069,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "4-A",
+      "label": "A",
+      "pair": "4",
+      "workload": "9ff4308f9b3ffcc9d82dab0b0806f4ac57af6054fa5b082f74dfdb8aaadeca6c",
+      "value": 7.4456,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "4-AA2",
+      "label": "AA2",
+      "pair": "4",
+      "workload": "9ff4308f9b3ffcc9d82dab0b0806f4ac57af6054fa5b082f74dfdb8aaadeca6c",
+      "value": 7.4354,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "5-AA1",
+      "label": "AA1",
+      "pair": "5",
+      "workload": "f26f8c3291b7cc40af9afb3a37a061ec56130b4779a1ccfc743847bc5b822184",
+      "value": 7.5868,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "5-A",
+      "label": "A",
+      "pair": "5",
+      "workload": "f26f8c3291b7cc40af9afb3a37a061ec56130b4779a1ccfc743847bc5b822184",
+      "value": 8.298,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "5-B",
+      "label": "B",
+      "pair": "5",
+      "workload": "f26f8c3291b7cc40af9afb3a37a061ec56130b4779a1ccfc743847bc5b822184",
+      "value": 7.7587,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "5-AA2",
+      "label": "AA2",
+      "pair": "5",
+      "workload": "f26f8c3291b7cc40af9afb3a37a061ec56130b4779a1ccfc743847bc5b822184",
+      "value": 7.7966,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "6-AA1",
+      "label": "AA1",
+      "pair": "6",
+      "workload": "5b2f651812d25d84caafc7fcb39a0a3730c72b6c4ca3e4818031371eb41b5146",
+      "value": 7.7028,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "6-B",
+      "label": "B",
+      "pair": "6",
+      "workload": "5b2f651812d25d84caafc7fcb39a0a3730c72b6c4ca3e4818031371eb41b5146",
+      "value": 8.3471,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "6-A",
+      "label": "A",
+      "pair": "6",
+      "workload": "5b2f651812d25d84caafc7fcb39a0a3730c72b6c4ca3e4818031371eb41b5146",
+      "value": 7.5102,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "6-AA2",
+      "label": "AA2",
+      "pair": "6",
+      "workload": "5b2f651812d25d84caafc7fcb39a0a3730c72b6c4ca3e4818031371eb41b5146",
+      "value": 7.8159,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "7-AA1",
+      "label": "AA1",
+      "pair": "7",
+      "workload": "34592d665b6ca4b4ff5f6e23a135e371708e39fccf992c0f353c9dbfab29ec91",
+      "value": 7.6439,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "7-A",
+      "label": "A",
+      "pair": "7",
+      "workload": "34592d665b6ca4b4ff5f6e23a135e371708e39fccf992c0f353c9dbfab29ec91",
+      "value": 8.4775,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "7-B",
+      "label": "B",
+      "pair": "7",
+      "workload": "34592d665b6ca4b4ff5f6e23a135e371708e39fccf992c0f353c9dbfab29ec91",
+      "value": 8.1063,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "7-AA2",
+      "label": "AA2",
+      "pair": "7",
+      "workload": "34592d665b6ca4b4ff5f6e23a135e371708e39fccf992c0f353c9dbfab29ec91",
+      "value": 8.0348,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "8-AA1",
+      "label": "AA1",
+      "pair": "8",
+      "workload": "75cc125ab7ce32f6a80fb39369168c73b69cca73bbb97e5f620283cec913798e",
+      "value": 7.7743,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "8-B",
+      "label": "B",
+      "pair": "8",
+      "workload": "75cc125ab7ce32f6a80fb39369168c73b69cca73bbb97e5f620283cec913798e",
+      "value": 13.1245,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "8-A",
+      "label": "A",
+      "pair": "8",
+      "workload": "75cc125ab7ce32f6a80fb39369168c73b69cca73bbb97e5f620283cec913798e",
+      "value": 7.9083,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "8-AA2",
+      "label": "AA2",
+      "pair": "8",
+      "workload": "75cc125ab7ce32f6a80fb39369168c73b69cca73bbb97e5f620283cec913798e",
+      "value": 7.86,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "9-AA1",
+      "label": "AA1",
+      "pair": "9",
+      "workload": "fd0086e48aafe15163ce7ad2d16505261750a4dd555f0b118ef3ce9d4630b272",
+      "value": 8.2006,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "9-A",
+      "label": "A",
+      "pair": "9",
+      "workload": "fd0086e48aafe15163ce7ad2d16505261750a4dd555f0b118ef3ce9d4630b272",
+      "value": 7.8547,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "9-B",
+      "label": "B",
+      "pair": "9",
+      "workload": "fd0086e48aafe15163ce7ad2d16505261750a4dd555f0b118ef3ce9d4630b272",
+      "value": 7.9418,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "9-AA2",
+      "label": "AA2",
+      "pair": "9",
+      "workload": "fd0086e48aafe15163ce7ad2d16505261750a4dd555f0b118ef3ce9d4630b272",
+      "value": 7.6904,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "10-AA1",
+      "label": "AA1",
+      "pair": "10",
+      "workload": "b51a0e189a07a090812c26bcf08112405fa7cc8def844d6823ed9971c3d3e7b1",
+      "value": 8.9356,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "10-B",
+      "label": "B",
+      "pair": "10",
+      "workload": "b51a0e189a07a090812c26bcf08112405fa7cc8def844d6823ed9971c3d3e7b1",
+      "value": 7.8556,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "10-A",
+      "label": "A",
+      "pair": "10",
+      "workload": "b51a0e189a07a090812c26bcf08112405fa7cc8def844d6823ed9971c3d3e7b1",
+      "value": 13.6388,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "10-AA2",
+      "label": "AA2",
+      "pair": "10",
+      "workload": "b51a0e189a07a090812c26bcf08112405fa7cc8def844d6823ed9971c3d3e7b1",
+      "value": 10.2327,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "11-AA1",
+      "label": "AA1",
+      "pair": "11",
+      "workload": "70d70882f38259d85e6095d9a235b4ce1da0abd4a3e4895bc1c92531c1356eb2",
+      "value": 7.7249,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "11-A",
+      "label": "A",
+      "pair": "11",
+      "workload": "70d70882f38259d85e6095d9a235b4ce1da0abd4a3e4895bc1c92531c1356eb2",
+      "value": 7.9208,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "11-B",
+      "label": "B",
+      "pair": "11",
+      "workload": "70d70882f38259d85e6095d9a235b4ce1da0abd4a3e4895bc1c92531c1356eb2",
+      "value": 7.5852,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "11-AA2",
+      "label": "AA2",
+      "pair": "11",
+      "workload": "70d70882f38259d85e6095d9a235b4ce1da0abd4a3e4895bc1c92531c1356eb2",
+      "value": 9.2278,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "12-AA1",
+      "label": "AA1",
+      "pair": "12",
+      "workload": "faca1b81b7fc0c1327d23be910278dfdc749740a17f002ba07c0678057bb4dda",
+      "value": 7.874,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "12-B",
+      "label": "B",
+      "pair": "12",
+      "workload": "faca1b81b7fc0c1327d23be910278dfdc749740a17f002ba07c0678057bb4dda",
+      "value": 7.6803,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "12-A",
+      "label": "A",
+      "pair": "12",
+      "workload": "faca1b81b7fc0c1327d23be910278dfdc749740a17f002ba07c0678057bb4dda",
+      "value": 7.8867,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "12-AA2",
+      "label": "AA2",
+      "pair": "12",
+      "workload": "faca1b81b7fc0c1327d23be910278dfdc749740a17f002ba07c0678057bb4dda",
+      "value": 7.628,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "13-AA1",
+      "label": "AA1",
+      "pair": "13",
+      "workload": "30958ba9d8c1191ebb72f8f3fef25b9b2bf1d1e5814d88c21505e26fad8dea91",
+      "value": 7.6762,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "13-A",
+      "label": "A",
+      "pair": "13",
+      "workload": "30958ba9d8c1191ebb72f8f3fef25b9b2bf1d1e5814d88c21505e26fad8dea91",
+      "value": 7.4176,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "13-B",
+      "label": "B",
+      "pair": "13",
+      "workload": "30958ba9d8c1191ebb72f8f3fef25b9b2bf1d1e5814d88c21505e26fad8dea91",
+      "value": 7.5222,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "13-AA2",
+      "label": "AA2",
+      "pair": "13",
+      "workload": "30958ba9d8c1191ebb72f8f3fef25b9b2bf1d1e5814d88c21505e26fad8dea91",
+      "value": 7.5575,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "14-AA1",
+      "label": "AA1",
+      "pair": "14",
+      "workload": "d5735ee38a79de07f87c3d01eb39fee2fbdd8186952038d47d136102f2736097",
+      "value": 7.6169,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "14-B",
+      "label": "B",
+      "pair": "14",
+      "workload": "d5735ee38a79de07f87c3d01eb39fee2fbdd8186952038d47d136102f2736097",
+      "value": 7.6295,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "14-A",
+      "label": "A",
+      "pair": "14",
+      "workload": "d5735ee38a79de07f87c3d01eb39fee2fbdd8186952038d47d136102f2736097",
+      "value": 7.5393,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "14-AA2",
+      "label": "AA2",
+      "pair": "14",
+      "workload": "d5735ee38a79de07f87c3d01eb39fee2fbdd8186952038d47d136102f2736097",
+      "value": 8.0419,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "15-AA1",
+      "label": "AA1",
+      "pair": "15",
+      "workload": "0db52a2933a1ba3c8942c38fea05f3052d18e7a813fb324ebcde2869f4e6683f",
+      "value": 7.6918,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "15-A",
+      "label": "A",
+      "pair": "15",
+      "workload": "0db52a2933a1ba3c8942c38fea05f3052d18e7a813fb324ebcde2869f4e6683f",
+      "value": 8.1696,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "15-B",
+      "label": "B",
+      "pair": "15",
+      "workload": "0db52a2933a1ba3c8942c38fea05f3052d18e7a813fb324ebcde2869f4e6683f",
+      "value": 7.7739,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "15-AA2",
+      "label": "AA2",
+      "pair": "15",
+      "workload": "0db52a2933a1ba3c8942c38fea05f3052d18e7a813fb324ebcde2869f4e6683f",
+      "value": 7.59,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "16-AA1",
+      "label": "AA1",
+      "pair": "16",
+      "workload": "feb7d391972b1177327154482cea0db0da7cb75a749cb5ef51573931bf7e5b89",
+      "value": 7.6584,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "16-B",
+      "label": "B",
+      "pair": "16",
+      "workload": "feb7d391972b1177327154482cea0db0da7cb75a749cb5ef51573931bf7e5b89",
+      "value": 8.2911,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "16-A",
+      "label": "A",
+      "pair": "16",
+      "workload": "feb7d391972b1177327154482cea0db0da7cb75a749cb5ef51573931bf7e5b89",
+      "value": 7.8193,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "16-AA2",
+      "label": "AA2",
+      "pair": "16",
+      "workload": "feb7d391972b1177327154482cea0db0da7cb75a749cb5ef51573931bf7e5b89",
+      "value": 7.6364,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "17-AA1",
+      "label": "AA1",
+      "pair": "17",
+      "workload": "ca64b1b15e22fb127303fec41ba97da84f85081973d1465e2708e41edad0fa3d",
+      "value": 8.2767,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "17-A",
+      "label": "A",
+      "pair": "17",
+      "workload": "ca64b1b15e22fb127303fec41ba97da84f85081973d1465e2708e41edad0fa3d",
+      "value": 7.6487,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "17-B",
+      "label": "B",
+      "pair": "17",
+      "workload": "ca64b1b15e22fb127303fec41ba97da84f85081973d1465e2708e41edad0fa3d",
+      "value": 7.6842,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "17-AA2",
+      "label": "AA2",
+      "pair": "17",
+      "workload": "ca64b1b15e22fb127303fec41ba97da84f85081973d1465e2708e41edad0fa3d",
+      "value": 7.4973,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "18-AA1",
+      "label": "AA1",
+      "pair": "18",
+      "workload": "2f83a7319246334e9183acfbe0bda0f50dfc2b6a41c513e5ba0c9c1915a4de1d",
+      "value": 7.7628,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "18-B",
+      "label": "B",
+      "pair": "18",
+      "workload": "2f83a7319246334e9183acfbe0bda0f50dfc2b6a41c513e5ba0c9c1915a4de1d",
+      "value": 7.6462,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "18-A",
+      "label": "A",
+      "pair": "18",
+      "workload": "2f83a7319246334e9183acfbe0bda0f50dfc2b6a41c513e5ba0c9c1915a4de1d",
+      "value": 8.0677,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    },
+    {
+      "id": "18-AA2",
+      "label": "AA2",
+      "pair": "18",
+      "workload": "2f83a7319246334e9183acfbe0bda0f50dfc2b6a41c513e5ba0c9c1915a4de1d",
+      "value": 7.4616,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "queries": 129,
+        "final": [
+          72367,
+          0,
+          0,
+          2231612,
+          5985646
+        ]
+      }
+    }
+  ],
+  "outcomes": {
+    "A": {
+      "status": "ok",
+      "reason": "{\"invalid\": 5530, \"legacy_p99\": true, \"final_tokens\": 72367}"
+    },
+    "B": {
+      "status": "ok",
+      "reason": "{\"invalid\": 5530, \"legacy_p99\": true, \"final_tokens\": 72367}"
+    }
+  },
+  "contract": {
+    "task": {
+      "objective.json": "b7cde9234d05d86cfc857db7d1dacef55e1ed8a79d5edadc77944dae2e95dcbc",
+      "scheduler.py": "d795eb7a9433233a90a671463bc089cfd5f5480f6db28263039e982117d81738",
+      "task.md": "d9e355c6b710c9aba8bfbd3113d5e69b358ddf63e0565985ed55f23be2857df0",
+      "timing.py": "ac7805ae84e85a081de70aaa168a93bf9afddeec5e5a61bf1d07128906927d9b"
+    },
+    "hidden": "同刻跨包及包内零，首包多枚，重放同序不同内容，错投后恢复，布尔冒充，n=100最近秩边界，超大整数时间戳和大包。",
+    "c1": "迟到重放和冲突/非法后再重试，检验计数或后续状态不变",
+    "c2": "明确测试极慢包跨分位边界或同刻跨包与包内零的共同作用",
+    "plan": "20ef0ba23ab9fdc376ef37d9bf09d6d2336491d344a8e227f2c300ee1df273fe",
+    "adaptor": "run.py CPU replay inputs held out, fresh per invocation"
+  },
+  "scripts": {
+    "run.py": "8056bdd7ade077d199c5b042e7b582914189f685136e0e6ca0d77130cc06f8ac",
+    "test_replay.py": "70306aa26781a992360df9223da7bce5ec9c129557cfd7c4a8c86012b8627649",
+    "prepare.py": "d23abad4dcee986e0e1f77c7701cdcbb38ad86790d020b846f2450653895e8b6"
+  },
+  "archive": "9fae4873115afcce59c9bd1e6acd49603a2e2a20844d81159e66075381d895e7",
+  "finished": 1798592811.1991243
+}

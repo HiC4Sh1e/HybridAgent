@@ -1,0 +1,26 @@
+[
+  {
+    "side": "A",
+    "invalidation_requested": false,
+    "accepted_old_state": false,
+    "generation": 1
+  },
+  {
+    "side": "A",
+    "invalidation_requested": true,
+    "accepted_old_state": false,
+    "generation": 1
+  },
+  {
+    "side": "B",
+    "invalidation_requested": false,
+    "accepted_old_state": true,
+    "generation": 2
+  },
+  {
+    "side": "B",
+    "invalidation_requested": true,
+    "accepted_old_state": false,
+    "generation": 1
+  }
+]

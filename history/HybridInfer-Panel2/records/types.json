@@ -1,0 +1,10 @@
+{
+  "A": {
+    "accepted": false,
+    "error": "token IDs must be non-negative integers"
+  },
+  "B": {
+    "accepted": true,
+    "hits": 65536
+  }
+}

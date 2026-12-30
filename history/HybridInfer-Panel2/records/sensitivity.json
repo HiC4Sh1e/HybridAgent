@@ -1,0 +1,10 @@
+{
+  "script": "384ddaa16d8b2998475eaa834c11a0697f43a695dca09e7e83ef1b272a3a1933",
+  "at": 1798593196.8826027,
+  "scope": [
+    2,
+    3,
+    5
+  ],
+  "rule": "All unresolved tasks. 2 discarded warm pairs then 18 pairs of 5-run medians, same A/A and margin. Exploratory only."
+}

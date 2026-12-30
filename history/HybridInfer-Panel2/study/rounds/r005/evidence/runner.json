@@ -1,0 +1,17 @@
+{
+  "receipt_sha256": "5d0aba43224998da5c67f1af33e76077464289d2a7f695eca7b56024284d3ff6",
+  "outcomes": {
+    "A": {
+      "status": "incorrect",
+      "reason": "Traceback (most recent call last):\n  File \"D:\\code\\codexWork\\RSI-test\\HybridInfer-Panel2\\run.py\", line 29, in run\n    detail=check(api[k])\n  File \"D:\\code\\codexWork\\RSI-test\\HybridInfer-Panel2\\test_prefill.py\", line 48, in check\n    perform(e,fn,case,True)\n  File \"D:\\code\\codexWork\\RSI-test\\HybridInfer-Panel2\\test_prefill.py\", line 39, in perform\n    assert engine.stats()[\"sampled_tokens\"]==(8*1024 if full else 8)\nAssertionError\n"
+    },
+    "B": {
+      "status": "incorrect",
+      "reason": "Traceback (most recent call last):\n  File \"D:\\code\\codexWork\\RSI-test\\HybridInfer-Panel2\\run.py\", line 29, in run\n    detail=check(api[k])\n  File \"D:\\code\\codexWork\\RSI-test\\HybridInfer-Panel2\\test_prefill.py\", line 48, in check\n    perform(e,fn,case,True)\n  File \"D:\\code\\codexWork\\RSI-test\\HybridInfer-Panel2\\test_prefill.py\", line 39, in perform\n    assert engine.stats()[\"sampled_tokens\"]==(8*1024 if full else 8)\nAssertionError\n"
+    }
+  },
+  "samples": [],
+  "sources": {
+    "source-log.json": "f5ac98885ecc29602921639612297464b5a5e6ffa816a10f634102d518414854"
+  }
+}

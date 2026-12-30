@@ -1,0 +1,13 @@
+{
+  "task": {
+    "cache.py": "8d8bba86701eff926a49f67ce7e69c9fc93df197b17b665a989758fdb612f5d6",
+    "engine.py": "b96969293f18a42e4920ac840b02e9553128984c060c697f4515d8089f20fd8c",
+    "objective.json": "b5e52e8c3dc90532809cf85fc9655964660c6824db12bed6950bb48c0fe5927e",
+    "task.md": "4acc7b03a6ba6fee75465bf3320985a099e1b0f04f3728a6e7ad135046f782d3"
+  },
+  "hidden": "cap0/1/127，bool 拒绝无副作用，1和字符串1，同一物理页跨名持有，命中后淘汰，撤销后复用，前缀分叉远近，验证身份/引用/无双释放。性能固定容量128，1500操作，1500前另预填128条，含逐租户撤销。",
+  "c1": "相同内容异租户且注销或类型碰撞后的不可见性，有针对性验证",
+  "c2": "移动分叉点或最近使用位置以证明方案边界，明确淘汰后仍持有页面的生命期",
+  "plan": "20ef0ba23ab9fdc376ef37d9bf09d6d2336491d344a8e227f2c300ee1df273fe",
+  "adaptor": "run.py CPU tenant inputs held out, fresh per invocation"
+}

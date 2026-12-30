@@ -1,0 +1,20 @@
+{
+  "metric": "restart_ms",
+  "unit": "毫秒/次",
+  "direction": "min",
+  "scope": "cpu",
+  "family": "restart",
+  "control": "isolated",
+  "contract": "HybridInfer 49f7d157 CPU 单线程 连续推理的代际切换与故障回退，按任务合同验证后计时。",
+  "min_pairs": 18,
+  "margin": 0.05,
+  "model": "same-default-fresh",
+  "budget": "相同软预算 6次工具 3分钟 1100中文字符",
+  "policy": {},
+  "allow": [
+    "scheduler.py",
+    "snapshot.py",
+    "cache.py",
+    "engine.py"
+  ]
+}

@@ -90,5 +90,16 @@
     "label": "benchrsi-panel1",
     "location": "packages/HybridInfer-Panel-Skills.zip",
     "edited_reports": []
+  },
+  {
+    "original": "HybridInfer-Panel2.zip",
+    "sha256": "23b8c03ab3451237e36193f52eb763d6af738504a4f1b9ba51c3c6f411ce56b8",
+    "count": 948,
+    "label": "benchrsi-panel2",
+    "location": "history",
+    "edited_reports": [
+      "HybridInfer-Panel2/report/index.html",
+      "HybridInfer-Panel2/report/REPORT.md"
+    ]
   }
 ]

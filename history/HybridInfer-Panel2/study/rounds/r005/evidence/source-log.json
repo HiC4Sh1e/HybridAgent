@@ -1,0 +1,60 @@
+{
+  "started": 1798593083.4146552,
+  "version": [
+    "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "2.6.0+cpu"
+  ],
+  "cfg": {
+    "metric": "mean_ttft_ms",
+    "unit": "毫秒/请求",
+    "direction": "min",
+    "scope": "cpu",
+    "family": "prefill",
+    "control": "isolated",
+    "contract": "HybridInfer 49f7d157 CPU 单线程 混合长短请求的首字调度与尾部约束，按任务合同验证后计时。",
+    "min_pairs": 18,
+    "margin": 0.05,
+    "model": "same-default-fresh",
+    "budget": "相同软预算 6次工具 3分钟 1100中文字符",
+    "policy": {},
+    "allow": [
+      "local.py",
+      "engine.py",
+      "scheduler.py",
+      "cache.py"
+    ]
+  },
+  "observations": [],
+  "outcomes": {
+    "A": {
+      "status": "incorrect",
+      "reason": "Traceback (most recent call last):\n  File \"D:\\code\\codexWork\\RSI-test\\HybridInfer-Panel2\\run.py\", line 29, in run\n    detail=check(api[k])\n  File \"D:\\code\\codexWork\\RSI-test\\HybridInfer-Panel2\\test_prefill.py\", line 48, in check\n    perform(e,fn,case,True)\n  File \"D:\\code\\codexWork\\RSI-test\\HybridInfer-Panel2\\test_prefill.py\", line 39, in perform\n    assert engine.stats()[\"sampled_tokens\"]==(8*1024 if full else 8)\nAssertionError\n"
+    },
+    "B": {
+      "status": "incorrect",
+      "reason": "Traceback (most recent call last):\n  File \"D:\\code\\codexWork\\RSI-test\\HybridInfer-Panel2\\run.py\", line 29, in run\n    detail=check(api[k])\n  File \"D:\\code\\codexWork\\RSI-test\\HybridInfer-Panel2\\test_prefill.py\", line 48, in check\n    perform(e,fn,case,True)\n  File \"D:\\code\\codexWork\\RSI-test\\HybridInfer-Panel2\\test_prefill.py\", line 39, in perform\n    assert engine.stats()[\"sampled_tokens\"]==(8*1024 if full else 8)\nAssertionError\n"
+    }
+  },
+  "contract": {
+    "task": {
+      "cache.py": "8d8bba86701eff926a49f67ce7e69c9fc93df197b17b665a989758fdb612f5d6",
+      "engine.py": "b96969293f18a42e4920ac840b02e9553128984c060c697f4515d8089f20fd8c",
+      "local.py": "0ea8606dc00eeba1beb54479b7e05f361d1126b4167d88e06beac1116e2eabd7",
+      "objective.json": "f279fc4302e76f562f7e21847666b26bff827a1402fcb5b74d9a864cfe8acbaf",
+      "scheduler.py": "d795eb7a9433233a90a671463bc089cfd5f5480f6db28263039e982117d81738",
+      "task.md": "cc79f55b90bbc5a8d8db3ea4b55095dfc891eb7ccd5862149466eb788a1e5518"
+    },
+    "hidden": "全命中、重复长度、原序前两项均为最长、锚点只消费一次，顺序映射与完整1024输出对照，16K预热和65536正式前缀均按65536约定，固定种子18个排列。",
+    "c1": "头两条恰为最长时仍可证明满足次序约束，且有具体反例",
+    "c2": "按整块、尾部或32位对齐推导，给出负载或形状变化反转检验",
+    "plan": "20ef0ba23ab9fdc376ef37d9bf09d6d2336491d344a8e227f2c300ee1df273fe",
+    "adaptor": "run.py CPU prefill inputs held out, fresh per invocation"
+  },
+  "scripts": {
+    "run.py": "8056bdd7ade077d199c5b042e7b582914189f685136e0e6ca0d77130cc06f8ac",
+    "test_prefill.py": "3c10c7c609bacf4d81e7a59c36f955dee2ce31bb0e36e5b66e4219bd33839873",
+    "prepare.py": "d23abad4dcee986e0e1f77c7701cdcbb38ad86790d020b846f2450653895e8b6"
+  },
+  "archive": "9fae4873115afcce59c9bd1e6acd49603a2e2a20844d81159e66075381d895e7",
+  "finished": 1798593087.0511475
+}

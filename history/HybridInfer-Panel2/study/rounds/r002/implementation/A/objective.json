@@ -1,0 +1,18 @@
+{
+  "metric": "queue_us",
+  "unit": "微秒/操作",
+  "direction": "min",
+  "scope": "cpu",
+  "family": "queue",
+  "control": "isolated",
+  "contract": "HybridInfer 49f7d157 CPU 单线程 网关撤销、重投与持续补位，按任务合同验证后计时。",
+  "min_pairs": 18,
+  "margin": 0.05,
+  "model": "same-default-fresh",
+  "budget": "相同软预算 6次工具 3分钟 1100中文字符",
+  "policy": {},
+  "allow": [
+    "scheduler.py",
+    "engine.py"
+  ]
+}

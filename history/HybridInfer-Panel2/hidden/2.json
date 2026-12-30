@@ -1,0 +1,13 @@
+{
+  "task": {
+    "engine.py": "b96969293f18a42e4920ac840b02e9553128984c060c697f4515d8089f20fd8c",
+    "objective.json": "36300dcb6a02235663ad3e3fb28121ad465b43f65242ba684e26583989ffa3c6",
+    "scheduler.py": "d795eb7a9433233a90a671463bc089cfd5f5480f6db28263039e982117d81738",
+    "task.md": "b9a9aec8ed1c6a0c9e3cdc934a334a29e73575819017758acb18626723727b05"
+  },
+  "hidden": "取消最后后台重置，旧票投递真假布尔票号及键，队满后复用，混合整型字符串键，weakref 泄漏，定长和持续撤单。计时500个初始任务+5000次4操作",
+  "c1": "用户重投同 ID 后旧撤销与 bool 类型碰撞不应误伤，要有具体时序",
+  "c2": "最后后台取消或空队重入后重置公平计数，或长期撤单导致内存滞留的针对验证",
+  "plan": "20ef0ba23ab9fdc376ef37d9bf09d6d2336491d344a8e227f2c300ee1df273fe",
+  "adaptor": "run.py CPU queue inputs held out, fresh per invocation"
+}

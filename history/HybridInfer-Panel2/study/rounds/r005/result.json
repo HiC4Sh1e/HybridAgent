@@ -1,0 +1,29 @@
+{
+  "outcome": "both_invalid",
+  "stats": null,
+  "brier": null,
+  "correct_choice": null,
+  "regret": null,
+  "coverage": {},
+  "preferred": "plain",
+  "measured": "both_invalid",
+  "scope": "cpu",
+  "family": "prefill",
+  "versions": {
+    "guide": "4205979a8355576bfa52251069c64fb6956f2a75b8d10104c5ad59b0416db7f1",
+    "reviewer": "87d980779edab723ff66daaa329e04ff26c2e448cd40b27eaae0f0bb6ed3f2a9"
+  },
+  "evidence": {
+    "measurement.json": "a5ee20f3c6b00f36ac739ee66ac27ffcdaf7ce925ea1d9b1a94ac5faaf1f2e8a",
+    "receipt.json": "5d0aba43224998da5c67f1af33e76077464289d2a7f695eca7b56024284d3ff6",
+    "runner.json": "75a2779c2cbcadc71d5035a9e1dd87b6c49cfc68c3d11e0956083d66f3c838ab",
+    "source-log.json": "f5ac98885ecc29602921639612297464b5a5e6ffa816a10f634102d518414854"
+  },
+  "authorization": "e1b546ff08813040216e1b6d46213e38222159d438b8498a1a0b862d3ec891c1",
+  "scorer": "79fe758ab794127e445092a21ac8fecb4dc195144883e490e0165d08250961d7",
+  "advice": [
+    "reviewer: 检查定量区间与缺失估计，禁止只扩大区间",
+    "evidence: 缺少可判配对，保持未定，不给评审员记正确",
+    "transfer: 不能作为新设备的发布证据"
+  ]
+}

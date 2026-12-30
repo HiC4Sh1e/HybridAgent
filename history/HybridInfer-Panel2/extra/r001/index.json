@@ -1,0 +1,34 @@
+{
+  "T6eb24116": {
+    "ver": "old",
+    "inputs": {
+      "cache.py": "8d8bba86701eff926a49f67ce7e69c9fc93df197b17b665a989758fdb612f5d6",
+      "engine.py": "b96969293f18a42e4920ac840b02e9553128984c060c697f4515d8089f20fd8c",
+      "guide/agents/openai.yaml": "3df640f104f2e2346a85dacea6f7e9e13c8bbcd81629b3e772968e8e13bbf2ad",
+      "guide/references/protocol.md": "a22e29bf8379a7d4d0f315bb71d616eb681328600ceecc99068f7fcaa585459d",
+      "guide/references/questions.json": "31b9b311492aa04c841fa46775091c1538c5f98cc2545a11c2c81b1be40a4420",
+      "guide/scripts/bench.py": "534c43a4b595ae144a7589a39f524268fa36c1431d3c0458d258e6648a1e72db",
+      "guide/scripts/commit_log.py": "df9a7dccefe6c4a11f7faafad189457033a0ada34d2d16016ff51247bff1ee64",
+      "guide/SKILL.md": "a81707cd0360dbd6df620aa796f7d2bbb9e6afa6173e58df0efea9ae8d992300",
+      "instructions.md": "1c3f5c91d590eee8bfd881f85c327c7db205851f7f02fbf8b72ded933e7330f0",
+      "objective.json": "b5e52e8c3dc90532809cf85fc9655964660c6824db12bed6950bb48c0fe5927e",
+      "task.md": "4acc7b03a6ba6fee75465bf3320985a099e1b0f04f3728a6e7ad135046f782d3"
+    }
+  },
+  "T57f2e5a3": {
+    "ver": "method",
+    "inputs": {
+      "cache.py": "8d8bba86701eff926a49f67ce7e69c9fc93df197b17b665a989758fdb612f5d6",
+      "engine.py": "b96969293f18a42e4920ac840b02e9553128984c060c697f4515d8089f20fd8c",
+      "guide/agents/openai.yaml": "3df640f104f2e2346a85dacea6f7e9e13c8bbcd81629b3e772968e8e13bbf2ad",
+      "guide/references/protocol.md": "a22e29bf8379a7d4d0f315bb71d616eb681328600ceecc99068f7fcaa585459d",
+      "guide/references/questions.json": "31b9b311492aa04c841fa46775091c1538c5f98cc2545a11c2c81b1be40a4420",
+      "guide/scripts/bench.py": "534c43a4b595ae144a7589a39f524268fa36c1431d3c0458d258e6648a1e72db",
+      "guide/scripts/commit_log.py": "df9a7dccefe6c4a11f7faafad189457033a0ada34d2d16016ff51247bff1ee64",
+      "guide/SKILL.md": "f2666ad291b2a0ffbd6ef5fc7be0009cc7ab2f3078f1af931053debe451d907f",
+      "instructions.md": "1c3f5c91d590eee8bfd881f85c327c7db205851f7f02fbf8b72ded933e7330f0",
+      "objective.json": "b5e52e8c3dc90532809cf85fc9655964660c6824db12bed6950bb48c0fe5927e",
+      "task.md": "4acc7b03a6ba6fee75465bf3320985a099e1b0f04f3728a6e7ad135046f782d3"
+    }
+  }
+}

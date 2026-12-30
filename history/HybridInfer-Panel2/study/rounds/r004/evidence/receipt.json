@@ -1,0 +1,18 @@
+{
+  "authorization": "b51fc41bbc7cba45498e91e57a130f816af5bc2f6ae997d6f618058adbc81a6d",
+  "contract_hash": "3fe1e1e3857ceb97550f70e09863c01b9ba63cfb54ead992de78b40c0524610c",
+  "implementation": {
+    "A/candidate.py": "e7116bc1431178ecbfd8850bd2fa982dfe28ee4bae2fe8394a70ec8d52f0ed75",
+    "A/objective.json": "b7cde9234d05d86cfc857db7d1dacef55e1ed8a79d5edadc77944dae2e95dcbc",
+    "A/proposal.json": "847d833d809698e061fa69dca1fcd0718ad96d53b575507527ca0a0eda020ef9",
+    "A/scheduler.py": "d795eb7a9433233a90a671463bc089cfd5f5480f6db28263039e982117d81738",
+    "A/task.md": "d9e355c6b710c9aba8bfbd3113d5e69b358ddf63e0565985ed55f23be2857df0",
+    "A/timing.py": "ac7805ae84e85a081de70aaa168a93bf9afddeec5e5a61bf1d07128906927d9b",
+    "B/candidate.py": "1c54d10d5d966311d2dc9218bff9b26cfc4671bc5d6659e17d06e2ebf5736f6f",
+    "B/objective.json": "b7cde9234d05d86cfc857db7d1dacef55e1ed8a79d5edadc77944dae2e95dcbc",
+    "B/proposal.json": "20751086c037232d9680b983a63d577e6c6209b11c0735f765653307c26bd73a",
+    "B/scheduler.py": "d795eb7a9433233a90a671463bc089cfd5f5480f6db28263039e982117d81738",
+    "B/task.md": "d9e355c6b710c9aba8bfbd3113d5e69b358ddf63e0565985ed55f23be2857df0",
+    "B/timing.py": "ac7805ae84e85a081de70aaa168a93bf9afddeec5e5a61bf1d07128906927d9b"
+  }
+}

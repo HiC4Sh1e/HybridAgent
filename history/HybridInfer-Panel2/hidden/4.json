@@ -1,0 +1,13 @@
+{
+  "task": {
+    "objective.json": "b7cde9234d05d86cfc857db7d1dacef55e1ed8a79d5edadc77944dae2e95dcbc",
+    "scheduler.py": "d795eb7a9433233a90a671463bc089cfd5f5480f6db28263039e982117d81738",
+    "task.md": "d9e355c6b710c9aba8bfbd3113d5e69b358ddf63e0565985ed55f23be2857df0",
+    "timing.py": "ac7805ae84e85a081de70aaa168a93bf9afddeec5e5a61bf1d07128906927d9b"
+  },
+  "hidden": "同刻跨包及包内零，首包多枚，重放同序不同内容，错投后恢复，布尔冒充，n=100最近秩边界，超大整数时间戳和大包。",
+  "c1": "迟到重放和冲突/非法后再重试，检验计数或后续状态不变",
+  "c2": "明确测试极慢包跨分位边界或同刻跨包与包内零的共同作用",
+  "plan": "20ef0ba23ab9fdc376ef37d9bf09d6d2336491d344a8e227f2c300ee1df273fe",
+  "adaptor": "run.py CPU replay inputs held out, fresh per invocation"
+}

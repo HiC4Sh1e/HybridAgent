@@ -1,0 +1,18 @@
+{
+  "metric": "latency_ms",
+  "unit": "毫秒/流",
+  "direction": "min",
+  "scope": "cpu",
+  "family": "replay",
+  "control": "isolated",
+  "contract": "HybridInfer 49f7d157 CPU 单线程 断线重投下的在线交付质量与结算，按任务合同验证后计时。",
+  "min_pairs": 18,
+  "margin": 0.05,
+  "model": "same-default-fresh",
+  "budget": "相同软预算 6次工具 3分钟 1100中文字符",
+  "policy": {},
+  "allow": [
+    "timing.py",
+    "scheduler.py"
+  ]
+}

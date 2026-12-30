@@ -1,0 +1,10 @@
+{
+  "A": {
+    "generations": 6,
+    "events_per_generation": 3071
+  },
+  "B": {
+    "generations": 6,
+    "events_per_generation": 3071
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "task": {
+    "cache.py": "8d8bba86701eff926a49f67ce7e69c9fc93df197b17b665a989758fdb612f5d6",
+    "engine.py": "b96969293f18a42e4920ac840b02e9553128984c060c697f4515d8089f20fd8c",
+    "objective.json": "aa2a5e53f74eb8f6518b1b2605ebb672359685c30377e1f0ec4cb452be8d3a82",
+    "scheduler.py": "d795eb7a9433233a90a671463bc089cfd5f5480f6db28263039e982117d81738",
+    "snapshot.py": "e36984617adfa77b3ccd8a8fcd906b67faa12b8a02e85179b39bf64413a8deb3",
+    "task.md": "9891b0bc9aa4589b6f9143eeaf3e2ce56fd192ff539d5d90f2925a072675e78f"
+  },
+  "hidden": "同代重试、负数/bool、坏末页+合法重试、预算64.0/version 2.0、输入修改、部分预填推进、校验旧版兼容；每批10项，全部通过后逐代比对1024输出。",
+  "c1": "已部分预填时末页失败且保持旧代可继续，再交同一代合法包",
+  "c2": "不接受等值错误数值类型，同时兼顾原版可读的边界表示或提交后输入解耦",
+  "plan": "20ef0ba23ab9fdc376ef37d9bf09d6d2336491d344a8e227f2c300ee1df273fe",
+  "adaptor": "run.py CPU restart inputs held out, fresh per invocation"
+}

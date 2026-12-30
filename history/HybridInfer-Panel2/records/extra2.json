@@ -1,0 +1,12 @@
+{
+  "A": {
+    "operations": 20500,
+    "extra_bad_tickets": 5500,
+    "drained": 500
+  },
+  "B": {
+    "operations": 20500,
+    "extra_bad_tickets": 5500,
+    "drained": 500
+  }
+}

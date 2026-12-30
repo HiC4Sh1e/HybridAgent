@@ -1,0 +1,46 @@
+{
+  "outcome": "tie",
+  "stats": {
+    "winner": "tie",
+    "noise_screen": "tie",
+    "ci": [
+      -0.03100166342601905,
+      0.031577958287027065
+    ],
+    "margin": 0.13533803206335443,
+    "noise": 0.13533803206335443,
+    "values": {
+      "A": 7.8975,
+      "B": 7.81475
+    },
+    "n": 18
+  },
+  "brier": 1.1383999999999999,
+  "correct_choice": false,
+  "regret": 0.0,
+  "coverage": {
+    "A": true,
+    "B": true
+  },
+  "preferred": "guided",
+  "measured": "tie",
+  "scope": "cpu",
+  "family": "replay",
+  "versions": {
+    "guide": "4205979a8355576bfa52251069c64fb6956f2a75b8d10104c5ad59b0416db7f1",
+    "reviewer": "87d980779edab723ff66daaa329e04ff26c2e448cd40b27eaae0f0bb6ed3f2a9"
+  },
+  "evidence": {
+    "measurement.json": "968be68e97be208733b1d5ac75f3348b89b64c9dd4e4a5dbeeb15870f71e3991",
+    "receipt.json": "0c8c8f750b52618762f68387c1d7d856810e0239cc9e28d51c5aa772271bfd59",
+    "runner.json": "6b19207ce6a835ac3a6c50b74ec4d812d0474430e9d579515d6765b14c4beffc",
+    "source-log.json": "1e5b269e320c9c87062c3fb8412c9f098989a659fa0e70c3f4ac3866d5190f90"
+  },
+  "authorization": "b51fc41bbc7cba45498e91e57a130f816af5bc2f6ae997d6f618058adbc81a6d",
+  "scorer": "79fe758ab794127e445092a21ac8fecb4dc195144883e490e0165d08250961d7",
+  "advice": [
+    "expert: 接受已验证的接近结果，检查共同盲区，不为分出胜负改题",
+    "reviewer: 重算成本模型、风险或等价阈值，另用留出题复验",
+    "transfer: 不能作为新设备的发布证据"
+  ]
+}

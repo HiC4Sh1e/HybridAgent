@@ -1,0 +1,6 @@
+{
+  "lookups": 1200,
+  "full_checks": 2400,
+  "unique_per_length": true,
+  "short_hit": true
+}

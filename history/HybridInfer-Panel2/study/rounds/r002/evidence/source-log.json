@@ -1,0 +1,1045 @@
+{
+  "started": 1798592225.029646,
+  "version": [
+    "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "2.6.0+cpu"
+  ],
+  "cfg": {
+    "metric": "queue_us",
+    "unit": "微秒/操作",
+    "direction": "min",
+    "scope": "cpu",
+    "family": "queue",
+    "control": "isolated",
+    "contract": "HybridInfer 49f7d157 CPU 单线程 网关撤销、重投与持续补位，按任务合同验证后计时。",
+    "min_pairs": 18,
+    "margin": 0.05,
+    "model": "same-default-fresh",
+    "budget": "相同软预算 6次工具 3分钟 1100中文字符",
+    "policy": {},
+    "allow": [
+      "scheduler.py",
+      "engine.py"
+    ]
+  },
+  "observations": [
+    {
+      "id": "-1-A",
+      "label": "A",
+      "pair": "-1",
+      "workload": "aedf25db9b838e686566c79497b5959e34153ad1d638387dcfef033d2797bce8",
+      "value": 0.33712934061646505,
+      "who": "A",
+      "phase": "warm",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "-1-B",
+      "label": "B",
+      "pair": "-1",
+      "workload": "aedf25db9b838e686566c79497b5959e34153ad1d638387dcfef033d2797bce8",
+      "value": 0.3223761217323449,
+      "who": "B",
+      "phase": "warm",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "0-B",
+      "label": "B",
+      "pair": "0",
+      "workload": "fbc484c360262a04a5be32341b01281b92599bf1735ce90daf9723305fb86205",
+      "value": 0.31939133827545846,
+      "who": "B",
+      "phase": "warm",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "0-A",
+      "label": "A",
+      "pair": "0",
+      "workload": "fbc484c360262a04a5be32341b01281b92599bf1735ce90daf9723305fb86205",
+      "value": 0.35957374170893486,
+      "who": "A",
+      "phase": "warm",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "1-AA1",
+      "label": "AA1",
+      "pair": "1",
+      "workload": "0735c6d5127b0c5f45983c6aec6137b33fe7292f0d51e66e872785225803f9e6",
+      "value": 0.3607247366367538,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "1-A",
+      "label": "A",
+      "pair": "1",
+      "workload": "0735c6d5127b0c5f45983c6aec6137b33fe7292f0d51e66e872785225803f9e6",
+      "value": 0.34170893484198206,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "1-B",
+      "label": "B",
+      "pair": "1",
+      "workload": "0735c6d5127b0c5f45983c6aec6137b33fe7292f0d51e66e872785225803f9e6",
+      "value": 0.3431037846273898,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "1-AA2",
+      "label": "AA2",
+      "pair": "1",
+      "workload": "0735c6d5127b0c5f45983c6aec6137b33fe7292f0d51e66e872785225803f9e6",
+      "value": 0.31924014826375346,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "2-AA1",
+      "label": "AA1",
+      "pair": "2",
+      "workload": "52b33106ac6fbf5cacecfad9b4b6ea01413313e16e414e5c5b752af1d285f25b",
+      "value": 0.33695864221615296,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "2-B",
+      "label": "B",
+      "pair": "2",
+      "workload": "52b33106ac6fbf5cacecfad9b4b6ea01413313e16e414e5c5b752af1d285f25b",
+      "value": 0.32357101053452986,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "2-A",
+      "label": "A",
+      "pair": "2",
+      "workload": "52b33106ac6fbf5cacecfad9b4b6ea01413313e16e414e5c5b752af1d285f25b",
+      "value": 0.3354857588763168,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "2-AA2",
+      "label": "AA2",
+      "pair": "2",
+      "workload": "52b33106ac6fbf5cacecfad9b4b6ea01413313e16e414e5c5b752af1d285f25b",
+      "value": 0.32158115489660555,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "3-AA1",
+      "label": "AA1",
+      "pair": "3",
+      "workload": "c86b9a0241a4afb41357eb708d2537b39a2f75565364ceacd883cb16de886803",
+      "value": 0.3123244245025361,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "3-A",
+      "label": "A",
+      "pair": "3",
+      "workload": "c86b9a0241a4afb41357eb708d2537b39a2f75565364ceacd883cb16de886803",
+      "value": 0.3544966835739368,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "3-B",
+      "label": "B",
+      "pair": "3",
+      "workload": "c86b9a0241a4afb41357eb708d2537b39a2f75565364ceacd883cb16de886803",
+      "value": 0.32692645337495124,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "3-AA2",
+      "label": "AA2",
+      "pair": "3",
+      "workload": "c86b9a0241a4afb41357eb708d2537b39a2f75565364ceacd883cb16de886803",
+      "value": 0.3261461178306672,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "4-AA1",
+      "label": "AA1",
+      "pair": "4",
+      "workload": "818d8acea58c9f113c316470d5c20ea5dec529f6fd4aa89fcfdc9688a6b4153d",
+      "value": 0.3135046820132657,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "4-B",
+      "label": "B",
+      "pair": "4",
+      "workload": "818d8acea58c9f113c316470d5c20ea5dec529f6fd4aa89fcfdc9688a6b4153d",
+      "value": 0.33899239172844325,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "4-A",
+      "label": "A",
+      "pair": "4",
+      "workload": "818d8acea58c9f113c316470d5c20ea5dec529f6fd4aa89fcfdc9688a6b4153d",
+      "value": 0.3303014046039797,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "4-AA2",
+      "label": "AA2",
+      "pair": "4",
+      "workload": "818d8acea58c9f113c316470d5c20ea5dec529f6fd4aa89fcfdc9688a6b4153d",
+      "value": 0.31495805696449475,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "5-AA1",
+      "label": "AA1",
+      "pair": "5",
+      "workload": "771f516a3347fe7d97ef78f690e9f446d35ecf73455d53264c578b1b8d0bdd51",
+      "value": 0.3555598907530238,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "5-A",
+      "label": "A",
+      "pair": "5",
+      "workload": "771f516a3347fe7d97ef78f690e9f446d35ecf73455d53264c578b1b8d0bdd51",
+      "value": 0.35294088958252046,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "5-B",
+      "label": "B",
+      "pair": "5",
+      "workload": "771f516a3347fe7d97ef78f690e9f446d35ecf73455d53264c578b1b8d0bdd51",
+      "value": 0.3155969566913773,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "5-AA2",
+      "label": "AA2",
+      "pair": "5",
+      "workload": "771f516a3347fe7d97ef78f690e9f446d35ecf73455d53264c578b1b8d0bdd51",
+      "value": 0.3326326570425283,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "6-AA1",
+      "label": "AA1",
+      "pair": "6",
+      "workload": "2238fcff482d20ab9ca2c6c095d07801b94e3d9007a4855d7a54cdc06a6fbcf3",
+      "value": 0.3476102223956301,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "6-B",
+      "label": "B",
+      "pair": "6",
+      "workload": "2238fcff482d20ab9ca2c6c095d07801b94e3d9007a4855d7a54cdc06a6fbcf3",
+      "value": 0.3149190401872805,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "6-A",
+      "label": "A",
+      "pair": "6",
+      "workload": "2238fcff482d20ab9ca2c6c095d07801b94e3d9007a4855d7a54cdc06a6fbcf3",
+      "value": 0.3318767069840031,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "6-AA2",
+      "label": "AA2",
+      "pair": "6",
+      "workload": "2238fcff482d20ab9ca2c6c095d07801b94e3d9007a4855d7a54cdc06a6fbcf3",
+      "value": 0.33007705813499805,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "7-AA1",
+      "label": "AA1",
+      "pair": "7",
+      "workload": "ea30a23b9c342314992e8aa3dbc698d5dacfac9d7553d3d73c0bafd29631881d",
+      "value": 0.31540187280530624,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "7-A",
+      "label": "A",
+      "pair": "7",
+      "workload": "ea30a23b9c342314992e8aa3dbc698d5dacfac9d7553d3d73c0bafd29631881d",
+      "value": 0.3414553257900897,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "7-B",
+      "label": "B",
+      "pair": "7",
+      "workload": "ea30a23b9c342314992e8aa3dbc698d5dacfac9d7553d3d73c0bafd29631881d",
+      "value": 0.31241221225126803,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "7-AA2",
+      "label": "AA2",
+      "pair": "7",
+      "workload": "ea30a23b9c342314992e8aa3dbc698d5dacfac9d7553d3d73c0bafd29631881d",
+      "value": 0.3295405774483028,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "8-AA1",
+      "label": "AA1",
+      "pair": "8",
+      "workload": "4c90f0573c6f8be327755fce217bc02472a21149f9acac541ba172e746926319",
+      "value": 0.3452643386656262,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "8-B",
+      "label": "B",
+      "pair": "8",
+      "workload": "4c90f0573c6f8be327755fce217bc02472a21149f9acac541ba172e746926319",
+      "value": 0.35888607101053455,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "8-A",
+      "label": "A",
+      "pair": "8",
+      "workload": "4c90f0573c6f8be327755fce217bc02472a21149f9acac541ba172e746926319",
+      "value": 0.34583983612953567,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "8-AA2",
+      "label": "AA2",
+      "pair": "8",
+      "workload": "4c90f0573c6f8be327755fce217bc02472a21149f9acac541ba172e746926319",
+      "value": 0.33777799453765117,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "9-AA1",
+      "label": "AA1",
+      "pair": "9",
+      "workload": "54c5adb439b7732197f4499faad43eedbb1daa875a44d8e71252696267f8c436",
+      "value": 0.36402165431135386,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "9-A",
+      "label": "A",
+      "pair": "9",
+      "workload": "54c5adb439b7732197f4499faad43eedbb1daa875a44d8e71252696267f8c436",
+      "value": 0.3522093250097542,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "9-B",
+      "label": "B",
+      "pair": "9",
+      "workload": "54c5adb439b7732197f4499faad43eedbb1daa875a44d8e71252696267f8c436",
+      "value": 0.3479711275848615,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "9-AA2",
+      "label": "AA2",
+      "pair": "9",
+      "workload": "54c5adb439b7732197f4499faad43eedbb1daa875a44d8e71252696267f8c436",
+      "value": 0.31810378462738975,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "10-AA1",
+      "label": "AA1",
+      "pair": "10",
+      "workload": "c28b5e666041a7eacc44e1a8c1ea2e3e499b8fe2e48e2f01b14ecc017d7cc9c3",
+      "value": 0.34329399141630906,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "10-B",
+      "label": "B",
+      "pair": "10",
+      "workload": "c28b5e666041a7eacc44e1a8c1ea2e3e499b8fe2e48e2f01b14ecc017d7cc9c3",
+      "value": 0.3081252438548576,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "10-A",
+      "label": "A",
+      "pair": "10",
+      "workload": "c28b5e666041a7eacc44e1a8c1ea2e3e499b8fe2e48e2f01b14ecc017d7cc9c3",
+      "value": 0.34178696839641043,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "10-AA2",
+      "label": "AA2",
+      "pair": "10",
+      "workload": "c28b5e666041a7eacc44e1a8c1ea2e3e499b8fe2e48e2f01b14ecc017d7cc9c3",
+      "value": 0.34133339836129534,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "11-AA1",
+      "label": "AA1",
+      "pair": "11",
+      "workload": "ad72b5901941bacd575e37be76ffab3a9cb846402b922defea243174edf52a11",
+      "value": 0.3065840811548966,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "11-A",
+      "label": "A",
+      "pair": "11",
+      "workload": "ad72b5901941bacd575e37be76ffab3a9cb846402b922defea243174edf52a11",
+      "value": 0.33703667577058133,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "11-B",
+      "label": "B",
+      "pair": "11",
+      "workload": "ad72b5901941bacd575e37be76ffab3a9cb846402b922defea243174edf52a11",
+      "value": 0.300346273897776,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "11-AA2",
+      "label": "AA2",
+      "pair": "11",
+      "workload": "ad72b5901941bacd575e37be76ffab3a9cb846402b922defea243174edf52a11",
+      "value": 0.32032286383144754,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "12-AA1",
+      "label": "AA1",
+      "pair": "12",
+      "workload": "8ea38c8c62850c266e82ef6f8318489fdc16a2146f6e2bffea8bbbf426c2893a",
+      "value": 0.32406359734685913,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "12-B",
+      "label": "B",
+      "pair": "12",
+      "workload": "8ea38c8c62850c266e82ef6f8318489fdc16a2146f6e2bffea8bbbf426c2893a",
+      "value": 0.3043650019508389,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "12-A",
+      "label": "A",
+      "pair": "12",
+      "workload": "8ea38c8c62850c266e82ef6f8318489fdc16a2146f6e2bffea8bbbf426c2893a",
+      "value": 0.33848029652750683,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "12-AA2",
+      "label": "AA2",
+      "pair": "12",
+      "workload": "8ea38c8c62850c266e82ef6f8318489fdc16a2146f6e2bffea8bbbf426c2893a",
+      "value": 0.3082813109637144,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "13-AA1",
+      "label": "AA1",
+      "pair": "13",
+      "workload": "c9a789aa84d17663778f7dd955cb36b1457ae5aa452c658fdff53d0979a60021",
+      "value": 0.33139387436597734,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "13-A",
+      "label": "A",
+      "pair": "13",
+      "workload": "c9a789aa84d17663778f7dd955cb36b1457ae5aa452c658fdff53d0979a60021",
+      "value": 0.33809012875536476,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "13-B",
+      "label": "B",
+      "pair": "13",
+      "workload": "c9a789aa84d17663778f7dd955cb36b1457ae5aa452c658fdff53d0979a60021",
+      "value": 0.33098907530238,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "13-AA2",
+      "label": "AA2",
+      "pair": "13",
+      "workload": "c9a789aa84d17663778f7dd955cb36b1457ae5aa452c658fdff53d0979a60021",
+      "value": 0.3343006242684354,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "14-AA1",
+      "label": "AA1",
+      "pair": "14",
+      "workload": "b270fb41b7a0723f072efa71b89bc732ea9deaed905ec40e6b64f1157341bb43",
+      "value": 0.31611880608661724,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "14-B",
+      "label": "B",
+      "pair": "14",
+      "workload": "b270fb41b7a0723f072efa71b89bc732ea9deaed905ec40e6b64f1157341bb43",
+      "value": 0.3461909871244635,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "14-A",
+      "label": "A",
+      "pair": "14",
+      "workload": "b270fb41b7a0723f072efa71b89bc732ea9deaed905ec40e6b64f1157341bb43",
+      "value": 0.32344908310573545,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "14-AA2",
+      "label": "AA2",
+      "pair": "14",
+      "workload": "b270fb41b7a0723f072efa71b89bc732ea9deaed905ec40e6b64f1157341bb43",
+      "value": 0.33206691377292236,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "15-AA1",
+      "label": "AA1",
+      "pair": "15",
+      "workload": "a6e38708783899b3ed7579d3fa11ebe5c857f8110dddb868f60320c56e58595a",
+      "value": 0.30823741708934843,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "15-A",
+      "label": "A",
+      "pair": "15",
+      "workload": "a6e38708783899b3ed7579d3fa11ebe5c857f8110dddb868f60320c56e58595a",
+      "value": 0.3341884510339446,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "15-B",
+      "label": "B",
+      "pair": "15",
+      "workload": "a6e38708783899b3ed7579d3fa11ebe5c857f8110dddb868f60320c56e58595a",
+      "value": 0.30590128755364804,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "15-AA2",
+      "label": "AA2",
+      "pair": "15",
+      "workload": "a6e38708783899b3ed7579d3fa11ebe5c857f8110dddb868f60320c56e58595a",
+      "value": 0.3126463129145533,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "16-AA1",
+      "label": "AA1",
+      "pair": "16",
+      "workload": "13b69bec489db2067b699b949e59068d0be0ac0aae2f57457f40bf26d16da6b4",
+      "value": 0.3383095981271947,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "16-B",
+      "label": "B",
+      "pair": "16",
+      "workload": "13b69bec489db2067b699b949e59068d0be0ac0aae2f57457f40bf26d16da6b4",
+      "value": 0.31908408115489656,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "16-A",
+      "label": "A",
+      "pair": "16",
+      "workload": "13b69bec489db2067b699b949e59068d0be0ac0aae2f57457f40bf26d16da6b4",
+      "value": 0.34095786188060867,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "16-AA2",
+      "label": "AA2",
+      "pair": "16",
+      "workload": "13b69bec489db2067b699b949e59068d0be0ac0aae2f57457f40bf26d16da6b4",
+      "value": 0.3133291065158018,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "17-AA1",
+      "label": "AA1",
+      "pair": "17",
+      "workload": "de1cf8650eae23b5d3e9aab294b1f42ea4a3e38fe4d75a740756c411a9b3b9c0",
+      "value": 0.3574522044479126,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "17-A",
+      "label": "A",
+      "pair": "17",
+      "workload": "de1cf8650eae23b5d3e9aab294b1f42ea4a3e38fe4d75a740756c411a9b3b9c0",
+      "value": 0.3248536870854467,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "17-B",
+      "label": "B",
+      "pair": "17",
+      "workload": "de1cf8650eae23b5d3e9aab294b1f42ea4a3e38fe4d75a740756c411a9b3b9c0",
+      "value": 0.33311061256340224,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "17-AA2",
+      "label": "AA2",
+      "pair": "17",
+      "workload": "de1cf8650eae23b5d3e9aab294b1f42ea4a3e38fe4d75a740756c411a9b3b9c0",
+      "value": 0.3255901287553648,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "18-AA1",
+      "label": "AA1",
+      "pair": "18",
+      "workload": "0751d79b65dfb4af66137d7ec045bfc8388e8c77b2c7375f668075a63602fa0b",
+      "value": 0.33161334373780726,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "18-B",
+      "label": "B",
+      "pair": "18",
+      "workload": "0751d79b65dfb4af66137d7ec045bfc8388e8c77b2c7375f668075a63602fa0b",
+      "value": 0.3479126024190402,
+      "who": "B",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "18-A",
+      "label": "A",
+      "pair": "18",
+      "workload": "0751d79b65dfb4af66137d7ec045bfc8388e8c77b2c7375f668075a63602fa0b",
+      "value": 0.32808232539992194,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    },
+    {
+      "id": "18-AA2",
+      "label": "AA2",
+      "pair": "18",
+      "workload": "0751d79b65dfb4af66137d7ec045bfc8388e8c77b2c7375f668075a63602fa0b",
+      "value": 0.3471322668747562,
+      "who": "A",
+      "phase": "formal",
+      "detail": {
+        "operations": 20504,
+        "checksum": 1635778
+      }
+    }
+  ],
+  "outcomes": {
+    "A": {
+      "status": "ok",
+      "reason": "{\"events\": 14000, \"unique\": 7032, \"payload\": \"weakref released\", \"fairness\": \"3 + cancel + 3 + 1\"}"
+    },
+    "B": {
+      "status": "ok",
+      "reason": "{\"events\": 14000, \"unique\": 7032, \"payload\": \"weakref released\", \"fairness\": \"3 + cancel + 3 + 1\"}"
+    }
+  },
+  "contract": {
+    "task": {
+      "engine.py": "b96969293f18a42e4920ac840b02e9553128984c060c697f4515d8089f20fd8c",
+      "objective.json": "36300dcb6a02235663ad3e3fb28121ad465b43f65242ba684e26583989ffa3c6",
+      "scheduler.py": "d795eb7a9433233a90a671463bc089cfd5f5480f6db28263039e982117d81738",
+      "task.md": "b9a9aec8ed1c6a0c9e3cdc934a334a29e73575819017758acb18626723727b05"
+    },
+    "hidden": "取消最后后台重置，旧票投递真假布尔票号及键，队满后复用，混合整型字符串键，weakref 泄漏，定长和持续撤单。计时500个初始任务+5000次4操作",
+    "c1": "用户重投同 ID 后旧撤销与 bool 类型碰撞不应误伤，要有具体时序",
+    "c2": "最后后台取消或空队重入后重置公平计数，或长期撤单导致内存滞留的针对验证",
+    "plan": "20ef0ba23ab9fdc376ef37d9bf09d6d2336491d344a8e227f2c300ee1df273fe",
+    "adaptor": "run.py CPU queue inputs held out, fresh per invocation"
+  },
+  "scripts": {
+    "run.py": "8056bdd7ade077d199c5b042e7b582914189f685136e0e6ca0d77130cc06f8ac",
+    "test_queue.py": "527004c40e96b76c8af6908966ab7863b64d748e3fb3353a0c76b77b36f7ec6a",
+    "prepare.py": "d23abad4dcee986e0e1f77c7701cdcbb38ad86790d020b846f2450653895e8b6"
+  },
+  "archive": "9fae4873115afcce59c9bd1e6acd49603a2e2a20844d81159e66075381d895e7",
+  "finished": 1798592225.697625
+}

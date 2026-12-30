@@ -1,0 +1,91 @@
+{
+  "mapping": {
+    "X01": {
+      "k": "r003",
+      "role": "old",
+      "path": "extra/r003/Tc16d114f/proposal.json",
+      "hash": "b03e07aa1226970ff332620f7dff205c5663765c2e9b280776602de7969e9b7b"
+    },
+    "X02": {
+      "k": "r002",
+      "role": "method",
+      "path": "extra/r002/T1f2c9b54/proposal.json",
+      "hash": "053cb3f96d234420b45bb3bbe37e8c770b0190d2953ae306a81bff739c5e2622"
+    },
+    "X03": {
+      "k": "r003",
+      "role": "guided",
+      "path": "study/rounds/r003/review/A.json",
+      "hash": "8f354d8be0cdda90c7a7dd863b3521f378be35c42ce40468b601626a6170c2d9"
+    },
+    "X04": {
+      "k": "r002",
+      "role": "guided",
+      "path": "study/rounds/r002/review/A.json",
+      "hash": "9e1eb1695326fc8627f5f9973d32c0bb12407a119fe53f6c11935cfb5e393aa2"
+    },
+    "X05": {
+      "k": "r001",
+      "role": "plain",
+      "path": "study/rounds/r001/review/B.json",
+      "hash": "bc3288605e49b1b68fb61bfc334c194053d797d46379feb310486af1b035fc9a"
+    },
+    "X06": {
+      "k": "r003",
+      "role": "plain",
+      "path": "study/rounds/r003/review/B.json",
+      "hash": "3517862ab9319f391da7ac19abaf9ba2529c6f62cc22c686f40679ec43d3fa8b"
+    },
+    "X07": {
+      "k": "r001",
+      "role": "old",
+      "path": "extra/r001/T6eb24116/proposal.json",
+      "hash": "f474cc682ecdcda4283bcc2f43b1588fa4f8b5e537166bf644a9ad27bddc933e"
+    },
+    "X08": {
+      "k": "r003",
+      "role": "method",
+      "path": "extra/r003/T3b6b3299/proposal.json",
+      "hash": "761ab11363cac86f7ae9329c48127b1c75e0add762b77a2e4c142b01b125f944"
+    },
+    "X09": {
+      "k": "r001",
+      "role": "guided",
+      "path": "study/rounds/r001/review/A.json",
+      "hash": "577ff3fbe0075440cd371edc91e4eb3f769e10fc3ebbe6623de6c5dffbc3abe1"
+    },
+    "X10": {
+      "k": "r002",
+      "role": "plain",
+      "path": "study/rounds/r002/review/B.json",
+      "hash": "faa5069267d46c5ee89251beb340f2c48d57d0d667234e61dae4e7d0edea8a10"
+    },
+    "X11": {
+      "k": "r001",
+      "role": "method",
+      "path": "extra/r001/T57f2e5a3/proposal.json",
+      "hash": "782f8485919f99941898c6048f426fb2013a2062707be3c35f278ef4aaa223d1"
+    },
+    "X12": {
+      "k": "r002",
+      "role": "old",
+      "path": "extra/r002/T07686215/proposal.json",
+      "hash": "55787cb824be1df8296022c2beb61d54da824ac3fff78efd02358f379a769d44"
+    }
+  },
+  "tree": {
+    "read.md": "182dd250b1526b4b96143ec6f7938d840c81d309275a2f175d73789af8f2eda1",
+    "X01.json": "c774b309a57785f46d6dea291b4b601382c8c180b5667df60d330fe175bc7952",
+    "X02.json": "e3cccc50fa2d3b2f6d7c1b085b8376f478ba578265478c9944484ad4c62e84e6",
+    "X03.json": "ca19d9e26403705d9e069c2e850f3cf7d59ca383b0e763221e8d125ba41c5eb4",
+    "X04.json": "e79a5bf2680f977670b05ab389b568dfc6b1a24e7bb494a1a19381df198deacf",
+    "X05.json": "76396df85ef9527641e94c648e5e09079b9f7483d4807f981e0ae2b7c5c79e5a",
+    "X06.json": "ff2d3739e2aa399af1e1dbf337643cf08c4cc223601820720c7dfbf15ba5ac39",
+    "X07.json": "88adc3f45e8985947e2de65d59ebfc70d3384ecfeace63750408e235aecf75a6",
+    "X08.json": "deaa689a34da1bbca667f319b49b241c09f6c19ff7f806ca70014893770394e1",
+    "X09.json": "d734be20c483b2857416db67f05a4440e39b836b11967013958657845566a195",
+    "X10.json": "3adbaf0ab5bb0a12c09357115cb812a3022619bcf9053191135dc0f936746e5c",
+    "X11.json": "bfd20b75aaf0e81e0eb2ff19c94c072f659f97ffac171388bce0a880ddd4770a",
+    "X12.json": "2711a7db28629e71a0d8dc2507b40b13667642f6942b4583b19ead6d95b66227"
+  }
+}
