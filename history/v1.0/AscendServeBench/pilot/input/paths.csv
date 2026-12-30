@@ -1,0 +1,17 @@
+pair,path,plan,stream_policy,tokens,rounds,span_ms,quality
+1,device,k0,none,1024,341,604,unchecked
+1,loop,k0,prompt,1024,341,635,pass
+1,service,k0,prompt,1024,341,642,pass
+1,batched,k0,defer_8,1024,341,638,pass
+2,device,k0,none,1024,341,608,unchecked
+2,loop,k0,prompt,1024,341,640,pass
+2,service,k0,prompt,1024,341,648,pass
+2,batched,k0,defer_8,1024,341,643,pass
+3,device,k0,none,1024,341,607,unchecked
+3,loop,k0,prompt,1024,341,636,pass
+3,service,k0,prompt,1024,341,655,pass
+3,batched,k0,defer_8,1024,341,640,pass
+4,device,k0,none,1024,341,610,unchecked
+4,loop,k0,prompt,1024,341,639,pass
+4,service,k0,prompt,1024,341,647,pass
+4,batched,k0,defer_8,1024,341,642,pass

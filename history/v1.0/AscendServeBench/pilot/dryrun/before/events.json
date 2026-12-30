@@ -1,0 +1,1331 @@
+{
+  "python": "3.10.11",
+  "source_sha256": "b46590ff524dde2cf0af5ce892b36f6ea671e8d65ab96dea2016944362576d97",
+  "cases": 6,
+  "failures": 6,
+  "tests": [
+    {
+      "old": [
+        "U1",
+        "K1"
+      ],
+      "new": [
+        "U2",
+        "K2"
+      ],
+      "order": [
+        "OLD",
+        "NEW"
+      ],
+      "ok": false,
+      "events": [
+        {
+          "step": "start OLD",
+          "out": [],
+          "slots": {
+            "0": [
+              "U1",
+              "K1"
+            ]
+          },
+          "expected_out": [],
+          "expected_slots": {
+            "0": [
+              "U1",
+              "K1"
+            ]
+          },
+          "ok": true
+        },
+        {
+          "step": "cancel OLD",
+          "out": [],
+          "slots": {},
+          "expected_out": [],
+          "expected_slots": {},
+          "ok": true
+        },
+        {
+          "step": "start NEW",
+          "out": [],
+          "slots": {
+            "0": [
+              "U2",
+              "K2"
+            ]
+          },
+          "expected_out": [],
+          "expected_slots": {
+            "0": [
+              "U2",
+              "K2"
+            ]
+          },
+          "ok": true
+        },
+        {
+          "step": "finish OLD",
+          "out": [
+            [
+              "U2",
+              "K2",
+              "OLD"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [],
+          "expected_slots": {
+            "0": [
+              "U2",
+              "K2"
+            ]
+          },
+          "ok": false
+        },
+        {
+          "step": "finish NEW",
+          "out": [
+            [
+              "U2",
+              "K2",
+              "OLD"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U2",
+              "K2",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {},
+          "ok": false
+        },
+        {
+          "step": "start THIRD",
+          "out": [
+            [
+              "U2",
+              "K2",
+              "OLD"
+            ]
+          ],
+          "slots": {
+            "0": [
+              "U3",
+              "K3"
+            ]
+          },
+          "expected_out": [
+            [
+              "U2",
+              "K2",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {
+            "0": [
+              "U3",
+              "K3"
+            ]
+          },
+          "ok": false
+        },
+        {
+          "step": "duplicate OLD",
+          "out": [
+            [
+              "U2",
+              "K2",
+              "OLD"
+            ],
+            [
+              "U3",
+              "K3",
+              "OLD"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U2",
+              "K2",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {
+            "0": [
+              "U3",
+              "K3"
+            ]
+          },
+          "ok": false
+        },
+        {
+          "step": "duplicate NEW",
+          "out": [
+            [
+              "U2",
+              "K2",
+              "OLD"
+            ],
+            [
+              "U3",
+              "K3",
+              "OLD"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U2",
+              "K2",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {
+            "0": [
+              "U3",
+              "K3"
+            ]
+          },
+          "ok": false
+        },
+        {
+          "step": "finish THIRD",
+          "out": [
+            [
+              "U2",
+              "K2",
+              "OLD"
+            ],
+            [
+              "U3",
+              "K3",
+              "OLD"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U2",
+              "K2",
+              "NEW"
+            ],
+            [
+              "U3",
+              "K3",
+              "THIRD"
+            ]
+          ],
+          "expected_slots": {},
+          "ok": false
+        }
+      ]
+    },
+    {
+      "old": [
+        "U1",
+        "K1"
+      ],
+      "new": [
+        "U2",
+        "K2"
+      ],
+      "order": [
+        "NEW",
+        "OLD"
+      ],
+      "ok": false,
+      "events": [
+        {
+          "step": "start OLD",
+          "out": [],
+          "slots": {
+            "0": [
+              "U1",
+              "K1"
+            ]
+          },
+          "expected_out": [],
+          "expected_slots": {
+            "0": [
+              "U1",
+              "K1"
+            ]
+          },
+          "ok": true
+        },
+        {
+          "step": "cancel OLD",
+          "out": [],
+          "slots": {},
+          "expected_out": [],
+          "expected_slots": {},
+          "ok": true
+        },
+        {
+          "step": "start NEW",
+          "out": [],
+          "slots": {
+            "0": [
+              "U2",
+              "K2"
+            ]
+          },
+          "expected_out": [],
+          "expected_slots": {
+            "0": [
+              "U2",
+              "K2"
+            ]
+          },
+          "ok": true
+        },
+        {
+          "step": "finish NEW",
+          "out": [
+            [
+              "U2",
+              "K2",
+              "NEW"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U2",
+              "K2",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {},
+          "ok": true
+        },
+        {
+          "step": "finish OLD",
+          "out": [
+            [
+              "U2",
+              "K2",
+              "NEW"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U2",
+              "K2",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {},
+          "ok": true
+        },
+        {
+          "step": "start THIRD",
+          "out": [
+            [
+              "U2",
+              "K2",
+              "NEW"
+            ]
+          ],
+          "slots": {
+            "0": [
+              "U3",
+              "K3"
+            ]
+          },
+          "expected_out": [
+            [
+              "U2",
+              "K2",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {
+            "0": [
+              "U3",
+              "K3"
+            ]
+          },
+          "ok": true
+        },
+        {
+          "step": "duplicate OLD",
+          "out": [
+            [
+              "U2",
+              "K2",
+              "NEW"
+            ],
+            [
+              "U3",
+              "K3",
+              "OLD"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U2",
+              "K2",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {
+            "0": [
+              "U3",
+              "K3"
+            ]
+          },
+          "ok": false
+        },
+        {
+          "step": "duplicate NEW",
+          "out": [
+            [
+              "U2",
+              "K2",
+              "NEW"
+            ],
+            [
+              "U3",
+              "K3",
+              "OLD"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U2",
+              "K2",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {
+            "0": [
+              "U3",
+              "K3"
+            ]
+          },
+          "ok": false
+        },
+        {
+          "step": "finish THIRD",
+          "out": [
+            [
+              "U2",
+              "K2",
+              "NEW"
+            ],
+            [
+              "U3",
+              "K3",
+              "OLD"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U2",
+              "K2",
+              "NEW"
+            ],
+            [
+              "U3",
+              "K3",
+              "THIRD"
+            ]
+          ],
+          "expected_slots": {},
+          "ok": false
+        }
+      ]
+    },
+    {
+      "old": [
+        "U1",
+        "K1"
+      ],
+      "new": [
+        "U2",
+        "K1"
+      ],
+      "order": [
+        "OLD",
+        "NEW"
+      ],
+      "ok": false,
+      "events": [
+        {
+          "step": "start OLD",
+          "out": [],
+          "slots": {
+            "0": [
+              "U1",
+              "K1"
+            ]
+          },
+          "expected_out": [],
+          "expected_slots": {
+            "0": [
+              "U1",
+              "K1"
+            ]
+          },
+          "ok": true
+        },
+        {
+          "step": "cancel OLD",
+          "out": [],
+          "slots": {},
+          "expected_out": [],
+          "expected_slots": {},
+          "ok": true
+        },
+        {
+          "step": "start NEW",
+          "out": [],
+          "slots": {
+            "0": [
+              "U2",
+              "K1"
+            ]
+          },
+          "expected_out": [],
+          "expected_slots": {
+            "0": [
+              "U2",
+              "K1"
+            ]
+          },
+          "ok": true
+        },
+        {
+          "step": "finish OLD",
+          "out": [
+            [
+              "U2",
+              "K1",
+              "OLD"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [],
+          "expected_slots": {
+            "0": [
+              "U2",
+              "K1"
+            ]
+          },
+          "ok": false
+        },
+        {
+          "step": "finish NEW",
+          "out": [
+            [
+              "U2",
+              "K1",
+              "OLD"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U2",
+              "K1",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {},
+          "ok": false
+        },
+        {
+          "step": "start THIRD",
+          "out": [
+            [
+              "U2",
+              "K1",
+              "OLD"
+            ]
+          ],
+          "slots": {
+            "0": [
+              "U3",
+              "K3"
+            ]
+          },
+          "expected_out": [
+            [
+              "U2",
+              "K1",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {
+            "0": [
+              "U3",
+              "K3"
+            ]
+          },
+          "ok": false
+        },
+        {
+          "step": "duplicate OLD",
+          "out": [
+            [
+              "U2",
+              "K1",
+              "OLD"
+            ],
+            [
+              "U3",
+              "K3",
+              "OLD"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U2",
+              "K1",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {
+            "0": [
+              "U3",
+              "K3"
+            ]
+          },
+          "ok": false
+        },
+        {
+          "step": "duplicate NEW",
+          "out": [
+            [
+              "U2",
+              "K1",
+              "OLD"
+            ],
+            [
+              "U3",
+              "K3",
+              "OLD"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U2",
+              "K1",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {
+            "0": [
+              "U3",
+              "K3"
+            ]
+          },
+          "ok": false
+        },
+        {
+          "step": "finish THIRD",
+          "out": [
+            [
+              "U2",
+              "K1",
+              "OLD"
+            ],
+            [
+              "U3",
+              "K3",
+              "OLD"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U2",
+              "K1",
+              "NEW"
+            ],
+            [
+              "U3",
+              "K3",
+              "THIRD"
+            ]
+          ],
+          "expected_slots": {},
+          "ok": false
+        }
+      ]
+    },
+    {
+      "old": [
+        "U1",
+        "K1"
+      ],
+      "new": [
+        "U2",
+        "K1"
+      ],
+      "order": [
+        "NEW",
+        "OLD"
+      ],
+      "ok": false,
+      "events": [
+        {
+          "step": "start OLD",
+          "out": [],
+          "slots": {
+            "0": [
+              "U1",
+              "K1"
+            ]
+          },
+          "expected_out": [],
+          "expected_slots": {
+            "0": [
+              "U1",
+              "K1"
+            ]
+          },
+          "ok": true
+        },
+        {
+          "step": "cancel OLD",
+          "out": [],
+          "slots": {},
+          "expected_out": [],
+          "expected_slots": {},
+          "ok": true
+        },
+        {
+          "step": "start NEW",
+          "out": [],
+          "slots": {
+            "0": [
+              "U2",
+              "K1"
+            ]
+          },
+          "expected_out": [],
+          "expected_slots": {
+            "0": [
+              "U2",
+              "K1"
+            ]
+          },
+          "ok": true
+        },
+        {
+          "step": "finish NEW",
+          "out": [
+            [
+              "U2",
+              "K1",
+              "NEW"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U2",
+              "K1",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {},
+          "ok": true
+        },
+        {
+          "step": "finish OLD",
+          "out": [
+            [
+              "U2",
+              "K1",
+              "NEW"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U2",
+              "K1",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {},
+          "ok": true
+        },
+        {
+          "step": "start THIRD",
+          "out": [
+            [
+              "U2",
+              "K1",
+              "NEW"
+            ]
+          ],
+          "slots": {
+            "0": [
+              "U3",
+              "K3"
+            ]
+          },
+          "expected_out": [
+            [
+              "U2",
+              "K1",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {
+            "0": [
+              "U3",
+              "K3"
+            ]
+          },
+          "ok": true
+        },
+        {
+          "step": "duplicate OLD",
+          "out": [
+            [
+              "U2",
+              "K1",
+              "NEW"
+            ],
+            [
+              "U3",
+              "K3",
+              "OLD"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U2",
+              "K1",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {
+            "0": [
+              "U3",
+              "K3"
+            ]
+          },
+          "ok": false
+        },
+        {
+          "step": "duplicate NEW",
+          "out": [
+            [
+              "U2",
+              "K1",
+              "NEW"
+            ],
+            [
+              "U3",
+              "K3",
+              "OLD"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U2",
+              "K1",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {
+            "0": [
+              "U3",
+              "K3"
+            ]
+          },
+          "ok": false
+        },
+        {
+          "step": "finish THIRD",
+          "out": [
+            [
+              "U2",
+              "K1",
+              "NEW"
+            ],
+            [
+              "U3",
+              "K3",
+              "OLD"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U2",
+              "K1",
+              "NEW"
+            ],
+            [
+              "U3",
+              "K3",
+              "THIRD"
+            ]
+          ],
+          "expected_slots": {},
+          "ok": false
+        }
+      ]
+    },
+    {
+      "old": [
+        "U1",
+        "K1"
+      ],
+      "new": [
+        "U1",
+        "K1"
+      ],
+      "order": [
+        "OLD",
+        "NEW"
+      ],
+      "ok": false,
+      "events": [
+        {
+          "step": "start OLD",
+          "out": [],
+          "slots": {
+            "0": [
+              "U1",
+              "K1"
+            ]
+          },
+          "expected_out": [],
+          "expected_slots": {
+            "0": [
+              "U1",
+              "K1"
+            ]
+          },
+          "ok": true
+        },
+        {
+          "step": "cancel OLD",
+          "out": [],
+          "slots": {},
+          "expected_out": [],
+          "expected_slots": {},
+          "ok": true
+        },
+        {
+          "step": "start NEW",
+          "out": [],
+          "slots": {
+            "0": [
+              "U1",
+              "K1"
+            ]
+          },
+          "expected_out": [],
+          "expected_slots": {
+            "0": [
+              "U1",
+              "K1"
+            ]
+          },
+          "ok": true
+        },
+        {
+          "step": "finish OLD",
+          "out": [
+            [
+              "U1",
+              "K1",
+              "OLD"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [],
+          "expected_slots": {
+            "0": [
+              "U1",
+              "K1"
+            ]
+          },
+          "ok": false
+        },
+        {
+          "step": "finish NEW",
+          "out": [
+            [
+              "U1",
+              "K1",
+              "OLD"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U1",
+              "K1",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {},
+          "ok": false
+        },
+        {
+          "step": "start THIRD",
+          "out": [
+            [
+              "U1",
+              "K1",
+              "OLD"
+            ]
+          ],
+          "slots": {
+            "0": [
+              "U3",
+              "K3"
+            ]
+          },
+          "expected_out": [
+            [
+              "U1",
+              "K1",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {
+            "0": [
+              "U3",
+              "K3"
+            ]
+          },
+          "ok": false
+        },
+        {
+          "step": "duplicate OLD",
+          "out": [
+            [
+              "U1",
+              "K1",
+              "OLD"
+            ],
+            [
+              "U3",
+              "K3",
+              "OLD"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U1",
+              "K1",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {
+            "0": [
+              "U3",
+              "K3"
+            ]
+          },
+          "ok": false
+        },
+        {
+          "step": "duplicate NEW",
+          "out": [
+            [
+              "U1",
+              "K1",
+              "OLD"
+            ],
+            [
+              "U3",
+              "K3",
+              "OLD"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U1",
+              "K1",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {
+            "0": [
+              "U3",
+              "K3"
+            ]
+          },
+          "ok": false
+        },
+        {
+          "step": "finish THIRD",
+          "out": [
+            [
+              "U1",
+              "K1",
+              "OLD"
+            ],
+            [
+              "U3",
+              "K3",
+              "OLD"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U1",
+              "K1",
+              "NEW"
+            ],
+            [
+              "U3",
+              "K3",
+              "THIRD"
+            ]
+          ],
+          "expected_slots": {},
+          "ok": false
+        }
+      ]
+    },
+    {
+      "old": [
+        "U1",
+        "K1"
+      ],
+      "new": [
+        "U1",
+        "K1"
+      ],
+      "order": [
+        "NEW",
+        "OLD"
+      ],
+      "ok": false,
+      "events": [
+        {
+          "step": "start OLD",
+          "out": [],
+          "slots": {
+            "0": [
+              "U1",
+              "K1"
+            ]
+          },
+          "expected_out": [],
+          "expected_slots": {
+            "0": [
+              "U1",
+              "K1"
+            ]
+          },
+          "ok": true
+        },
+        {
+          "step": "cancel OLD",
+          "out": [],
+          "slots": {},
+          "expected_out": [],
+          "expected_slots": {},
+          "ok": true
+        },
+        {
+          "step": "start NEW",
+          "out": [],
+          "slots": {
+            "0": [
+              "U1",
+              "K1"
+            ]
+          },
+          "expected_out": [],
+          "expected_slots": {
+            "0": [
+              "U1",
+              "K1"
+            ]
+          },
+          "ok": true
+        },
+        {
+          "step": "finish NEW",
+          "out": [
+            [
+              "U1",
+              "K1",
+              "NEW"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U1",
+              "K1",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {},
+          "ok": true
+        },
+        {
+          "step": "finish OLD",
+          "out": [
+            [
+              "U1",
+              "K1",
+              "NEW"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U1",
+              "K1",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {},
+          "ok": true
+        },
+        {
+          "step": "start THIRD",
+          "out": [
+            [
+              "U1",
+              "K1",
+              "NEW"
+            ]
+          ],
+          "slots": {
+            "0": [
+              "U3",
+              "K3"
+            ]
+          },
+          "expected_out": [
+            [
+              "U1",
+              "K1",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {
+            "0": [
+              "U3",
+              "K3"
+            ]
+          },
+          "ok": true
+        },
+        {
+          "step": "duplicate OLD",
+          "out": [
+            [
+              "U1",
+              "K1",
+              "NEW"
+            ],
+            [
+              "U3",
+              "K3",
+              "OLD"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U1",
+              "K1",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {
+            "0": [
+              "U3",
+              "K3"
+            ]
+          },
+          "ok": false
+        },
+        {
+          "step": "duplicate NEW",
+          "out": [
+            [
+              "U1",
+              "K1",
+              "NEW"
+            ],
+            [
+              "U3",
+              "K3",
+              "OLD"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U1",
+              "K1",
+              "NEW"
+            ]
+          ],
+          "expected_slots": {
+            "0": [
+              "U3",
+              "K3"
+            ]
+          },
+          "ok": false
+        },
+        {
+          "step": "finish THIRD",
+          "out": [
+            [
+              "U1",
+              "K1",
+              "NEW"
+            ],
+            [
+              "U3",
+              "K3",
+              "OLD"
+            ]
+          ],
+          "slots": {},
+          "expected_out": [
+            [
+              "U1",
+              "K1",
+              "NEW"
+            ],
+            [
+              "U3",
+              "K3",
+              "THIRD"
+            ]
+          ],
+          "expected_slots": {},
+          "ok": false
+        }
+      ]
+    }
+  ]
+}

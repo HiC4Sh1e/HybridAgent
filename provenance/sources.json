@@ -1,0 +1,18 @@
+[
+  {
+    "original": "AscendServeBench-v1.zip",
+    "sha256": "bd206336247f42a95c809c7d48f99a63979e683d51ef0ec251ea55ea2382ee58",
+    "count": 54,
+    "label": "v1.0",
+    "location": "history/v1.0",
+    "edited_reports": []
+  },
+  {
+    "original": "ascend-serving-eval-skill.zip",
+    "sha256": "1a9b6c1709c3037649a01a025b68d233addbd245803a1ba47ac62443f67fff74",
+    "count": 6,
+    "label": "v1.0",
+    "location": "packages/ascend-serving-eval-skill.zip",
+    "edited_reports": []
+  }
+]

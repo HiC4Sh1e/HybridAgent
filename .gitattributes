@@ -1,0 +1,6 @@
+# Hashes in the experiment receipts are byte-sensitive, including CRLF.
+* -text
+*.zip binary
+*.gz binary
+*.png binary
+*.jpg binary

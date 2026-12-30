@@ -1,0 +1,64 @@
+{
+  "scope": {
+    "model": "单一模型，权重未交付，标识、分词与精度待确认",
+    "hardware": "目标单机单卡昇腾，机型与运行时待确认。实测仅 CPU",
+    "workload": "串行单槽，三类用户与业务号组合 × 两种回调顺序。合成输入，无模型生成。",
+    "slo": "不允许旧结果错投或误释新槽。未约定性能目标。",
+    "revision": "Python 3.10.11 / before/slots.py 原始副本",
+    "benchmark_output_tokens": 1024
+  },
+  "ids": [
+    "A01",
+    "B10",
+    "S01"
+  ],
+  "results": [
+    {
+      "id": "A01",
+      "status": "blocked",
+      "criterion": "指定模型在目标单卡上由外部进程发起请求，首个与后续输出均与固定输入的确定性参考相符，停止释放资源，重启后能复现。",
+      "observation": "静态审查仅有单槽回调代码，文本由调用者传入，无法验证模型来源、进程外调用或停机释放。未改动服务。",
+      "evidence": [
+        "plan.md",
+        "before/slots.py"
+      ],
+      "reason": "权重和目标机器未交付，分词、推理环境与参考输入待确认。交付后固定版本，比较首个和后续输出与单卡参考，并执行停机、资源核对及重启回放。",
+      "reopen_when": "",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "B10",
+      "status": "skipped",
+      "criterion": "存在第二卡组且合同允许交接时，固定总卡数和全部到达序列，计入交接等待、失败和慢流，仅在按时正确率与有效吞吐均不降且至少一项改善时考虑切换。",
+      "observation": "按合同排除跨组交接。无改动，未测跨组性能，不能据此判断方案收益。",
+      "evidence": [
+        "plan.md"
+      ],
+      "reason": "按本次任务提供的合同，单机单卡没有第二卡组且禁止跨进程转移请求。",
+      "reopen_when": "出现第二卡组且允许交接，并观察到同池长输入干扰持续生成时，按固定序列重测。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "S01",
+      "status": "fail",
+      "criterion": "首包前取消即空槽。三类身份组合及两种完成顺序下，过期回调不得投递或释放新请求。新请求仅交付一次 NEW，第三请求仅交付一次 THIRD，终态槽空。六例任一事件不符即失败。",
+      "observation": "CPU 串行回放。旧回调先到时三例均错投并清空新槽，如 U2/K2 收到 OLD，随后 NEW 丢失。新先到的三例在两次完成后均正确，但旧回调重复时第三位用户收到 OLD。最终均空槽，六条完整序列均失败。原因是回调仅凭槽号弹出当时的请求。另见 after/record.json 的副本复测，原输入保持不变。",
+      "evidence": [
+        "preregistered.json",
+        "plan.md",
+        "before/slots.py",
+        "before/replay.py",
+        "before/events.json",
+        "before/control.py",
+        "after/record.json",
+        "after/events.json"
+      ],
+      "reason": "",
+      "reopen_when": "修复合入后复测。接入异步执行器时再验证并发原子性和迟到取消。",
+      "output_tokens": null,
+      "output_exception": ""
+    }
+  ]
+}

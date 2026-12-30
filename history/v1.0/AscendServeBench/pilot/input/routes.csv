@@ -1,0 +1,3 @@
+plan,cards,window_s,arrivals,completed,correct_and_on_time,ttft_p99_ms,stream_gap_p99_ms,transfer_p99_ms,timeout
+local,8,60,120,120,112,170,44,0,0
+remote,8,60,120,115,99,130,62,28,5

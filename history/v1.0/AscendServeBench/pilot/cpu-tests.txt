@@ -1,0 +1,53 @@
+test_adaptive_graphs_and_explicit_reference (test_ds41.TestPrefix) ... ok
+test_admission_and_suffix_rollback (test_ds41.TestPrefix) ... ok
+test_chunked_prefill_odd_tail_and_exact_hit (test_ds41.TestPrefix) ... ok
+test_disk_identity_rank_and_occupied_rows (test_ds41.TestPrefix) ... ok
+test_explicit_mixed_index_plan (test_ds41.TestPrefix) ... ok
+test_graph_chunk_selection (test_ds41.TestPrefix) ... ok
+test_known_sequence_rejects_shared_corruption (test_ds41.TestPrefix) ... ok
+test_lookahead_is_mapped_before_launch_even_with_divergent_acceptance (test_ds41.TestPrefix) ... ok
+test_mixed_dispatch_only_if_captured (test_ds41.TestPrefix) ... ok
+test_no_silent_truncation (test_ds41.TestPrefix) ... ok
+test_optimized_factory (test_ds41.TestPrefix) ... ok
+test_packet_gate_and_ragged_eos (test_ds41.TestPrefix) ... ok
+test_pattern (test_ds41.TestPrefix) ... ok
+test_prefill_abort_and_stale_iterators (test_ds41.TestPrefix) ... ok
+test_prefill_chunk_budget_and_continuation (test_ds41.TestPrefix) ... ok
+test_prefill_kernel_rejects_nested_ids (test_ds41.TestPrefix) ... ok
+test_replacing_bank_invalidates_prepared_request (test_ds41.TestPrefix) ... ok
+test_resident_prefixes_are_slot_local_and_graph_tail_is_eager (test_ds41.TestPrefix) ... ok
+test_serial_prefill_retains_batched_decode_and_slot_order (test_ds41.TestPrefix) ... ok
+test_single_plan (test_ds41.TestPrefix) ... ok
+test_suffix_handles_are_bound_to_the_installed_slot (test_ds41.TestPrefix) ... ok
+test_alias_unavailable (test_ds41_pages.Pages) ... ok
+test_attach_rebinds_all_fields_and_preserves_system_prefix (test_ds41_pages.Pages) ... ok
+test_fixed_slots_recycle_without_physical_calls (test_ds41_pages.Pages) ... ok
+test_invalid_choices_fail_before_weight_load (test_ds41_pages.Pages) ... ok
+test_nested_prefix_and_private_index_pages (test_ds41_pages.Pages) ... ok
+test_nested_snapshots_validate_tokens_and_keep_the_short_ring (test_ds41_pages.Pages) ... ok
+test_no_page_activity_on_reserved_decode (test_ds41_pages.Pages) ... ok
+test_partial_failure_releases_physical_page (test_ds41_pages.Pages) ... ok
+test_partial_oom_and_map_failure_return_handles (test_ds41_pages.Pages) ... ok
+test_peer_oom_rolls_back_local_success (test_ds41_pages.Pages) ... ok
+test_service_budget_counts_complete_pages_only (test_ds41_pages.Pages) ... ok
+test_share_edges_write_and_shrink (test_ds41_pages.Pages) ... ok
+test_unaligned_fields_and_odd_tail (test_ds41_pages.Pages) ... ok
+test_eight_slots (test_ds41_slots.LaneTests) ... ok
+test_packet_aliases (test_ds41_slots.LaneTests) ... ok
+test_prefill_copy_and_reuse (test_ds41_slots.LaneTests) ... ok
+test_reject_unsafe_copy (test_ds41_slots.LaneTests) ... ok
+test_cancel_and_partial_restart (test_chunked_prefill.ChunkedTests) ... ok
+test_existing_decode_keeps_moving_and_new_row_waits (test_chunked_prefill.ChunkedTests) ... ok
+test_hits_are_free_and_partial_kv_survives_cache_eviction (test_chunked_prefill.ChunkedTests) ... ok
+test_reject_non_boolean (test_chunked_prefill.ChunkedTests) ... ok
+test_archive_and_references (test_benchmark_lengths.OutputLength) ... ok
+test_capacity_and_rollback (test_benchmark_lengths.OutputLength) ... ok
+test_count_every_lane (test_benchmark_lengths.OutputLength) ... ok
+test_partial_final_delivery_and_warmup (test_benchmark_lengths.OutputLength) ... ok
+test_ping_pong_and_stock_cursor (test_benchmark_lengths.OutputLength) ... ok
+test_request_floor (test_benchmark_lengths.OutputLength) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 0.247s
+
+OK

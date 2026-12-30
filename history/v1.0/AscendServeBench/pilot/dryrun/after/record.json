@@ -1,0 +1,32 @@
+{
+  "scope": {
+    "model": "单一模型，权重未交付，标识、分词与精度待确认",
+    "hardware": "目标单机单卡昇腾，机型与运行时待确认。实测仅 CPU",
+    "workload": "串行单槽，三类用户与业务号组合 × 两种回调顺序。合成输入，无模型生成。",
+    "slo": "不允许旧结果错投或误释新槽。未约定性能目标。",
+    "revision": "Python 3.10.11 / slots.py 请求实例校验副本",
+    "benchmark_output_tokens": 1024
+  },
+  "ids": [
+    "S01"
+  ],
+  "results": [
+    {
+      "id": "S01",
+      "status": "pass",
+      "criterion": "首包前取消即空槽。三类身份组合及两种完成顺序下，过期回调不得投递或释放新请求。新请求仅交付一次 NEW，第三请求仅交付一次 THIRD，终态槽空。六例任一事件不符即失败。",
+      "observation": "CPU 串行回放。让闭包保存每次 start 创建的独立元组，finish 增加实例参数，按身份匹配后才投递和释放。相同用户同号重试也能区分。与原版六条失败轨迹对照，副本六条均只交付 NEW、THIRD 各一次并清空槽。新先到的三例前五步仍正确。仅覆盖串行回调，未验证并发、迟到 cancel(key) 或设备与网络。回退时弃用副本，原输入未改。",
+      "evidence": [
+        "preregistered.json",
+        "slots.py",
+        "replay.py",
+        "events.json",
+        "control.py"
+      ],
+      "reason": "",
+      "reopen_when": "若直接调用 finish，需适配新增参数。进入多线程或允许重复取消前，须验证原子释放和取消归属。",
+      "output_tokens": null,
+      "output_exception": ""
+    }
+  ]
+}

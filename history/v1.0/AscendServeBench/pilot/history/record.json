@@ -1,0 +1,38 @@
+{
+  "scope": {
+    "model": "ds41（仅文件名标识，权重、精度、分词版本未知）",
+    "hardware": "只做 CPU 离线复核，历史 JSON 有 8 个 rank，设备型号和拓扑未知",
+    "workload": "P03 三档长度、三种模式、八个采样层。G02 两档长度、两种模式，各 171 轮。",
+    "slo": "未约定。以相对耗时及可否采用为本次判断目标。",
+    "revision": "代码和运行时版本未知，原始数据 SHA-256 见 measurements.txt",
+    "benchmark_output_tokens": 1024
+  },
+  "ids": [
+    "P03",
+    "G02"
+  ],
+  "results": [
+    {
+      "id": "P03",
+      "status": "blocked",
+      "criterion": "候选和生成结果一致，覆盖目标长度的配对测量计入通信、同步和切换后端到端耗时降低，尾延迟无回退。",
+      "observation": "与 tp8 相比，reindex 八层合计在长度 6144、16384 分别多用 1.816%、0.496%，65536 少用 2.639%。保留 tp8，仅在长历史复测分层策略。",
+      "evidence": ["README.md", "replay.py", "measurements.txt"],
+      "reason": "缺少语义对照、逐请求原始记录、全路径等待及模式切换成本，不能据此采用固定阈值。",
+      "reopen_when": "可同期复测跨界请求和静态对照，获得每轮各 rank 时序、输出和切换开销。",
+      "output_tokens": null,
+      "output_exception": ""
+    },
+    {
+      "id": "G02",
+      "status": "blocked",
+      "criterion": "同负载同输出下配对复测端到端收益，并通过独立观测分离启动成本与算子工作变化。",
+      "observation": "四段设备轮跨度分别缩短 204.134、216.076 微秒，空隙缩短仅 0.489、0.449 微秒。优先复测四段，暂不继续合并。",
+      "evidence": ["README.md", "replay.py", "measurements.txt"],
+      "reason": "缺少同工况配对、启动轨迹、工作量及生成正确性证据，无法归因或决定投产。",
+      "reopen_when": "可固定实际工作量、独立改变发射次数并取得逐轮轨迹和端到端对照。",
+      "output_tokens": null,
+      "output_exception": ""
+    }
+  ]
+}
