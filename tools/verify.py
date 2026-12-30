@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 sys.dont_write_bytecode = True
-from export_skills import EXPERT, PANEL, REVIEW, REVIEWERS, ROOT, RSI, export
+from export_skills import EXPERT, OVERLAYS, PANEL, REVIEW, REVIEWERS, ROOT, RSI, export
 
 HISTORY = ROOT / "history"
 SKILLS = ROOT / "skills"
@@ -71,12 +71,17 @@ def panels():
 
 def skills():
     q = read(SKILLS / EXPERT / "references/questions.json")
-    require(len({x["id"] for x in q}) == len(q) == 70, "question IDs")
-    require({x["id"] for x in q if x["required"]} == {"B07", "B10", "R01", "R02", "R03"}, "required IDs")
-    require(files(SKILLS) == files(PANEL / "skills"), "panel 3 default")
+    require(len({x["id"] for x in q}) == len(q) == 74, "question IDs")
+    require({x["id"] for x in q if x["required"]} == {"B07", "B10", "R01", "R02", "R03", "R13", "R14"}, "required IDs")
+    baseline = PANEL / "skills"
+    require([x for x in q if x["id"] not in ("R13", "R14", "R15", "R16")] ==
+            read(baseline / EXPERT / "references/questions.json"), "original 70")
+    with ZipFile(ROOT / "packages/BenchRSI-ITL.zip") as z:
+        require({k: hashlib.sha256(z.read(k)).hexdigest() for k in z.namelist()}
+                == files(SKILLS), "ITL ZIP contents")
     with ZipFile(ROOT / "packages/BenchRSI-baseline.zip") as z:
         require({k: hashlib.sha256(z.read(k)).hexdigest() for k in z.namelist()}
-                == files(SKILLS), "baseline ZIP contents")
+                == files(baseline), "baseline ZIP contents")
     print("Questions:", dict(Counter(x["priority"] for x in q)))
     with TemporaryDirectory() as temp:
         work = Path(temp)
@@ -86,12 +91,34 @@ def skills():
         export(work / "next", reviewer="J3", signals=["restore"], refined=True)
         require(read(PANEL / "next/trigger.json")["restore"]["ask"] in
                 (work / "next" / EXPERT / "SKILL.md").read_text(encoding="utf-8"), "refined export")
+        export(work / "original", method="baseline", reviewer="J0")
+        for name in (EXPERT, REVIEW, RSI):
+            require(files(work / "original" / name) == files(baseline / name), name)
+        export(work / "legacy-j3", reviewer="J3", signals=["restore"], refined=True)
+        export(work / "pinned", method="baseline", reviewer="J3", signals=["restore"], refined=True)
+        require(files(work / "legacy-j3") == files(work / "pinned"), "frozen J3 API")
+        export(work / "current-j3", method="new", reviewer="J3")
+        require(files(work / "current-j3" / EXPERT) == files(SKILLS / EXPERT), "new expert with J3")
         export(work / "base")
         require(files(work / "base") == files(SKILLS), "default export")
+        run(ROOT, ROOT / "tools/export_skills.py", work / "cli")
+        require(files(work / "cli") == files(SKILLS), "CLI default export")
+        guide = work / "cli" / EXPERT
+        required = run(ROOT, guide / "scripts/bench.py", "ask", "--required")
+        require("## R13 " in required and "## R14 " in required, "ITL questions in exported guide")
         for label, src in REVIEWERS.items():
             target = work / label
             export(target, method="old", reviewer=label, signals=["delivery", "delivery"])
-            require(files(target / REVIEW) == files(src), label)
+            if label in OVERLAYS:
+                review = target / REVIEW
+                original = files(src)
+                updated = files(review)
+                require(set(updated) == set(original) | {"references/itl.md"} and
+                        all(updated[k] == old for k, old in original.items() if k != "SKILL.md")
+                        and "references/itl.md" in (review / "SKILL.md").read_text(encoding="utf-8"),
+                        label)
+            else:
+                require(files(target / REVIEW) == files(src), label)
             text = (target / EXPERT / "SKILL.md").read_text(encoding="utf-8")
             rules = read(PANEL / "trigger.json")
             for key, rule in rules.items():

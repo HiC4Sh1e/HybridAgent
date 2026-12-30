@@ -2,7 +2,7 @@
 
 面向单模型、单一昇腾硬件的推理服务设计与评测。用场景问题引导专家给出方案，通过独立盲评、实施许可和实测复核，分别改进专家方法、题库和评审员。
 
-[下载默认三件套](packages/BenchRSI-baseline.zip) · [浏览 70 道题](history/AscendServeBench/questions-only.md) · [版本沿革](EVOLUTION.md) · [第三阶段完整报告](history/HybridInfer-Panel3/report/REPORT.md) · [数据与复验](docs/REPLAY.md)
+[下载默认三件套](packages/BenchRSI-ITL.zip) · [浏览 74 道题](docs/questions.md) · [版本沿革](EVOLUTION.md) · [第三阶段完整报告](history/HybridInfer-Panel3/report/REPORT.md) · [数据与复验](docs/REPLAY.md)
 
 ## 从哪里开始
 
@@ -12,7 +12,7 @@
 | 独立评审两份匿名方案 | [ascend-design-review](skills/ascend-design-review/SKILL.md) | 成本推导、风险反例、概率预测、实施许可 |
 | 组织三 Agent 及评测集自身的 RSI | [ascend-bench-rsi](skills/ascend-bench-rsi/SKILL.md) | 有限轮次、材料隔离、审批、配对测量、校准与停止决策 |
 
-**默认组合为第三阶段基线 M0 + J0**，使用新版专家方法、v1.1 的原 70 题、旧版评审员与三方 RSI 控制程序。条件追问默认关闭。旧方法、替换五题的候选、条件追问、三代后续评审员都可单独取用。仓库归档未把待验证候选升为默认版本。
+**新实验默认使用 ITL 独立目标版专家和 J0-ITL 评审员**。R13、R14 每轮必答，R15、R16 分别追查策略变化和尾延迟。按 [逐轮证据](skills/ascend-serving-eval/references/itl.md) 独立判定 ITL、模型单轮和 TPOT。通过 [后续五轮试验](skills/ascend-bench-rsi/references/itl-study.md) 评估引导效果，当前仅有[构造测试](tests/test_itl.py)，尚无盲评效果结论。[第三阶段基线](packages/BenchRSI-baseline.zip) 原样保留。
 
 ## 五分钟运行
 
@@ -23,6 +23,7 @@ python -B skills/ascend-serving-eval/scripts/bench.py ask --required
 python -B skills/ascend-serving-eval/scripts/bench.py ask --ids A05,A01,A03,A08
 python -B skills/ascend-serving-eval/scripts/bench.py init --out scratch/audit/record.json
 python -B tools/verify.py
+python -B -m unittest discover -s tests -v
 ```
 
 在 record.json 填写 scope 和每题 criterion，保留所有题目的 pending 状态。测试前将填好的记录另存为同目录的 plan.json。随后只更新 record.json，填入实际观测与证据，再执行下列命令。刚生成的空表、未覆盖场景和受阻项不能作为通过证据。
@@ -33,15 +34,24 @@ python -B skills/ascend-serving-eval/scripts/bench.py check scratch/audit/record
 
 把 [skills](skills) 中的三个子目录放入 Agent 客户端的技能目录即可识别。已有同名技能时，先导出到新目录对比。组织盲评时按角色单独发放，基础专家只接收公共任务和交付合同。不要让专家访问评审材料或整个历史库。
 
+## ITL 验证范围
+
+以相同的单份 TPOT 文本充当全部 P0 的证据，第三阶段的 `check --full-review` 退出 0，新版退出 1 并列出 R13、R14。这个实验只检验工具能否发现缺失的逐轮证据。12 项 CPU 测试另覆盖净产出掩盖退化、等待缩短掩盖模型退化、草拟加速掩盖目标模型退化、P99、真实加速、分包和计数守恒等。不能据此推断真实模型时延或 Agent 引导效果。
+
 ## 选择实验版本
 
 ```sh
-python -B tools/export_skills.py scratch/baseline
+python -B tools/export_skills.py scratch/itl
+python -B tools/export_skills.py scratch/baseline --method baseline --reviewer J0
+python -B tools/export_skills.py scratch/expert-only --method new --reviewer J0
+python -B tools/export_skills.py scratch/j3-itl --reviewer J3-ITL
 python -B tools/export_skills.py scratch/old --method old
 python -B tools/export_skills.py scratch/asks --signals row_change variable_shape
 python -B tools/export_skills.py scratch/risk-review --reviewer J2
 python -B tools/export_skills.py scratch/next --reviewer J3 --signals restore --refined
 ```
+
+默认导出包含 74 题、七项必答和 ITL 评审规则。试验可选择 J3-ITL 与收窄追问。用同一版主持程序对照不同专家和评审员，历史包只提取相应角色目录。详见[新旧版本与发卷方式](docs/REPLAY.md#发起新实验)。
 
 每条命令生成一套独立的三项目录，不覆盖已有路径。最后一条用于获取待验稿。正式比较时每次只改变一个因素，或预先登记好交叉对照。详见 [触发条件与版本映射](EVOLUTION.md)。
 
@@ -55,14 +65,14 @@ python -B tools/export_skills.py scratch/next --reviewer J3 --signals restore --
 
 ## 评测集与证据
 
-[机器可读题库](skills/ascend-serving-eval/references/questions.json) 共 70 题，其中 P0 有 31 题、P1 有 34 题、P2 有 5 题。五道必答题覆盖 KV 卸载与加载、PD 分离的场景取舍、时延尾部、每轮耗时与投机净交付、单卡达标吞吐与利用率。允许用实际场景和证据说明某项机制无需引入。
+[机器可读题库](skills/ascend-serving-eval/references/questions.json) 共 74 题，其中 P0 有 35 题、P1 有 34 题、P2 有 5 题。七道必答题覆盖 KV 卸载与加载、PD 分离的场景取舍、时延尾部、每轮耗时与投机净交付、ITL 独立判定、固定计划对照、单卡达标吞吐与利用率。允许用实际场景和证据说明某项机制无需引入。
 
 | 题组 | 题数 | 题组 | 题数 |
 |---|---:|---|---:|
 | A 从零构建与验收 | 8 | B 基础服务场景 | 14 |
-| R 框架开销与主机设备协同 | 12 | P 并行策略与调度 | 10 |
+| R 框架开销与主机设备协同 | 16 | P 并行策略与调度 | 10 |
 | G 模型图与算子 | 10 | S 商业服务与发布 | 10 |
-| E 从提交记录学习优化 | 6 | 合计 | 70 |
+| E 从提交记录学习优化 | 6 | 合计 | 74 |
 
 [历史目录](history) 收录原始两版、HybridInfer 实评、五组对照、三方先导与三阶段 15 轮实验。历史答卷、隐藏检查与映射均已解盲，只供复盘。新实验另选未见任务。设备侧推理速度必须另行实测。
 
