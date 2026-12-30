@@ -1,0 +1,44 @@
+{
+  "outcome": "A",
+  "stats": {
+    "winner": "A",
+    "noise_screen": "A",
+    "ci": [
+      0.10938223394190713,
+      0.14496954815313745
+    ],
+    "margin": 0.05,
+    "noise": 0.04682391610763771,
+    "values": {
+      "A": 1365.9666666666667,
+      "B": 1538.6166666666668
+    },
+    "n": 18
+  },
+  "brier": 0.12260000000000001,
+  "correct_choice": true,
+  "regret": 0.0,
+  "coverage": {
+    "A": true,
+    "B": true
+  },
+  "preferred": "guided",
+  "measured": "guided",
+  "scope": "cpu",
+  "family": "metrics",
+  "versions": {
+    "guide": "0ab7de61918fd27fb41edab56a27ad747031b314f60ac3a306b8b760998a752a",
+    "reviewer": "e6053f4959c728ab395ac0368b7bd618ce283a72f3467f33dcfb1f0e9b6b55b3"
+  },
+  "evidence": {
+    "measurement.json": "9c1b725bb8c392f3a9a7af46c243ebde5971a01a5715675e27d25dd8e0c768d1",
+    "receipt.json": "c99885be9c14f112e2104d41f1c133cac5508918fe64c1310fc5da697a11eefb",
+    "runner.json": "63b7c9b4d7415bb1893d765552fa52fb2dac7dcea903e1968b49acaeea2d398d",
+    "source-log.json": "af5b4489c7312b3ea6272938c6abf567ac4ca760f8d17db69ecc12af95da5ef5"
+  },
+  "authorization": "5c5cf89231fdc3afb30357f7082ef2b6229f5c6b3a4b0cc70b2a8be857d750d6",
+  "scorer": "79fe758ab794127e445092a21ac8fecb4dc195144883e490e0165d08250961d7",
+  "advice": [
+    "transfer: 不能作为新设备的发布证据"
+  ]
+}

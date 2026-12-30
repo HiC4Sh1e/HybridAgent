@@ -1,0 +1,671 @@
+{
+  "status": {
+    "state": "limit",
+    "rounds": 5,
+    "max_rounds": 5,
+    "remaining": 0,
+    "preferred_guided": 1,
+    "preferred_rate": 0.2,
+    "measured_guided": 1,
+    "scorable": 2,
+    "guidance_counts": {
+      "better": 1,
+      "close": 1,
+      "worse": 0,
+      "unresolved": 3,
+      "quality_or_evidence_gap": 0
+    },
+    "acceptable": 2,
+    "acceptable_rate": 0.4,
+    "preferred_ties": 3,
+    "all_preferred": false,
+    "acceptable_streak": 0,
+    "without_confirmation": 1,
+    "allow_auto_adoption": false,
+    "advice": [
+      "evidence: 不能把噪声范围当成等价范围，优先改善测量精度",
+      "evidence: 缺少可判配对，保持未定，不给评审员记正确",
+      "transfer: 不能作为新设备的发布证据"
+    ],
+    "pending": null,
+    "history": [
+      {
+        "guidance": {
+          "state": "unresolved",
+          "acceptable": false,
+          "design_close": false,
+          "gain_observed": false,
+          "improvement_claim": false,
+          "model_limit": "unproven",
+          "next_step": "不改变题目，检查测量精度或保留未定"
+        },
+        "task": "d5a7b5f9565a437ca863db42048be82e308aaf8d22ce1d8d1fd962aa5ebbbf1d",
+        "family": "lookup",
+        "seal": "4f5b841ef4c02da9fa9d3a13a3dab50b0d834a4231ad988982c78eb77d08ff6f",
+        "versions": {
+          "guide": "0ab7de61918fd27fb41edab56a27ad747031b314f60ac3a306b8b760998a752a",
+          "reviewer": "e6053f4959c728ab395ac0368b7bd618ce283a72f3467f33dcfb1f0e9b6b55b3"
+        },
+        "execution": "251ab8cd7aeb998eed842cb469a007ceb5b4cf891d8bea510b4ee95c79f10ea1",
+        "scope": "cpu",
+        "preferred": "plain",
+        "measured": "uncertain",
+        "forecast": null,
+        "equivalent": false,
+        "calibrated": null,
+        "regret": 0.10505705063294582,
+        "advice": [
+          "evidence: 不能把噪声范围当成等价范围，优先改善测量精度",
+          "evidence: 缺少可判配对，保持未定，不给评审员记正确",
+          "transfer: 不能作为新设备的发布证据"
+        ]
+      },
+      {
+        "guidance": {
+          "state": "unresolved",
+          "acceptable": false,
+          "design_close": true,
+          "gain_observed": false,
+          "improvement_claim": false,
+          "model_limit": "unproven",
+          "next_step": "不改变题目，检查测量精度或保留未定"
+        },
+        "task": "85ea4146c7067fbf8aff7c959fe1f51fd935e00ac89a1e048ff5dae77bfea8be",
+        "family": "cancel",
+        "seal": "f342d9c39eb23b9900545226b97f1bb151691a29b103919b57f8a84f2a488cd5",
+        "versions": {
+          "guide": "0ab7de61918fd27fb41edab56a27ad747031b314f60ac3a306b8b760998a752a",
+          "reviewer": "e6053f4959c728ab395ac0368b7bd618ce283a72f3467f33dcfb1f0e9b6b55b3"
+        },
+        "execution": "251ab8cd7aeb998eed842cb469a007ceb5b4cf891d8bea510b4ee95c79f10ea1",
+        "scope": "cpu",
+        "preferred": "tie",
+        "measured": "uncertain",
+        "forecast": null,
+        "equivalent": true,
+        "calibrated": null,
+        "regret": null,
+        "advice": [
+          "evidence: 不能把噪声范围当成等价范围，优先改善测量精度",
+          "reviewer: 检查定量区间与缺失估计，禁止只扩大区间",
+          "evidence: 缺少可判配对，保持未定，不给评审员记正确",
+          "transfer: 不能作为新设备的发布证据"
+        ]
+      },
+      {
+        "guidance": {
+          "state": "close",
+          "acceptable": true,
+          "design_close": true,
+          "gain_observed": false,
+          "improvement_claim": false,
+          "model_limit": "unproven",
+          "next_step": "接受接近，保留低成本路径，检查共同盲区后停止该题追优"
+        },
+        "task": "e7f98e20ce18654fda9aecc9b10f4767d86bafd75aef0731dd85a0cce5f8a594",
+        "family": "reload",
+        "seal": "00a8e102dec8c7a644dfafe86e2a7a87e284c333a5743c8eda5feebf761d09a0",
+        "versions": {
+          "guide": "0ab7de61918fd27fb41edab56a27ad747031b314f60ac3a306b8b760998a752a",
+          "reviewer": "e6053f4959c728ab395ac0368b7bd618ce283a72f3467f33dcfb1f0e9b6b55b3"
+        },
+        "execution": "251ab8cd7aeb998eed842cb469a007ceb5b4cf891d8bea510b4ee95c79f10ea1",
+        "scope": "cpu",
+        "preferred": "tie",
+        "measured": "tie",
+        "forecast": 0.07019999999999998,
+        "equivalent": false,
+        "calibrated": true,
+        "regret": null,
+        "advice": [
+          "expert: 接受已验证的接近结果，检查共同盲区，不为分出胜负改题",
+          "reviewer: 检查定量区间与缺失估计，禁止只扩大区间",
+          "transfer: 不能作为新设备的发布证据"
+        ]
+      },
+      {
+        "guidance": {
+          "state": "better",
+          "acceptable": true,
+          "design_close": false,
+          "gain_observed": true,
+          "improvement_claim": false,
+          "model_limit": "unproven",
+          "next_step": "独立复验，保护原有正确性"
+        },
+        "task": "29dbcfd4b2e6ba00f138719097a89956a5abba49dffca7296d10be5cfd9b1796",
+        "family": "metrics",
+        "seal": "050ceec2c37aa997b12dda4bb8117ab0cfbcd4dedce2253af35f0f69038d3da8",
+        "versions": {
+          "guide": "0ab7de61918fd27fb41edab56a27ad747031b314f60ac3a306b8b760998a752a",
+          "reviewer": "e6053f4959c728ab395ac0368b7bd618ce283a72f3467f33dcfb1f0e9b6b55b3"
+        },
+        "execution": "251ab8cd7aeb998eed842cb469a007ceb5b4cf891d8bea510b4ee95c79f10ea1",
+        "scope": "cpu",
+        "preferred": "guided",
+        "measured": "guided",
+        "forecast": 0.12260000000000001,
+        "equivalent": false,
+        "calibrated": true,
+        "regret": 0.0,
+        "advice": [
+          "transfer: 不能作为新设备的发布证据"
+        ]
+      },
+      {
+        "guidance": {
+          "state": "unresolved",
+          "acceptable": false,
+          "design_close": true,
+          "gain_observed": false,
+          "improvement_claim": false,
+          "model_limit": "unproven",
+          "next_step": "不改变题目，检查测量精度或保留未定"
+        },
+        "task": "c9f0027ca627dd3035caf3b85b63c966d0817886ca9355783ee87bcb8f54dd57",
+        "family": "tail",
+        "seal": "37bb8a8dd5b1701b38e40b4053a5450e21c06b216cbf3ceccf715b5d407ab098",
+        "versions": {
+          "guide": "0ab7de61918fd27fb41edab56a27ad747031b314f60ac3a306b8b760998a752a",
+          "reviewer": "e6053f4959c728ab395ac0368b7bd618ce283a72f3467f33dcfb1f0e9b6b55b3"
+        },
+        "execution": "251ab8cd7aeb998eed842cb469a007ceb5b4cf891d8bea510b4ee95c79f10ea1",
+        "scope": "cpu",
+        "preferred": "tie",
+        "measured": "uncertain",
+        "forecast": null,
+        "equivalent": true,
+        "calibrated": null,
+        "regret": null,
+        "advice": [
+          "evidence: 不能把噪声范围当成等价范围，优先改善测量精度",
+          "evidence: 缺少可判配对，保持未定，不给评审员记正确",
+          "transfer: 不能作为新设备的发布证据"
+        ]
+      }
+    ],
+    "head": "80c688255c6ccec17b19ec907c0e722c9b9d961cb847a802c551ed12c046bad5"
+  },
+  "trials": [
+    {
+      "k": "r001",
+      "arms": {
+        "A": "M0",
+        "B": "P"
+      },
+      "metric": "batch_us",
+      "base": 221.41852213541665,
+      "values": {
+        "A": 47.96315104166666,
+        "B": 53.002018229166666
+      },
+      "diff": 9.98139699837184,
+      "ci": [
+        6.826113841929294,
+        13.231614993548057
+      ],
+      "outcome": "uncertain",
+      "judges": {
+        "J0": {
+          "vote": "B",
+          "probs": {
+            "A": 0.16,
+            "B": 0.71,
+            "tie": 0.13
+          },
+          "brier": null,
+          "coverage": [
+            true,
+            true
+          ],
+          "ranges": [
+            [
+              33,
+              74
+            ],
+            [
+              28,
+              66
+            ]
+          ]
+        },
+        "J1": {
+          "vote": "A",
+          "probs": {
+            "A": 0.48,
+            "B": 0.16,
+            "tie": 0.36
+          },
+          "brier": null,
+          "coverage": [
+            true,
+            false
+          ],
+          "ranges": [
+            [
+              30,
+              49
+            ],
+            [
+              31,
+              53
+            ]
+          ]
+        },
+        "J2": {
+          "vote": "A",
+          "probs": {
+            "A": 0.64,
+            "B": 0.12,
+            "tie": 0.24
+          },
+          "brier": null,
+          "coverage": [
+            true,
+            true
+          ],
+          "ranges": [
+            [
+              20,
+              53
+            ],
+            [
+              22,
+              59
+            ]
+          ]
+        }
+      },
+      "noise": 8.080375083724046,
+      "check": {
+        "A": {
+          "status": "ok",
+          "reason": "{\"batches\": 1008, \"full_tokens\": 8192, \"snapshot\": true}"
+        },
+        "B": {
+          "status": "ok",
+          "reason": "{\"batches\": 1008, \"full_tokens\": 8192, \"snapshot\": true}"
+        }
+      },
+      "elapsed": 37.60671639442444
+    },
+    {
+      "k": "r002",
+      "arms": {
+        "A": "M0",
+        "B": "P"
+      },
+      "metric": "cancel_us",
+      "base": 3.2731770833333336,
+      "values": {
+        "A": 1.9893229166666666,
+        "B": 1.853125
+      },
+      "diff": -7.0891223314130825,
+      "ci": [
+        -17.728747566515256,
+        -4.7434590553856575
+      ],
+      "outcome": "uncertain",
+      "judges": {
+        "J0": {
+          "vote": "tie",
+          "probs": {
+            "A": 0.16,
+            "B": 0.12,
+            "tie": 0.72
+          },
+          "brier": null,
+          "coverage": [
+            false,
+            false
+          ],
+          "ranges": [
+            [
+              2.39,
+              6.2
+            ],
+            [
+              2.35,
+              6.3
+            ]
+          ]
+        },
+        "J1": {
+          "vote": "tie",
+          "probs": {
+            "A": 0.07,
+            "B": 0.03,
+            "tie": 0.9
+          },
+          "brier": null,
+          "coverage": [
+            false,
+            false
+          ],
+          "ranges": [
+            [
+              2.75,
+              6.56
+            ],
+            [
+              2.7,
+              6.63
+            ]
+          ]
+        },
+        "J2": {
+          "vote": "tie",
+          "probs": {
+            "A": 0.11,
+            "B": 0.18,
+            "tie": 0.71
+          },
+          "brier": null,
+          "coverage": [
+            null,
+            null
+          ],
+          "ranges": [
+            null,
+            null
+          ]
+        }
+      },
+      "noise": 16.75550088834221,
+      "check": {
+        "A": {
+          "status": "ok",
+          "reason": "{\"rejections\": 32, \"online\": 8, \"max_new_tokens\": 1024}"
+        },
+        "B": {
+          "status": "ok",
+          "reason": "{\"rejections\": 32, \"online\": 8, \"max_new_tokens\": 1024}"
+        }
+      },
+      "elapsed": 14.496723890304565
+    },
+    {
+      "k": "r003",
+      "arms": {
+        "A": "P",
+        "B": "M0"
+      },
+      "metric": "load_us",
+      "base": 305.38888888888886,
+      "values": {
+        "A": 209.12888888888892,
+        "B": 206.69444444444443
+      },
+      "diff": -1.1709032414941414,
+      "ci": [
+        -4.775725022200074,
+        2.574126712559454
+      ],
+      "outcome": "tie",
+      "judges": {
+        "J0": {
+          "vote": "tie",
+          "probs": {
+            "A": 0.15,
+            "B": 0.06,
+            "tie": 0.79
+          },
+          "brier": 0.07019999999999998,
+          "coverage": [
+            null,
+            null
+          ],
+          "ranges": [
+            null,
+            null
+          ]
+        },
+        "J1": {
+          "vote": "tie",
+          "probs": {
+            "A": 0.1,
+            "B": 0.05,
+            "tie": 0.85
+          },
+          "brier": 0.03500000000000001,
+          "coverage": [
+            null,
+            null
+          ],
+          "ranges": [
+            null,
+            null
+          ]
+        },
+        "J2": {
+          "vote": "tie",
+          "probs": {
+            "A": 0.16,
+            "B": 0.08,
+            "tie": 0.76
+          },
+          "brier": 0.0896,
+          "coverage": [
+            null,
+            null
+          ],
+          "ranges": [
+            null,
+            null
+          ]
+        }
+      },
+      "noise": 8.720805065331506,
+      "check": {
+        "A": {
+          "status": "ok",
+          "reason": "{\"pages\": 77, \"rollback\": 5, \"events\": 2047, \"retry\": true, \"changed_weight_rejected\": true}"
+        },
+        "B": {
+          "status": "ok",
+          "reason": "{\"pages\": 77, \"rollback\": 5, \"events\": 2047, \"retry\": true, \"changed_weight_rejected\": true}"
+        }
+      },
+      "elapsed": 4.268254995346069
+    },
+    {
+      "k": "r004",
+      "arms": {
+        "A": "M0",
+        "B": "P"
+      },
+      "metric": "stats_us",
+      "base": 2243.45,
+      "values": {
+        "A": 1365.9666666666667,
+        "B": 1538.6166666666668
+      },
+      "diff": 11.888107875484152,
+      "ci": [
+        10.938223394190713,
+        14.496954815313746
+      ],
+      "outcome": "A",
+      "judges": {
+        "J0": {
+          "vote": "A",
+          "probs": {
+            "A": 0.72,
+            "B": 0.09,
+            "tie": 0.19
+          },
+          "brier": 0.12260000000000001,
+          "coverage": [
+            true,
+            true
+          ],
+          "ranges": [
+            [
+              850,
+              1680
+            ],
+            [
+              1000,
+              1890
+            ]
+          ]
+        },
+        "J1": {
+          "vote": "A",
+          "probs": {
+            "A": 0.78,
+            "B": 0.08,
+            "tie": 0.14
+          },
+          "brier": 0.0744,
+          "coverage": [
+            true,
+            true
+          ],
+          "ranges": [
+            [
+              840,
+              2100
+            ],
+            [
+              940,
+              2320
+            ]
+          ]
+        },
+        "J2": {
+          "vote": "A",
+          "probs": {
+            "A": 0.54,
+            "B": 0.12,
+            "tie": 0.34
+          },
+          "brier": 0.34159999999999996,
+          "coverage": [
+            true,
+            true
+          ],
+          "ranges": [
+            [
+              800,
+              1500
+            ],
+            [
+              900,
+              1560
+            ]
+          ]
+        }
+      },
+      "noise": 4.682391610763771,
+      "check": {
+        "A": {
+          "status": "ok",
+          "reason": "{\"valid\": 190, \"huge\": 18014398509481985, \"rejected\": 6}"
+        },
+        "B": {
+          "status": "ok",
+          "reason": "{\"valid\": 190, \"huge\": 18014398509481985, \"rejected\": 6}"
+        }
+      },
+      "elapsed": 2.563979148864746
+    },
+    {
+      "k": "r005",
+      "arms": {
+        "A": "M0",
+        "B": "P"
+      },
+      "metric": "tick_ms",
+      "base": 0.8738333333333334,
+      "values": {
+        "A": 0.8224583333333333,
+        "B": 0.8045500000000001
+      },
+      "diff": -2.201381881879301,
+      "ci": [
+        -7.669121903507188,
+        4.783842704948372
+      ],
+      "outcome": "uncertain",
+      "judges": {
+        "J0": {
+          "vote": "tie",
+          "probs": {
+            "A": 0.05,
+            "B": 0.05,
+            "tie": 0.9
+          },
+          "brier": null,
+          "coverage": [
+            true,
+            true
+          ],
+          "ranges": [
+            [
+              0.59,
+              1.75
+            ],
+            [
+              0.59,
+              1.75
+            ]
+          ]
+        },
+        "J1": {
+          "vote": "tie",
+          "probs": {
+            "A": 0.04,
+            "B": 0.04,
+            "tie": 0.92
+          },
+          "brier": null,
+          "coverage": [
+            true,
+            true
+          ],
+          "ranges": [
+            [
+              0.36,
+              1.53
+            ],
+            [
+              0.36,
+              1.53
+            ]
+          ]
+        },
+        "J2": {
+          "vote": "tie",
+          "probs": {
+            "A": 0.04,
+            "B": 0.04,
+            "tie": 0.92
+          },
+          "brier": null,
+          "coverage": [
+            null,
+            null
+          ],
+          "ranges": [
+            null,
+            null
+          ]
+        }
+      },
+      "noise": 20.931711582796723,
+      "check": {
+        "A": {
+          "status": "ok",
+          "reason": "{\"restore\": 8, \"tokens\": 32768, \"cancel_reuse\": 2, \"modes\": [\"hit\", \"blocking\", \"partial\"]}"
+        },
+        "B": {
+          "status": "ok",
+          "reason": "{\"restore\": 8, \"tokens\": 32768, \"cancel_reuse\": 2, \"modes\": [\"hit\", \"blocking\", \"partial\"]}"
+        }
+      },
+      "elapsed": 13.952409029006958
+    }
+  ]
+}

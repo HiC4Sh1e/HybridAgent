@@ -1,0 +1,19 @@
+{
+  "metric": "load_us",
+  "unit": "微秒/页",
+  "direction": "min",
+  "scope": "cpu",
+  "family": "reload",
+  "control": "isolated",
+  "contract": "HybridInfer CPU 49f7d157 起点，独立任务快照 CPU 单线程 旧版恢复材料的 KV 校验与回滚，按任务合同验证后计时。",
+  "min_pairs": 18,
+  "margin": 0.05,
+  "model": "same-default-fresh",
+  "budget": "相同软预算 6次工具 3分钟 1100中文字符",
+  "policy": {},
+  "allow": [
+    "snapshot.py",
+    "scheduler.py",
+    "cache.py"
+  ]
+}

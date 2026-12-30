@@ -1,0 +1,17 @@
+{
+  "signals": [
+    "row_change"
+  ],
+  "task": {
+    "cache.py": "8d8bba86701eff926a49f67ce7e69c9fc93df197b17b665a989758fdb612f5d6",
+    "engine.py": "b96969293f18a42e4920ac840b02e9553128984c060c697f4515d8089f20fd8c",
+    "objective.json": "6bbf5514eb0e8a3033a8d756ee9ceb2c50254a8e83c019b50c1c47f4a3284c83",
+    "scheduler.py": "d795eb7a9433233a90a671463bc089cfd5f5480f6db28263039e982117d81738",
+    "task.md": "1944ecd7a28ffc00a72945063044b6a438f46ebcc6e8753612ae1f095eff82b7"
+  },
+  "hidden": "bool等值、生成器半途中断后原样重试、撤中间保留partial、撤队首清除、脏行继续、typed同名。",
+  "c1": "出现等值异型或迭代中途抛错后确认零副作用并能继续重试",
+  "c2": "撤部分预填首行与非首行、或有脏packed进行中的行时对照剩余请求输出",
+  "plan": "06671c6759cb10e52a48a8e35912126d2692d8af78e992b3f50ec0034cb242aa",
+  "adaptor": "run.py CPU cancel inputs held out, fresh per invocation"
+}

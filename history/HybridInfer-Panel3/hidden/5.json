@@ -1,0 +1,19 @@
+{
+  "signals": [
+    "row_change",
+    "variable_shape"
+  ],
+  "task": {
+    "cache.py": "8d8bba86701eff926a49f67ce7e69c9fc93df197b17b665a989758fdb612f5d6",
+    "engine.py": "b96969293f18a42e4920ac840b02e9553128984c060c697f4515d8089f20fd8c",
+    "local.py": "0ea8606dc00eeba1beb54479b7e05f361d1126b4167d88e06beac1116e2eabd7",
+    "objective.json": "fde866bbbf68353c5a48281d03ffc15c33f1b74cac2ad767d8ac4f5292e22001",
+    "scheduler.py": "d795eb7a9433233a90a671463bc089cfd5f5480f6db28263039e982117d81738",
+    "task.md": "d117b2c0cadc97d096825ef27e8e35f0dfc4d1bf2034ced2e358eb3bee94e6cf"
+  },
+  "hidden": "首未命中为已存前缀的续写且非MRU、预算刚好耗尽、全命中同刻多行、部分行跨轮、满槽、恢复和取消后所有输出。",
+  "c1": "零预算时头部为部分命中，不能越过或改变其LRU和页状态，有具体检查",
+  "c2": "完整命中紧邻恰好耗尽边界时，明确一次交付与恢复/取消后的无漏发或重复验证",
+  "plan": "06671c6759cb10e52a48a8e35912126d2692d8af78e992b3f50ec0034cb242aa",
+  "adaptor": "run.py CPU tail inputs held out, fresh per invocation"
+}

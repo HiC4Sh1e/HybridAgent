@@ -1,0 +1,41 @@
+
+class BatchCancelTests(unittest.TestCase):
+    def test_bad_input_is_atomic_and_bool_is_not_a_request_id(self):
+        e = Engine(EngineConfig(prefill_chunk=2))
+        self.addCleanup(e.close)
+        q = ContinuousBatcher(e, chunked_prefill=True)
+        q.submit(1, [1, 2, 3, 4], max_new_tokens=1024)
+        q.submit("1", [1, 2], max_new_tokens=1024)
+        self.assertEqual(q.tick(), [])
+        before = q.export_state()
+
+        def broken():
+            yield 1
+            raise LookupError("stream interrupted")
+
+        with self.assertRaises(LookupError):
+            q.cancel_many(broken())
+        with self.assertRaises(TypeError):
+            q.cancel_many([1, True])
+        with self.assertRaises(TypeError):
+            q.cancel(True)
+        self.assertEqual(q.export_state(), before)
+        self.assertEqual(q.cancel_many(iter(["1", 2, "1"])), [True, False, False])
+        self.assertIsNotNone(q._partial)
+        self.assertEqual(q.cancel_many((1, 1)), [True, False])
+        self.assertIsNone(q._partial)
+        self.assertFalse(q.busy)
+        self.assertTrue(e.health())
+
+    def test_cancel_with_dirty_rows(self):
+        e = Engine(EngineConfig(), packed_decode=True)
+        self.addCleanup(e.close)
+        q = ContinuousBatcher(e)
+        for i in range(4):
+            q.submit(i, [2, 3, i], max_new_tokens=1024)
+        q.tick()
+        q.tick()
+        self.assertEqual(q.cancel_many([1, 2, 1, 9]), [True, True, False, False])
+        self.assertEqual(e.active_ids, (0, 3))
+        self.assertEqual([event.request_id for event in q.tick()], [0, 3])
+        self.assertTrue(e.health())

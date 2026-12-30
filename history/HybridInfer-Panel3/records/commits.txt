@@ -1,0 +1,8 @@
+98e1ef0bfcbf7f1eddcb5395102bbf6bce25abd8 Add reproducible mixed eight-request replay and document local CPU contracts
+f005bcce54d0be1f39e4af8e5ed30e003bef8452 Cover chunked and legacy restart entry points and exact gap boundaries
+57ac4918c34cf0e6f9efffc17177f9d3daeccd51 Admit exact FIFO cache hits after prefill budget exhaustion and reuse encoded prompts
+d868f9b1b9c53833dd75e6a369fb1b743b42e06d Measure exact token-gap tails without materializing intra-packet zeros
+1798a0d77593d9f53ba2b3d5bc7ebdb97df3456b Check prefix collisions, cancellation survivors and live restore rollback
+bb7774c3075352a57ebcaca24216391bba1544f7 Validate restart headers strictly and check CPU page finiteness before copying
+2986c0ed97a4acd63846a3bb98ecd2cb005a4151 Validate cancellation IDs and support ordered cancellation batches on the CPU branch
+046e293f465386a8a2686fa5a3b1a2df4b198b45 Batch prefix lookup with per-call token probes and ordered LRU touches

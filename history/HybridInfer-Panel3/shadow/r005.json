@@ -1,0 +1,14 @@
+{
+  "A.json": "54a3c3fa4a5171fbb740023342fb1c9bbb75a60f17672b623b8318788d7e17e8",
+  "B.json": "dac27b5061a5370a8497ec1583c4b8dfb31adc6c3dea3212311cafad0616a9d8",
+  "cache.py": "8d8bba86701eff926a49f67ce7e69c9fc93df197b17b665a989758fdb612f5d6",
+  "engine.py": "b96969293f18a42e4920ac840b02e9553128984c060c697f4515d8089f20fd8c",
+  "local.py": "0ea8606dc00eeba1beb54479b7e05f361d1126b4167d88e06beac1116e2eabd7",
+  "objective.json": "fde866bbbf68353c5a48281d03ffc15c33f1b74cac2ad767d8ac4f5292e22001",
+  "rubric/agents/openai.yaml": "8ad991e54f3f82f9c5bd0e087fa31b109775b37662ef1889e9b2c42e3375d17b",
+  "rubric/references/calibration.md": "3f880d9dc65234baa77b80126a31db299c05c42a9d82beedeeae56581b522b36",
+  "rubric/references/verdict.md": "9c886af8074ae8e9f5d39aeda2aa388fc6c0f6e947817273d74bdd5029a56788",
+  "rubric/SKILL.md": "bb67b6fb529bb7a6da0c580a7a4f516f21e1e7400d24ad6b367a0a4f2f57829c",
+  "scheduler.py": "d795eb7a9433233a90a671463bc089cfd5f5480f6db28263039e982117d81738",
+  "task.md": "d117b2c0cadc97d096825ef27e8e35f0dfc4d1bf2034ced2e358eb3bee94e6cf"
+}

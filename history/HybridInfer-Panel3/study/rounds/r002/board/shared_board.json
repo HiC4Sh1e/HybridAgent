@@ -1,0 +1,55 @@
+{
+  "pid": 5248,
+  "deadline": 1798597537.270179,
+  "backend": "proposal-review",
+  "revision": 1,
+  "head": "incumbent",
+  "rejected": 1,
+  "rounds": 1,
+  "stage": "finished",
+  "heartbeat": 1798595090.986706,
+  "progress_at": 1798595090.986706,
+  "options": [
+    "panel"
+  ],
+  "reply_by": 1798597537.270179,
+  "plan_digest": "0f24a5219e1415e56cafc0935f23241c3a382c4fd8ca8b0cd19273eea3f97e73",
+  "scenarios": [
+    "cancel"
+  ],
+  "target": "cancel_us",
+  "request": {
+    "id": "2c0591f3625047bc8e792f89ec429ea2",
+    "op": "try",
+    "revision": 1,
+    "candidate": "panel",
+    "why": "同卷评审与分离验证，冻结后检查正确性和局部成本"
+  },
+  "collected": 2,
+  "total": 2,
+  "last": {
+    "guidance": {
+      "state": "unresolved",
+      "acceptable": false,
+      "design_close": true,
+      "gain_observed": false,
+      "improvement_claim": false,
+      "model_limit": "unproven",
+      "next_step": "不改变题目，检查测量精度或保留未定"
+    },
+    "preferred": "tie",
+    "measured": "uncertain",
+    "outcome": "uncertain",
+    "advice": [
+      "evidence: 不能把噪声范围当成等价范围，优先改善测量精度",
+      "reviewer: 检查定量区间与缺失估计，禁止只扩大区间",
+      "evidence: 缺少可判配对，保持未定，不给评审员记正确",
+      "transfer: 不能作为新设备的发布证据"
+    ],
+    "result": "f342d9c39eb23b9900545226b97f1bb151691a29b103919b57f8a84f2a488cd5"
+  },
+  "accepted": false,
+  "advice": "review evidence",
+  "refresh": false,
+  "adopted": false
+}

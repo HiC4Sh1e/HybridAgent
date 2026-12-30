@@ -1,0 +1,74 @@
+{
+  "config": {
+    "metric": "batch_us",
+    "unit": "微秒/批",
+    "direction": "min",
+    "scope": "cpu",
+    "family": "lookup",
+    "control": "isolated",
+    "contract": "HybridInfer CPU 49f7d157 起点，独立任务快照 CPU 单线程 会话准入时的成批缓存读取，按任务合同验证后计时。",
+    "min_pairs": 18,
+    "margin": 0.05,
+    "model": "same-default-fresh",
+    "budget": "相同软预算 6次工具 3分钟 1100中文字符",
+    "policy": {},
+    "allow": [
+      "cache.py",
+      "engine.py",
+      "snapshot.py"
+    ]
+  },
+  "public": {
+    "cache.py": "8d8bba86701eff926a49f67ce7e69c9fc93df197b17b665a989758fdb612f5d6",
+    "engine.py": "b96969293f18a42e4920ac840b02e9553128984c060c697f4515d8089f20fd8c",
+    "objective.json": "e456fcb678a071388ebc650b00179ccf5537c8fbe516f5505e49949c3c027af6",
+    "snapshot.py": "e36984617adfa77b3ccd8a8fcd906b67faa12b8a02e85179b39bf64413a8deb3",
+    "task.md": "a58f77c5fb2ba1c7c2da466481b0b68090a31b84a5eace9e27126f908c7d436f"
+  },
+  "reviewer": {
+    "agents/openai.yaml": "8ad991e54f3f82f9c5bd0e087fa31b109775b37662ef1889e9b2c42e3375d17b",
+    "references/calibration.md": "92b756cb534ceeb5c3f8b8bc63d5ee026acf7fc225d242778b3284c05c5d6027",
+    "references/verdict.md": "9c886af8074ae8e9f5d39aeda2aa388fc6c0f6e947817273d74bdd5029a56788",
+    "SKILL.md": "bb67b6fb529bb7a6da0c580a7a4f516f21e1e7400d24ad6b367a0a4f2f57829c"
+  },
+  "guided": {
+    "agents/openai.yaml": "3df640f104f2e2346a85dacea6f7e9e13c8bbcd81629b3e772968e8e13bbf2ad",
+    "references/protocol.md": "a22e29bf8379a7d4d0f315bb71d616eb681328600ceecc99068f7fcaa585459d",
+    "references/questions.json": "31b9b311492aa04c841fa46775091c1538c5f98cc2545a11c2c81b1be40a4420",
+    "scripts/bench.py": "534c43a4b595ae144a7589a39f524268fa36c1431d3c0458d258e6648a1e72db",
+    "scripts/commit_log.py": "df9a7dccefe6c4a11f7faafad189457033a0ada34d2d16016ff51247bff1ee64",
+    "SKILL.md": "f2666ad291b2a0ffbd6ef5fc7be0009cc7ab2f3078f1af931053debe451d907f"
+  },
+  "instructions": "1c3f5c91d590eee8bfd881f85c327c7db205851f7f02fbf8b72ded933e7330f0",
+  "tickets": {
+    "T272db3e7": {
+      "arm": "guided",
+      "inputs": {
+        "cache.py": "8d8bba86701eff926a49f67ce7e69c9fc93df197b17b665a989758fdb612f5d6",
+        "engine.py": "b96969293f18a42e4920ac840b02e9553128984c060c697f4515d8089f20fd8c",
+        "guide/agents/openai.yaml": "3df640f104f2e2346a85dacea6f7e9e13c8bbcd81629b3e772968e8e13bbf2ad",
+        "guide/references/protocol.md": "a22e29bf8379a7d4d0f315bb71d616eb681328600ceecc99068f7fcaa585459d",
+        "guide/references/questions.json": "31b9b311492aa04c841fa46775091c1538c5f98cc2545a11c2c81b1be40a4420",
+        "guide/scripts/bench.py": "534c43a4b595ae144a7589a39f524268fa36c1431d3c0458d258e6648a1e72db",
+        "guide/scripts/commit_log.py": "df9a7dccefe6c4a11f7faafad189457033a0ada34d2d16016ff51247bff1ee64",
+        "guide/SKILL.md": "f2666ad291b2a0ffbd6ef5fc7be0009cc7ab2f3078f1af931053debe451d907f",
+        "instructions.md": "1c3f5c91d590eee8bfd881f85c327c7db205851f7f02fbf8b72ded933e7330f0",
+        "objective.json": "e456fcb678a071388ebc650b00179ccf5537c8fbe516f5505e49949c3c027af6",
+        "snapshot.py": "e36984617adfa77b3ccd8a8fcd906b67faa12b8a02e85179b39bf64413a8deb3",
+        "task.md": "a58f77c5fb2ba1c7c2da466481b0b68090a31b84a5eace9e27126f908c7d436f"
+      }
+    },
+    "T2d0e9f88": {
+      "arm": "plain",
+      "inputs": {
+        "cache.py": "8d8bba86701eff926a49f67ce7e69c9fc93df197b17b665a989758fdb612f5d6",
+        "engine.py": "b96969293f18a42e4920ac840b02e9553128984c060c697f4515d8089f20fd8c",
+        "instructions.md": "1c3f5c91d590eee8bfd881f85c327c7db205851f7f02fbf8b72ded933e7330f0",
+        "objective.json": "e456fcb678a071388ebc650b00179ccf5537c8fbe516f5505e49949c3c027af6",
+        "snapshot.py": "e36984617adfa77b3ccd8a8fcd906b67faa12b8a02e85179b39bf64413a8deb3",
+        "task.md": "a58f77c5fb2ba1c7c2da466481b0b68090a31b84a5eace9e27126f908c7d436f"
+      }
+    }
+  },
+  "at": 1798593897.1954806
+}

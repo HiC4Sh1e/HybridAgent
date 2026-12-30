@@ -1,0 +1,119 @@
+{
+  "mapping": {
+    "X01": {
+      "k": "r003",
+      "role": "P",
+      "path": "study/rounds/r003/review/A.json",
+      "hash": "3472781b74f0c193abf4477a08c445d1f5abd6ee2443a4cc21b932c0b76a8f52"
+    },
+    "X02": {
+      "k": "r003",
+      "role": "J1",
+      "path": "mirror/r003/verdict.json",
+      "hash": "5fcdc3090b3c1e53fc5d11eb8b85d506da347601aa1d853563f90c9d4842bdde"
+    },
+    "X03": {
+      "k": "r004",
+      "role": "O1",
+      "path": "extra/r004/Ted59b95f/proposal.json",
+      "hash": "06ac86d54901383efcbb14b9aa24e028a420a075b32cf9b57359eaef3a3d7e75"
+    },
+    "X04": {
+      "k": "r003",
+      "role": "J0",
+      "path": "study/rounds/r003/review/verdict.json",
+      "hash": "85eb4b2b60852fde5f988a932207f5dd276f475faa670bfb2a6f624e1707c3ff"
+    },
+    "X05": {
+      "k": "r003",
+      "role": "M1",
+      "path": "extra/r003/T2a02bfa3/proposal.json",
+      "hash": "8fb2675365e185fce6e6b0957574b83beed6581a6b8e62dc54d0dc357a73e322"
+    },
+    "X06": {
+      "k": "r004",
+      "role": "P",
+      "path": "study/rounds/r004/review/B.json",
+      "hash": "dfbda4aa04a6ccc4ff317f355c96524240da8ca67913a5f9922d1c172e92c508"
+    },
+    "X07": {
+      "k": "r004",
+      "role": "M0",
+      "path": "study/rounds/r004/review/A.json",
+      "hash": "0e905b7b3ba1a308f66a6d1c57847af449186c10567ffa142f039e8807abcbce"
+    },
+    "X08": {
+      "k": "r004",
+      "role": "J2",
+      "path": "shadow/r004/verdict.json",
+      "hash": "17adcacb2daf42af6fcb5ece8216ae2384e32b6f531bc42cb4ba3144bebcf3b8"
+    },
+    "X09": {
+      "k": "r003",
+      "role": "M0",
+      "path": "study/rounds/r003/review/B.json",
+      "hash": "e230d4e1da3cfd7b3bba90d9cd82023529a530db558fe32ad7c766e89c71257c"
+    },
+    "X10": {
+      "k": "r003",
+      "role": "O1",
+      "path": "extra/r003/T439b3629/proposal.json",
+      "hash": "d09242554ec18563b2f6b0fe357cbbdf4811ca7edbb8e2f107f6586e47991ee1"
+    },
+    "X11": {
+      "k": "r003",
+      "role": "O0",
+      "path": "extra/r003/T649ef2cc/proposal.json",
+      "hash": "e9943831a3e5e267abb19c80e230bef1785101ce9391c100880cbbdf9f953d9b"
+    },
+    "X12": {
+      "k": "r004",
+      "role": "J0",
+      "path": "study/rounds/r004/review/verdict.json",
+      "hash": "ab72387dc80c2516b820f93288b6183996ff843b871352d4ee4c715add1c8650"
+    },
+    "X13": {
+      "k": "r004",
+      "role": "J1",
+      "path": "mirror/r004/verdict.json",
+      "hash": "6b891d8aafd5ad99840544b2031ae68247b1024784d1abbb4e15f55ed4538971"
+    },
+    "X14": {
+      "k": "r003",
+      "role": "J2",
+      "path": "shadow/r003/verdict.json",
+      "hash": "57cfbd514f697b73d9e8bb1899a826e80bd0c55257ca1830a9f681af2ebdef4e"
+    },
+    "X15": {
+      "k": "r004",
+      "role": "O0",
+      "path": "extra/r004/T24574fde/proposal.json",
+      "hash": "a5ad4a1c2aa0eb6fcaaba8c255e356a8f15d2c799b4200626dde25130934fb20"
+    },
+    "X16": {
+      "k": "r004",
+      "role": "M1",
+      "path": "extra/r004/T9486cd03/proposal.json",
+      "hash": "5fbb7687bfddcf1a82c9955608146c593ef81e1e8ba89c05af53ab1010c53b62"
+    }
+  },
+  "tree": {
+    "read.md": "3386d88fd20db641d4b8136473c7274192b88ea47fcc0f1290a675b74416cfdc",
+    "X01.json": "41a7a2bf38217c9939a6af79a8dc9e3b469ca7943651bcc39d662eada68d8563",
+    "X02.json": "58c96ab61eec58090dec779ded0a845c024f2c42ac19e912aebeb6a502015cf4",
+    "X03.json": "80ce4efa888757b8190537728c16f9d47605ddd52eac363c05b66d7708edf1c3",
+    "X04.json": "65b553fe74d9b28239ae97930a7d40bbba98a7c04edca1b9eaad3944e4dc2a44",
+    "X05.json": "7ce0e9fbb2bd27c5b2d0e6c0eb66b6daeed7884bdf8217395a83568bc32791de",
+    "X06.json": "f450d7a8504c78bfb19d6fdb183bd06b023f074cfaaaf133497a99887d6e6bf0",
+    "X07.json": "88c82e9690a27ba99caf8b7f3bec90b70c38571c33f35871c2306fbe3de0344f",
+    "X08.json": "7e977fcdef0876c5b63f156f43c1baff0698459431f65aadb8dc94d668c095fe",
+    "X09.json": "967c3755b58d763649c4b94360ad0807ef94fb80f6e84d4a935c8f9fd6b4751e",
+    "X10.json": "91cda165a3b081ea0a8812a0e35c1c5b6ff985377cd21ba94f24983baf8c2411",
+    "X11.json": "c8174e06f6a42d14f34605fdba56bf3da0d0a51b01bba6fc42750735523111c1",
+    "X12.json": "5546939f4358d24c1a56c3b4721822e56b7938e0f2385379c91ba2d3ff2fa28a",
+    "X13.json": "6a48fb03a367037eb2dcae6484c0a720e6b2f0646a196f7388c93ed2fecc3774",
+    "X14.json": "cc93969c6878e14fc83475d38c6c66aa692b553d9fed54d397ba3489f80ec82a",
+    "X15.json": "f9e7e0e5ec9519af00c881423e1e058f180bb4fbd8769ad62a5fb7eab6352def",
+    "X16.json": "1562ee7b1b8d2c7bb53873751c53f9b98d5b128c440df248cc125eb617e7011b"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "signals": [
+    "prefix_fork"
+  ],
+  "task": {
+    "cache.py": "8d8bba86701eff926a49f67ce7e69c9fc93df197b17b665a989758fdb612f5d6",
+    "engine.py": "b96969293f18a42e4920ac840b02e9553128984c060c697f4515d8089f20fd8c",
+    "objective.json": "e456fcb678a071388ebc650b00179ccf5537c8fbe516f5505e49949c3c027af6",
+    "snapshot.py": "e36984617adfa77b3ccd8a8fcd906b67faa12b8a02e85179b39bf64413a8deb3",
+    "task.md": "a58f77c5fb2ba1c7c2da466481b0b68090a31b84a5eace9e27126f908c7d436f"
+  },
+  "hidden": "1/8/128，触摸A B A，嵌套最长，超过桶宽的同尾冲突，快照取回淘汰，8路逐枚续写。",
+  "c1": "多次命中同一键和另一键交错时最终顺序须能决定下一次淘汰，给出次序反例或定向检验",
+  "c2": "同尾或首部重复的不同整键与嵌套键显式核对，且能说明恢复后结果一致",
+  "plan": "06671c6759cb10e52a48a8e35912126d2692d8af78e992b3f50ec0034cb242aa",
+  "adaptor": "run.py CPU lookup inputs held out, fresh per invocation"
+}

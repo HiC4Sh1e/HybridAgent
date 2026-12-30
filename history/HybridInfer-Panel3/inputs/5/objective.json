@@ -1,0 +1,20 @@
+{
+  "metric": "tick_ms",
+  "unit": "毫秒/轮",
+  "direction": "min",
+  "scope": "cpu",
+  "family": "tail",
+  "control": "isolated",
+  "contract": "HybridInfer CPU 49f7d157 起点，独立任务快照 CPU 单线程 预算耗尽时的零工作请求补位，按任务合同验证后计时。",
+  "min_pairs": 18,
+  "margin": 0.05,
+  "model": "same-default-fresh",
+  "budget": "相同软预算 6次工具 3分钟 1100中文字符",
+  "policy": {},
+  "allow": [
+    "cache.py",
+    "engine.py",
+    "scheduler.py",
+    "local.py"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "metric": "batch_us",
+  "unit": "微秒/批",
+  "direction": "min",
+  "scope": "cpu",
+  "family": "lookup",
+  "control": "isolated",
+  "contract": "HybridInfer CPU 49f7d157 起点，独立任务快照 CPU 单线程 会话准入时的成批缓存读取，按任务合同验证后计时。",
+  "min_pairs": 18,
+  "margin": 0.05,
+  "model": "same-default-fresh",
+  "budget": "相同软预算 6次工具 3分钟 1100中文字符",
+  "policy": {},
+  "allow": [
+    "cache.py",
+    "engine.py",
+    "snapshot.py"
+  ]
+}

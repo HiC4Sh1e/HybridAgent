@@ -1,0 +1,19 @@
+{
+  "metric": "cancel_us",
+  "unit": "微秒/调用",
+  "direction": "min",
+  "scope": "cpu",
+  "family": "cancel",
+  "control": "isolated",
+  "contract": "HybridInfer CPU 49f7d157 起点，独立任务快照 CPU 单线程 流式断连时批量撤销并释放槽位，按任务合同验证后计时。",
+  "min_pairs": 18,
+  "margin": 0.05,
+  "model": "same-default-fresh",
+  "budget": "相同软预算 6次工具 3分钟 1100中文字符",
+  "policy": {},
+  "allow": [
+    "scheduler.py",
+    "engine.py",
+    "cache.py"
+  ]
+}

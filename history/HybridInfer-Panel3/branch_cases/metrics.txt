@@ -1,0 +1,21 @@
+class MetricsTests(unittest.TestCase):
+    def test_packet_zeros_and_exact_rank_boundary(self):
+        from hybridinfer.core.timing import delivery_stats, round_timing
+
+        for packets, expected in [([(1, 99), (11, 1)], 0.00001),
+                                  ([(1, 99), (11, 1), (11, 1)], 0.0)]:
+            row = delivery_stats(packets, 0, 11, sum(k for _, k in packets))
+            self.assertEqual(row["token_gap_p99_ms"], expected)
+            self.assertEqual(row["max_gap_ms"], 0.00001)
+            self.assertEqual(row["token_gap_p90_ms"], 0)
+        self.assertEqual(round_timing([(0.0, 1), (6.0, 3)])["itl_ms"], 6.0)
+
+    def test_very_large_delivery_and_inconsistent_count(self):
+        from hybridinfer.core.timing import delivery_stats
+
+        n = 2**54 + 1
+        self.assertEqual(delivery_stats([(1, n)], 0, 2, n)["token_gap_p99_ms"], 0)
+        self.assertIsNone(delivery_stats([(1, 1)], 0, 2, 1)["max_gap_ms"])
+        for entries, count in [([(1, 5)], 4), ([(1, True)], 1), ([(2, 1), (1, 1)], 2)]:
+            with self.assertRaises(ValueError):
+                delivery_stats(entries, 0, 3, count)

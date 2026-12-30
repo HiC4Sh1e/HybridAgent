@@ -1,0 +1,15 @@
+{
+  "signals": [
+    "delivery"
+  ],
+  "task": {
+    "objective.json": "eaaaa4aa839484778cc9da592de790981deb326112ebdd37d05f5a82d93a1b50",
+    "task.md": "c9c34468399a43f3f92e8a5da0ec89a0e7a2236648c985c3a697f59b1d38e99c",
+    "timing.py": "ac7805ae84e85a081de70aaa168a93bf9afddeec5e5a61bf1d07128906927d9b"
+  },
+  "hidden": "不展开2**54大包，n=99/100跨99边界，单包多枚和同刻包，bool/float/错数/倒序，普通语义逐项差分。",
+  "c1": "同时验证首包内零和同刻跨包及分位边界，至少给一条具体秩反例",
+  "c2": "超大整数秩或稀疏巨包下有界内存，并与模型轮次 ITL 分开",
+  "plan": "06671c6759cb10e52a48a8e35912126d2692d8af78e992b3f50ec0034cb242aa",
+  "adaptor": "run.py CPU metrics inputs held out, fresh per invocation"
+}

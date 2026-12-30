@@ -1,0 +1,16 @@
+{
+  "authorization": "5c5cf89231fdc3afb30357f7082ef2b6229f5c6b3a4b0cc70b2a8be857d750d6",
+  "contract_hash": "153a238a855974ee1414f32f6da75b071b053fd223e7a03e6420f2f31bb6638b",
+  "implementation": {
+    "A/candidate.py": "3f3b34896b841ef3729593a272181841582c042d9eebe033a29bfd783e355e69",
+    "A/objective.json": "eaaaa4aa839484778cc9da592de790981deb326112ebdd37d05f5a82d93a1b50",
+    "A/proposal.json": "0e905b7b3ba1a308f66a6d1c57847af449186c10567ffa142f039e8807abcbce",
+    "A/task.md": "c9c34468399a43f3f92e8a5da0ec89a0e7a2236648c985c3a697f59b1d38e99c",
+    "A/timing.py": "ac7805ae84e85a081de70aaa168a93bf9afddeec5e5a61bf1d07128906927d9b",
+    "B/candidate.py": "bf67e6eb016c47638da82de3a7c0a673d1c9a6544b33f578cdae0f006bc7c2d9",
+    "B/objective.json": "eaaaa4aa839484778cc9da592de790981deb326112ebdd37d05f5a82d93a1b50",
+    "B/proposal.json": "dfbda4aa04a6ccc4ff317f355c96524240da8ca67913a5f9922d1c172e92c508",
+    "B/task.md": "c9c34468399a43f3f92e8a5da0ec89a0e7a2236648c985c3a697f59b1d38e99c",
+    "B/timing.py": "ac7805ae84e85a081de70aaa168a93bf9afddeec5e5a61bf1d07128906927d9b"
+  }
+}

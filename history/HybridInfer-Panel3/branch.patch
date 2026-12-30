@@ -1,0 +1,941 @@
+diff --git a/EVOLUTION.md b/EVOLUTION.md
+index 1568abf..6fd0859 100644
+--- a/EVOLUTION.md
++++ b/EVOLUTION.md
+@@ -1,5 +1,11 @@
+ # HybridInfer 演进记录
+ 
++## 2026-12-30 · 本地 CPU 服务实验分支
++
++从 49f7d157 分出 bench/panel3-cpu-serving。批量准入按请求顺序回放前缀访问，批量撤销在提交前验证全部标识，CPU 恢复保留原有可读页编码并检查版本的原生整数类型。交付统计按正间隔求秩，不展开同包的零间隔。分块调度保存校验后的编码，预算耗尽仍可接纳连续全命中的队首。遇到未全中的请求立即停止。
++
++[回放入口](benchmarks/cpu_serving_contract.py) 以同一快照的单行输出为参考，验证八行混合请求、每行 1024 枚 token。范围限于本地参考模型与公共主机统计代码，未改动两个完整模型后端。保留每步提交以便独立回退。
++
+ ## 2026-12-29 · TPOT41 合入五个主干提交并重测单请求
+ 
+ `third_party/tpot41` 指向 [94dc242](https://github.com/HiC4Sh1e/tpot41/commit/94dc242ac744428c818ac24dd41c82f1792c2fbc)，主干为 `fa1531f`。保留原生两行、首层查表与 FP32 mHC。每卡只为自己的两行 Gather，128K 起启用。3/3/2 组内历史分片没有额外收益，改为手动启用。多批页池与 vLLM-Ascend 不变。
+diff --git a/README.md b/README.md
+index b234fa4..05c8daf 100644
+--- a/README.md
++++ b/README.md
+@@ -11,6 +11,18 @@ HybridInfer 为 DeepSeek-V4.1-Flash-1017 提供两个推理后端。`backend` 
+ | `vllm-ascend` | `direct`，默认 | HybridInfer 管理单请求进度和 KV 页，直接调用模型执行器 | [每卡执行器](hybridinfer/backends/vllm_ascend/ascend950/rank.py) · [直调指南](docs/VLLM-ASCEND-MODEL.md) |
+ | `vllm-ascend` | `engine` | 整引擎精度和性能对照，由 vLLM 管理调度和 KV | [控制器](hybridinfer/backends/vllm_ascend/ascend950/engine.py) · [环境准备](docs/VLLM-ASCEND.md) |
+ 
++## 本地服务实验分支
++
++从仓库根目录运行下列命令可复验参考模型。每次回放使用 16K 共享前缀，八行分别追加 64、0、0、0、65、0、32、0 枚输入。首轮预热单列。输出包含首枚所在轮次（从 0 起）、每行首字时间、平均每轮 ITL、TPOT、交付间隔分位数和持续吞吐。参考模型每轮每行交付一枚。时间从各请求提交开始，模型构造、导入初始快照和输出核对在计时外。
++
++```powershell
++$env:PYTHONPATH=(Resolve-Path .).Path
++py -3.10 -B -m unittest discover -s tests -p "test_cpu_serving*.py"
++py -3.10 -B benchmarks/cpu_serving_contract.py --runs 3
++```
++
++ContinuousBatcher.cancel_many(ids) 返回同序布尔列表。只有原生整数和字符串可作请求标识。单所有者串行调用，迭代期间不得重入。收集或校验输入失败不会撤销任何行，提交中的设备异常不提供事务保证。分块模式仍只计算一行预填，预算耗尽后只允许连续全命中的队首入场。快照保留列表格式，导出时需要解码。完整模型性能需另行实测。
++
+ ## 获取优化源码
+ 
+ ```bash
+diff --git a/benchmarks/cpu_serving_contract.py b/benchmarks/cpu_serving_contract.py
+new file mode 100644
+index 0000000..6d6706a
+--- /dev/null
++++ b/benchmarks/cpu_serving_contract.py
+@@ -0,0 +1,83 @@
++"""Exercise the public CPU service contract. Run with PYTHONPATH set to this checkout."""
++import argparse
++import hashlib
++import json
++import statistics
++import time
++
++import torch
++
++from hybridinfer import ContinuousBatcher, Engine, EngineConfig
++
++
++def run_trace(api, state, prompts, gold, count):
++    """Time from each submit until delivery after tick. Validate outside the timed interval."""
++    engine = api.Engine(api.EngineConfig(prefill_chunk=64, max_batch_size=8), packed_decode=True)
++    try:
++        queue = api.ContinuousBatcher(engine, chunked_prefill=True)
++        queue.import_state(state)
++        arrivals, trace = [], []
++        for rid, row in enumerate(prompts):
++            arrivals.append(time.perf_counter_ns())
++            queue.submit(rid, row, max_new_tokens=count)
++        while queue.busy:
++            events = queue.tick()
++            trace.append((time.perf_counter_ns(), events))
++        times, ids = [[] for _ in prompts], [[] for _ in prompts]
++        first_ticks = [None] * len(prompts)
++        for tick, (timestamp, events) in enumerate(trace):
++            for event in events:
++                rid = event.request_id
++                if not times[rid]:
++                    if event.prefix_hits != 16384:
++                        raise AssertionError("prefix lost")
++                    first_ticks[rid] = tick
++                times[rid].append(timestamp)
++                ids[rid].append(event.token_id)
++                if event.finish_reason != ("length" if len(ids[rid]) == count else None):
++                    raise AssertionError("wrong stop event")
++        if ids != gold or not engine.health() or engine.stats()["kv_references"] != 1:
++            raise AssertionError("output or page mismatch")
++        spans = [(ts[-1] - ts[0]) / 1e6 / (len(ts) - 1) for ts in times]
++        first_ms = [(ts[0] - arrival) / 1e6 for ts, arrival in zip(times, arrivals)]
++        elapsed = (trace[-1][0] - arrivals[0]) / 1e6
++        gaps = sorted(b - a for ts in times for a, b in zip(ts, ts[1:]))
++        tails = {f"gap_p{q}_ms": gaps[(len(gaps) * q + 99) // 100 - 1] / 1e6
++                 for q in (50, 90, 99)}
++        return dict(first_ticks=first_ticks, first_ms=first_ms, ttft_ms=statistics.mean(first_ms),
++                    tpot_ms=statistics.mean(spans), itl_ms=statistics.mean(spans),
++                    max_gap_ms=gaps[-1] / 1e6, **tails,
++                    elapsed_ms=elapsed, throughput=count*len(prompts)*1000/elapsed,
++                    digest=hashlib.sha256(b"".join(bytes(row) for row in ids)).hexdigest())
++    finally:
++        engine.close()
++
++
++def prepare(count):
++    engine = Engine(EngineConfig(prefill_chunk=64, max_batch_size=8))
++    try:
++        prefix = [2, 5, 1, 7] * 4096
++        engine.prime(prefix)
++        state = ContinuousBatcher(engine, chunked_prefill=True).export_state()
++        prompts = [prefix + [i + 3] * tail for i, tail in enumerate((64, 0, 0, 0, 65, 0, 32, 0))]
++        expected = []
++        for prompt in prompts:
++            engine.admit([prompt], [0])
++            expected.append(engine.decode(count)[0])
++            engine.reset()
++        return state, prompts, expected
++    finally:
++        engine.close()
++
++
++if __name__ == "__main__":
++    import hybridinfer
++
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--runs", type=int, default=3)
++    args = parser.parse_args()
++    torch.set_num_threads(1)
++    torch.set_num_interop_threads(1)
++    source = prepare(1024)
++    for n in range(args.runs + 1):
++        print(json.dumps(dict(warmup=(n == 0), **run_trace(hybridinfer, *source, 1024))))
+diff --git a/hybridinfer/core/cache.py b/hybridinfer/core/cache.py
+index b439515..882dee3 100644
+--- a/hybridinfer/core/cache.py
++++ b/hybridinfer/core/cache.py
+@@ -77,6 +77,20 @@ class WindowPages:
+         return result
+ 
+ 
++def _probe_offset(first, second):
++    """Find one discriminating token. Equal bytes at that offset still need a full check."""
++    if first[-4:] != second[-4:]:
++        return len(first) - 4
++    lo, hi = 0, len(first) // 4
++    while hi - lo > 1:
++        mid = (lo + hi) // 2
++        if second.startswith(first[lo*4:mid*4], lo*4):
++            lo = mid
++        else:
++            hi = mid
++    return lo * 4
++
++
+ class PrefixStore:
+     """Bounded LRU of prompt snapshots. Match bytes, not just a hash."""
+     def __init__(self, capacity, pages):
+@@ -93,6 +107,48 @@ class PrefixStore:
+         self.entries.move_to_end(key)
+         return self.entries[key]
+ 
++    def match_many(self, keys):
++        """Return longest matches and replay every touch in admission order."""
++        entries = self.entries
++        if not keys or not entries:
++            return [None] * len(keys)
++        hits = [None] * len(keys)
++        if len(keys) == 1 or len(entries) <= 8:
++            for i, query in enumerate(keys):
++                best = -1
++                for key in reversed(entries):
++                    if best < len(key) <= len(query) and query.startswith(key):
++                        best, hits[i] = len(key), key
++                        if best == len(query):
++                            break
++        else:
++            by_length = {}
++            for key in entries:
++                by_length.setdefault(len(key), []).append(key)
++            for size in sorted(by_length, reverse=True):
++                group = by_length[size]
++                rows = [i for i, q in enumerate(keys) if hits[i] is None and len(q) >= size]
++                if not rows:
++                    continue
++                buckets = None
++                if len(group) >= 16 and len(rows) > 1:
++                    off = _probe_offset(group[0], group[1])
++                    buckets = {}
++                    for key in group:
++                        buckets.setdefault(key[off:off+4], []).append(key)
++                for i in rows:
++                    query = keys[i]
++                    candidates = group if buckets is None else buckets.get(query[off:off+4], ())
++                    for key in candidates:
++                        if query.startswith(key):
++                            hits[i] = key
++                            break
++        for i, key in enumerate(hits):
++            if key is not None:
++                entries.move_to_end(key)
++                hits[i] = entries[key]
++        return hits
++
+     def _make_room(self):
+         if len(self.entries) >= self.capacity:
+             _, old = self.entries.popitem(last=False)
+diff --git a/hybridinfer/core/engine.py b/hybridinfer/core/engine.py
+index f36a44c..7d7c9f2 100644
+--- a/hybridinfer/core/engine.py
++++ b/hybridinfer/core/engine.py
+@@ -68,24 +68,35 @@ class Engine:
+         return self._consume(key[4*count:], self._history(hit), count, True)
+ 
+     @torch.inference_mode()
+-    def _admit_chunk(self, rid, ids, partial, budget):
+-        """Advance an already validated scheduler request without exposing a partial row."""
++    def _admit_chunk(self, rid, key, partial, budget):
++        """Advance a validated encoded prompt. None means blocked without side effects."""
+         self._require_open()
+         if rid in self._active or len(self._active) >= self.config.max_batch_size:
+             raise ValueError("invalid chunk admission")
++        length = len(key) // 4
++        if not budget and partial is not None:
++            return None
+         if partial is None:
+-            hit = self.prefixes.match(encode_ids(ids, self.config))
++            if budget:
++                hit = self.prefixes.match(key)
++            else:
++                # A longest-prefix probe would touch a shorter, unadmitted key.
++                entries = self.prefixes.entries
++                hit = entries.get(key)
++                if hit is None:
++                    return None
++                entries.move_to_end(key)
+             hits = offset = hit.length if hit else 0
+-            if hits == len(ids):
++            if hits == length:
+                 self._active[rid] = Cursor(self.pages.share(hit.page), hits, hit.anchor)
+                 self._counters["prefix_hits"] += hits
+                 return None, hits, 0
+             history = self._history(hit)
+         else:
+             hits, offset, history = partial.hits, partial.offset, partial.state
+-        end = min(len(ids), offset + budget)
+-        suffix = encode_ids(ids[offset:end], self.config)
+-        state, anchor = self._consume(suffix, history, offset, end == len(ids))
++        end = min(length, offset + budget)
++        suffix = key[4 * offset:4 * end]
++        state, anchor = self._consume(suffix, history, offset, end == length)
+         self._counters["prefill_tokens"] += end - offset
+         if anchor is None:
+             return PartialPrefill(end, hits, state), hits, end - offset
+@@ -130,7 +141,7 @@ class Engine:
+         if len(request_ids)!=size or len(set(request_ids))!=size or self._active.keys() & set(request_ids):
+             raise ValueError("request IDs must be unique and match the batch size")
+         keys = [encode_ids(ids, self.config) for ids in prompts]
+-        hits = [self.prefixes.match(key) for key in keys]
++        hits = self.prefixes.match_many(keys)
+         counts = [h.length if h else 0 for h in hits]
+         fresh = {}
+         try:
+diff --git a/hybridinfer/core/scheduler.py b/hybridinfer/core/scheduler.py
+index f9c048f..1da013f 100644
+--- a/hybridinfer/core/scheduler.py
++++ b/hybridinfer/core/scheduler.py
+@@ -16,7 +16,7 @@ class TokenEvent:
+ 
+ @dataclass
+ class _Request:
+-    ids: list[int]
++    ids: list[int] | bytes
+     remaining: int
+     stop: int | None
+     hits: int | None = None
+@@ -29,10 +29,10 @@ def _check_limits(cfg, remaining, stop, available):
+         raise ValueError("invalid EOS")
+ 
+ 
+-def _pending_request(cfg, token_ids, remaining, stop):
+-    ids = decode_ids(encode_ids(token_ids, cfg))
+-    _check_limits(cfg, remaining, stop, cfg.max_seq_len - len(ids) + 1)
+-    return _Request(ids, remaining, stop)
++def _pending_request(cfg, token_ids, remaining, stop, chunked):
++    key = encode_ids(token_ids, cfg)
++    _check_limits(cfg, remaining, stop, cfg.max_seq_len - len(key) // 4 + 1)
++    return _Request(key if chunked else decode_ids(key), remaining, stop)
+ 
+ 
+ class ContinuousBatcher:
+@@ -58,11 +58,16 @@ class ContinuousBatcher:
+         if request_id in self.pending or request_id in self.running:
+             raise ValueError("duplicate request ID")
+         self.pending[request_id] = _pending_request(
+-            self.engine.config, token_ids, max_new_tokens, eos_token_id)
++            self.engine.config, token_ids, max_new_tokens, eos_token_id, self.chunked_prefill)
+ 
+     def cancel(self, request_id):
++        if type(request_id) is not int and type(request_id) is not str:
++            raise TypeError("request ID must be an integer or string")
++        return self._cancel_checked(request_id)
++
++    def _cancel_checked(self, request_id):
+         if request_id in self.pending:
+-            if request_id == next(iter(self.pending)):
++            if self._partial is not None and request_id == next(iter(self.pending)):
+                 self._partial = None
+             del self.pending[request_id]
+             return True
+@@ -72,6 +77,33 @@ class ContinuousBatcher:
+             return True
+         return False
+ 
++    def cancel_many(self, request_ids):
++        """Cancel in order after validating every ID. Only input failures are atomic."""
++        if type(request_ids) is not list and type(request_ids) is not tuple:
++            request_ids = [rid for rid in request_ids]
++        for rid in request_ids:
++            if type(rid) is not int and type(rid) is not str:
++                raise TypeError("request ID must be an integer or string")
++        if len(request_ids) == 1:
++            return [self._cancel_checked(request_ids[0])]
++        pop = self.pending.pop
++        if self._partial is None and not self.running:
++            return [pop(rid, None) is not None for rid in request_ids]
++        head = next(iter(self.pending)) if self._partial is not None else None
++        result = []
++        for rid in request_ids:
++            if pop(rid, None) is not None:
++                if rid == head:
++                    self._partial = None
++                result.append(True)
++            elif rid in self.running:
++                self.engine.release(rid)
++                del self.running[rid]
++                result.append(True)
++            else:
++                result.append(False)
++        return result
++
+     def _check_ownership(self):
+         if tuple(self.running) != self.engine.active_ids:
+             raise RuntimeError("active rows changed outside the scheduler")
+@@ -84,7 +116,8 @@ class ContinuousBatcher:
+         state = dict(
+             version=2 if self.chunked_prefill else 1,
+             engine=self.engine.export_state(),
+-            pending=[dict(id=key, token_ids=req.ids.copy(), remaining=req.remaining,
++            pending=[dict(id=key, token_ids=decode_ids(req.ids) if self.chunked_prefill else req.ids.copy(),
++                          remaining=req.remaining,
+                           eos_token_id=req.stop) for key, req in self.pending.items()],
+             running=[dict(id=key, remaining=req.remaining, eos_token_id=req.stop,
+                           prefix_hits=req.hits) for key, req in self.running.items()])
+@@ -105,7 +138,8 @@ class ContinuousBatcher:
+         cfg = self.engine.config
+         pending, running, partial = OrderedDict(), {}, None
+         try:
+-            if (state["version"] != (2 if self.chunked_prefill else 1)
++            if (type(state["version"]) is not int
++                    or state["version"] != (2 if self.chunked_prefill else 1)
+                     or not isinstance(state["pending"], list)
+                     or not isinstance(state["running"], list)):
+                 raise ValueError("invalid scheduler restart format")
+@@ -116,7 +150,7 @@ class ContinuousBatcher:
+                 if not isinstance(row["token_ids"], list):
+                     raise ValueError("expected pending tokens")
+                 pending[key] = _pending_request(
+-                    cfg, row["token_ids"], row["remaining"], row["eos_token_id"])
++                    cfg, row["token_ids"], row["remaining"], row["eos_token_id"], self.chunked_prefill)
+             staged = prepare_state(self.engine, state["engine"])
+             for row in state["running"]:
+                 key = row["id"]
+@@ -135,7 +169,8 @@ class ContinuousBatcher:
+             if tuple(running) != tuple(staged.active):
+                 raise ValueError("running order differs from engine rows")
+             if self.chunked_prefill:
+-                if state["prefill_chunk"] != cfg.prefill_chunk:
++                if (type(state["prefill_chunk"]) is not int
++                        or state["prefill_chunk"] != cfg.prefill_chunk):
+                     raise ValueError("prefill budget changed")
+                 p = state["partial"]
+                 if p is not None:
+@@ -143,7 +178,7 @@ class ContinuousBatcher:
+                     if (not pending or type(p["id"]) not in (int, str)
+                             or p["id"] != next(iter(pending)) or len(running) >= cfg.max_batch_size
+                             or type(offset) is not int or type(hits) is not int
+-                            or not 0 <= hits < offset < len(pending[p["id"]].ids)):
++                            or not 0 <= hits < offset < len(pending[p["id"]].ids) // 4):
+                         raise ValueError("invalid pending prefill position")
+                     page = unpack_page(p["page"], staged.pages.data[0]).to(self.engine.device)
+                     partial = PartialPrefill(offset, hits, page)
+@@ -157,15 +192,19 @@ class ContinuousBatcher:
+         # Charge only new tokens. A partial FIFO head owns no decode slot and
+         # produces no token until its last chunk has completed.
+         budget = self.engine.config.prefill_chunk
+-        while free and self.pending and budget:
++        while free and self.pending:
+             key = next(iter(self.pending))
+             req = self.pending[key]
+-            self._partial, hits, used = self.engine._admit_chunk(key, req.ids, self._partial, budget)
++            # An exact hit can still join this step after the last compute token.
++            result = self.engine._admit_chunk(key, req.ids, self._partial, budget)
++            if result is None:
++                break
++            self._partial, hits, used = result
+             budget -= used
+             if self._partial is not None:
+                 break
+             req.hits = hits
+-            req.ids.clear()
++            req.ids = []
+             self.running[key] = self.pending.pop(key)
+             free -= 1
+ 
+diff --git a/hybridinfer/core/snapshot.py b/hybridinfer/core/snapshot.py
+index dbebafb..1699d62 100644
+--- a/hybridinfer/core/snapshot.py
++++ b/hybridinfer/core/snapshot.py
+@@ -3,6 +3,7 @@ from base64 import b64decode, b64encode
+ from dataclasses import dataclass
+ import hashlib
+ 
++import numpy as np
+ import torch
+ 
+ from .cache import Cursor, PrefixStore, WindowPages, decode_ids, encode_ids
+@@ -27,10 +28,22 @@ def pack_page(page):
+ 
+ 
+ def unpack_page(data, template):
+-    raw = bytearray(b64decode(data, validate=True))
++    """Keep the original decoder's acceptance set and return independent storage."""
++    raw = b64decode(data, validate=True)
+     if len(raw) != template.nbytes:
+         raise ValueError("corrupt KV page")
+-    page = torch.frombuffer(raw, dtype=template.dtype).view_as(template)
++    dtype = template.dtype
++    if (template.device.type == "cpu" and raw and template.is_contiguous()
++            and dtype in (torch.float32, torch.float16, torch.bfloat16)):
++        if dtype == torch.float32:
++            word, mask = np.uint32, np.uint32(0x7f800000)
++        else:
++            word = np.uint16
++            mask = word(0x7c00 if dtype == torch.float16 else 0x7f80)
++        if (np.frombuffer(raw, dtype=word) & mask).max() == mask:
++            raise ValueError("non-finite KV page")
++        return torch.frombuffer(bytearray(raw), dtype=dtype).view_as(template)
++    page = torch.frombuffer(bytearray(raw), dtype=dtype).view_as(template)
+     if not torch.isfinite(page).all().item():
+         raise ValueError("non-finite KV page")
+     return page
+@@ -78,7 +91,8 @@ def import_state(engine, state):
+ def prepare_state(engine, state):
+     """Stage all device resources so a scheduler can also check row metadata."""
+     engine._require_open()
+-    if state.get("version") != 1 or state.get("model") != _model_tag(engine):
++    if (type(state.get("version")) is not int or state["version"] != 1
++            or state.get("model") != _model_tag(engine)):
+         raise ValueError("model, dtype or restart version mismatch")
+     cfg = engine.config
+     if len(state["prefixes"]) > cfg.prefix_capacity or len(state["active"]) > cfg.max_batch_size:
+diff --git a/hybridinfer/core/timing.py b/hybridinfer/core/timing.py
+index 53f14a5..04430a9 100644
+--- a/hybridinfer/core/timing.py
++++ b/hybridinfer/core/timing.py
+@@ -1,5 +1,5 @@
+ """Host-side token delivery metrics."""
+-from math import ceil, isfinite
++from math import isfinite
+ 
+ 
+ def round_timing(packets, speculative=None, *, engine=False):
+@@ -41,18 +41,63 @@ def round_timing(packets, speculative=None, *, engine=False):
+                 itl_source=source, itl_estimated=estimated)
+ 
+ 
++def _delivery_ranks(positive, size):
++    """Nearest ranks, including all implicit zero gaps, counted from the right."""
++    ranks = [(q, (100 - q) * size // 100) for q in (100, 99, 95, 90, 50)]
++    length = len(positive)
++    if ranks[1][1] >= length:
++        return {q: max(positive, default=0) / 1e6 if q == 100 else 0.0
++                for q, _ in ranks}
++    positive.sort()
++    return {q: positive[-1 - offset] / 1e6 if offset < length else 0.0
++            for q, offset in ranks}
++
++
+ def delivery_stats(deliveries, start, end, tokens):
+-    """Tokens in the same delivery share a timestamp per engine step, including the first one."""
+-    first, last = deliveries[0][0], deliveries[-1][0]
+-    gaps = [0.] * (deliveries[0][1] - 1)
+-    for (before, _), (after, n) in zip(deliveries, deliveries[1:]):
+-        gaps.append((after - before) / 1e6)
+-        gaps.extend([0.] * (n - 1))
+-    gaps.sort()
+-    percentiles = {q: gaps[ceil(q*len(gaps)/100)-1] if gaps else None for q in (50, 95, 99)}
+-    return dict(ttft_ms=(first-start)/1e6, elapsed_ms=(end-start)/1e6,
+-                tpot_ms=(last-first)/1e6/(tokens-1) if tokens > 1 else None,
+-                delivery_count=len(deliveries), itl_samples=len(gaps),
+-                # Keep the old token-gap keys for readers of archived results.
+-                **{f"{name}_p{q}_ms": value for name in ("token_gap", "itl")
+-                   for q, value in percentiles.items()})
++    """Delivery gaps by token, distinct from the mean decode-round ITL."""
++    if type(tokens) is not int or tokens <= 0 or not deliveries:
++        raise ValueError("invalid delivery count")
++    packets = iter(deliveries)
++    try:
++        first, count = next(packets)
++    except (TypeError, StopIteration) as exc:
++        raise ValueError("invalid first packet") from exc
++    if type(first) is not int or first < 0 or type(count) is not int or count < 1:
++        raise ValueError("invalid first packet")
++    if not 0 <= start <= first:
++        raise ValueError("invalid start time")
++    single = tokens == len(deliveries)
++    one = 1
++    if single and count != one:
++        raise ValueError("unexpected first count")
++    previous = first
++    positive = []
++    try:
++        for stamp, n in packets:
++            if type(stamp) is not int or stamp < previous:
++                raise ValueError("invalid packet time")
++            if single:
++                if n is not one and (type(n) is not int or n != one):
++                    raise ValueError("unexpected packet count")
++            else:
++                if type(n) is not int or n < 1:
++                    raise ValueError("invalid packet count")
++                count += n
++            if stamp > previous:
++                positive.append(stamp - previous)
++            previous = stamp
++    except TypeError as exc:
++        raise ValueError("invalid packet") from exc
++    if previous > end or (not single and count != tokens):
++        raise ValueError("inconsistent delivery timeline")
++    size = tokens - 1
++    stats = _delivery_ranks(positive, size) if size else dict.fromkeys((50, 90, 95, 99, 100))
++    try:
++        tpot = (previous - first) / 1e6 / size if size else None
++    except OverflowError:
++        tpot = ((previous - first) / size) / 1e6
++    return dict(ttft_ms=(first - start) / 1e6, elapsed_ms=(end - start) / 1e6,
++                tpot_ms=tpot, delivery_count=len(deliveries), itl_samples=size,
++                max_gap_ms=stats[100],
++                **{f"{name}_p{q}_ms": stats[q] for name in ("token_gap", "itl")
++                   for q in (50, 90, 95, 99)})
+diff --git a/tests/test_cpu_serving.py b/tests/test_cpu_serving.py
+new file mode 100644
+index 0000000..e3232e7
+--- /dev/null
++++ b/tests/test_cpu_serving.py
+@@ -0,0 +1,218 @@
++"""Contract checks for the local single-owner continuous serving path."""
++import random
++import unittest
++
++import torch
++
++from hybridinfer import ContinuousBatcher, Engine, EngineConfig
++from hybridinfer.core.cache import Cursor, PrefixStore, encode_ids
++
++
++class BulkLookupTests(unittest.TestCase):
++    def test_order_after_interleaved_duplicates_and_restore(self):
++        engine = Engine(EngineConfig(prefix_capacity=3, max_batch_size=8))
++        self.addCleanup(engine.close)
++        for p in ([1], [1, 2], [3]):
++            engine.prime(p)
++        snap = engine.export_state()
++        engine.clear_prefixes()
++        engine.import_state(snap)
++        self.assertEqual(engine.admit([[1], [1, 2], [1], [1, 4]]), [1, 2, 1, 1])
++        engine.prime([4])
++        self.assertNotIn(encode_ids([3], engine.config), engine.prefixes.entries)
++        self.assertTrue(engine.health())
++
++    def test_identity_and_lru_in_both_lookup_paths(self):
++        rng = random.Random(4092)
++        for count in (0, 1, 8, 16, 128):
++            plain, bulk = PrefixStore(count, None), PrefixStore(count, None)
++            for i in range(count):
++                key = bytes([0, i, 3, 4]) + bytes(64 + 4 * (i % 2))
++                plain.entries[key] = Cursor(i, len(key) // 4, None)
++            bulk.entries.update(plain.entries)
++            pool = list(plain.entries) + [bytes(72)]
++            for width in (0, 1, 2, 4, 8):
++                for _ in range(24):
++                    keys = [rng.choice(pool) + bytes(4 * rng.randrange(2)) for _ in range(width)]
++                    expected = [plain.match(k) for k in keys]
++                    actual = bulk.match_many(keys)
++                    self.assertEqual(len(expected), len(actual))
++                    self.assertTrue(all(x is y for x, y in zip(expected, actual)))
++                    self.assertEqual(list(plain.entries), list(bulk.entries))
++
++
++class BatchCancelTests(unittest.TestCase):
++    def test_bad_input_is_atomic_and_bool_is_not_a_request_id(self):
++        e = Engine(EngineConfig(prefill_chunk=2))
++        self.addCleanup(e.close)
++        q = ContinuousBatcher(e, chunked_prefill=True)
++        q.submit(1, [1, 2, 3, 4], max_new_tokens=1024)
++        q.submit("1", [1, 2], max_new_tokens=1024)
++        self.assertEqual(q.tick(), [])
++        before = q.export_state()
++
++        def broken():
++            yield 1
++            raise LookupError("stream interrupted")
++
++        with self.assertRaises(LookupError):
++            q.cancel_many(broken())
++        with self.assertRaises(TypeError):
++            q.cancel_many([1, True])
++        with self.assertRaises(TypeError):
++            q.cancel(True)
++        self.assertEqual(q.export_state(), before)
++        self.assertEqual(q.cancel_many(iter(["1", 2, "1"])), [True, False, False])
++        self.assertIsNotNone(q._partial)
++        self.assertEqual(q.cancel_many((1, 1)), [True, False])
++        self.assertIsNone(q._partial)
++        self.assertFalse(q.busy)
++        self.assertTrue(e.health())
++
++    def test_cancel_with_dirty_rows(self):
++        e = Engine(EngineConfig(), packed_decode=True)
++        self.addCleanup(e.close)
++        q = ContinuousBatcher(e)
++        for i in range(4):
++            q.submit(i, [2, 3, i], max_new_tokens=1024)
++        q.tick()
++        q.tick()
++        self.assertEqual(q.cancel_many([1, 2, 1, 9]), [True, True, False, False])
++        self.assertEqual(e.active_ids, (0, 3))
++        self.assertEqual([event.request_id for event in q.tick()], [0, 3])
++        self.assertTrue(e.health())
++
++
++class RecoveryTests(unittest.TestCase):
++    def test_reject_equal_wrong_types_without_state_change(self):
++        from copy import deepcopy
++
++        e = Engine(EngineConfig(prefill_chunk=2))
++        self.addCleanup(e.close)
++        q = ContinuousBatcher(e, chunked_prefill=True)
++        q.submit("a", [2, 3, 4, 5], max_new_tokens=1024)
++        q.tick()
++        old = q.export_state()
++        for key in ("version", "engine", "prefill_chunk", "partial"):
++            bad = deepcopy(old)
++            if key == "engine":
++                bad[key]["version"] = True
++            elif key == "partial":
++                bad[key]["page"] = "!"
++            else:
++                bad[key] = float(bad[key])
++            with self.assertRaises(ValueError):
++                q.import_state(bad)
++            self.assertEqual(q.export_state(), old)
++        q.import_state(old)
++        self.assertEqual(q.tick()[0].request_id, "a")
++
++    def test_page_finiteness_alias_and_legacy_encoding(self):
++        from hybridinfer.core.snapshot import pack_page, unpack_page
++
++        for dtype in (torch.float32, torch.float16, torch.bfloat16, torch.float64):
++            x = torch.tensor([-0.0, 1.0], dtype=dtype)
++            packed = pack_page(x)
++            y = unpack_page(packed, x)
++            y.zero_()
++            self.assertEqual(pack_page(x), packed)
++            alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
++            pos = -3 if packed.endswith("==") else -2
++            alternate = packed[:pos] + alpha[alpha.index(packed[pos]) ^ 1] + packed[pos + 1:]
++            self.assertEqual(pack_page(unpack_page(alternate, x)), packed)
++            for invalid in (float("inf"), float("-inf"), float("nan")):
++                x[-1] = invalid
++                with self.assertRaises(ValueError):
++                    unpack_page(pack_page(x), x)
++
++
++class MetricsTests(unittest.TestCase):
++    def test_packet_zeros_and_exact_rank_boundary(self):
++        from hybridinfer.core.timing import delivery_stats, round_timing
++
++        for packets, expected in [([(1, 99), (11, 1)], 0.00001),
++                                  ([(1, 99), (11, 1), (11, 1)], 0.0)]:
++            row = delivery_stats(packets, 0, 11, sum(k for _, k in packets))
++            self.assertEqual(row["token_gap_p99_ms"], expected)
++            self.assertEqual(row["max_gap_ms"], 0.00001)
++            self.assertEqual(row["token_gap_p90_ms"], 0)
++        self.assertEqual(round_timing([(0.0, 1), (6.0, 3)])["itl_ms"], 6.0)
++
++    def test_very_large_delivery_and_inconsistent_count(self):
++        from hybridinfer.core.timing import delivery_stats
++
++        n = 2**54 + 1
++        self.assertEqual(delivery_stats([(1, n)], 0, 2, n)["token_gap_p99_ms"], 0)
++        self.assertIsNone(delivery_stats([(1, 1)], 0, 2, 1)["max_gap_ms"])
++        for entries, count in [([(1, 5)], 4), ([(1, True)], 1), ([(2, 1), (1, 1)], 2)]:
++            with self.assertRaises(ValueError):
++                delivery_stats(entries, 0, 3, count)
++
++
++class FreeHitTests(unittest.TestCase):
++    def test_following_hits_can_fill_slots_without_bypassing_a_blocker(self):
++        e = Engine(EngineConfig(prefill_chunk=4, max_batch_size=4))
++        self.addCleanup(e.close)
++        e.prime([8])
++        e.prime([9])
++        q = ContinuousBatcher(e, chunked_prefill=True)
++        for rid, prompt in enumerate(([1, 2, 3, 4], [9], [9], [8, 1], [9])):
++            q.submit(rid, prompt, max_new_tokens=1024)
++        events = q.tick()
++        self.assertEqual([t.request_id for t in events], [0, 1, 2])
++        self.assertEqual([t.prefix_hits for t in events], [0, 1, 1])
++        self.assertEqual(e.stats()["prefill_tokens"], 4)
++        self.assertEqual(list(q.pending), [3, 4])
++        self.assertIsNone(q._partial)
++        self.assertEqual(next(iter(e.prefixes.entries)), encode_ids([8], e.config))
++        snapshot = q.export_state()
++        q.import_state(snapshot)
++        q.cancel(1)
++        self.assertEqual([x.request_id for x in q.tick()], [0, 2, 3, 4])
++        self.assertTrue(e.health())
++
++    def test_interrupted_partial_cannot_be_bypassed(self):
++        e = Engine(EngineConfig(prefill_chunk=4, max_batch_size=2))
++        self.addCleanup(e.close)
++        e.prime([7])
++        q = ContinuousBatcher(e, chunked_prefill=True)
++        q.submit(1, [4] * 8, max_new_tokens=1024)
++        q.submit(2, [7], max_new_tokens=1024)
++        self.assertEqual(q.tick(), [])
++        self.assertEqual(q._partial.offset, 4)
++        self.assertEqual([x.request_id for x in q.tick()], [1, 2])
++
++    def test_blocked_head_keeps_full_state_and_rechecks_current_keys(self):
++        for packed in (True, False):
++            e = Engine(EngineConfig(prefill_chunk=2, max_batch_size=4, prefix_capacity=2),
++                       packed_decode=packed)
++            self.addCleanup(e.close)
++            e.prime([3])
++            e.prime([4])
++            q = ContinuousBatcher(e, chunked_prefill=True)
++            q.submit(0, [6] * 4, max_new_tokens=1024)
++            q.submit(1, [3, 2], max_new_tokens=1024)
++            q.submit(2, [4], max_new_tokens=1024)
++            self.assertEqual(q.tick(), [])
++            saved = q.export_state()
++            self.assertEqual(saved["pending"][0]["token_ids"], [6] * 4)
++            q.import_state(saved)
++            self.assertEqual([ev.request_id for ev in q.tick()], [0])
++            self.assertEqual(list(q.pending), [1, 2])
++            self.assertIsNone(q._partial)
++            state = q.export_state()
++            counts, refs, free = e.stats(), list(e.pages.refs), list(e.pages.free)
++            data = e.pages.data.clone()
++            self.assertIsNone(e._admit_chunk(1, q.pending[1].ids, None, 0))
++            self.assertEqual(q.export_state(), state)
++            self.assertEqual(e.stats(), counts)
++            self.assertEqual(e.pages.refs, refs)
++            self.assertEqual(e.pages.free, free)
++            torch.testing.assert_close(e.pages.data, data, equal_nan=True)
++            # Replace the old entries after enqueue. No cached decision or stale page is usable.
++            e.prime([9])
++            e.prime([3, 2])
++            events = q.tick()
++            self.assertEqual([(ev.request_id, ev.prefix_hits) for ev in events],
++                             [(0, None), (1, 2), (2, 0)])
++            self.assertTrue(e.health())
+diff --git a/tests/test_cpu_serving_extra.py b/tests/test_cpu_serving_extra.py
+new file mode 100644
+index 0000000..c495b12
+--- /dev/null
++++ b/tests/test_cpu_serving_extra.py
+@@ -0,0 +1,165 @@
++"""CPU serving regressions for prefix collisions, cancellation and restart."""
++import unittest
++
++import torch
++
++from hybridinfer import ContinuousBatcher, Engine, EngineConfig
++from hybridinfer.core.snapshot import pack_page, unpack_page
++
++
++class CpuServingExtraTests(unittest.TestCase):
++    def make_engine(self, *, packed=False, **config):
++        engine = Engine(EngineConfig(device="cpu", window=8, **config), packed_decode=packed)
++        self.addCleanup(engine.close)
++        return engine
++
++    def test_probe_collisions_and_longest_prefix(self):
++        batch = self.make_engine(prefix_capacity=18)
++        single = self.make_engine(prefix_capacity=18)
++        batch.prime([7])
++        batch.prime([7, 2])
++        # The first two keys differ only at token three. Eight keys share each probe.
++        for i in range(16):
++            batch.prime([7, 2, i % 2, i // 2, 4])
++        single.import_state(batch.export_state())
++        prompts = [
++            [7, 2, 1, 7, 4],       # Last candidate in its bucket.
++            [7, 2, 1, 99, 4],      # Same probe, only the shorter prefix matches.
++            [7, 2, 0, 5, 4, 6],
++            [7, 9, 0, 5, 4],
++            [6, 2, 0, 5, 4],
++            [7, 2, 1, 7, 4],
++        ]
++        self.assertEqual(batch.admit(prompts), [5, 2, 5, 1, 0, 5])
++        for prompt in prompts:
++            single.admit([prompt])
++        self.assertEqual(list(batch.prefixes.entries), list(single.prefixes.entries))
++        self.assertEqual(batch.decode(4), single.decode(4))
++        self.assertTrue(batch.health())
++
++    def test_pending_only_and_single_cancellations(self):
++        queue = ContinuousBatcher(self.make_engine())
++        for rid in (1, "1", 2, 3, 4):
++            queue.submit(rid, [7, 8], max_new_tokens=2)
++        self.assertEqual(queue.cancel_many([]), [])
++        self.assertEqual(queue.cancel_many([1, 9, 1, 3]), [True, False, False, True])
++        self.assertEqual(tuple(queue.pending), ("1", 2, 4))
++        self.assertEqual(queue.cancel_many((2,)), [True])
++        self.assertEqual([ev.request_id for ev in queue.tick()], ["1", 4])
++        self.assertEqual(queue.cancel_many(["1"]), [True])
++        self.assertEqual(queue.cancel_many(["1"]), [False])
++        self.assertEqual([ev.request_id for ev in queue.tick()], [4])
++        self.assertFalse(queue.busy)
++        self.assertTrue(queue.engine.health())
++
++    def test_cancel_dirty_and_pending_rows_matches_sequential_events(self):
++        batch = ContinuousBatcher(self.make_engine(max_batch_size=4, packed=True))
++        single = ContinuousBatcher(self.make_engine(max_batch_size=4))
++        for rid in range(6):
++            for queue in (batch, single):
++                queue.submit(rid, [2, 3, rid], max_new_tokens=5)
++        for _ in range(2):
++            self.assertEqual(batch.tick(), single.tick())
++        # No snapshot here, since exporting it would flush the dirty packed rows.
++        ids = [1, 5, 1, 9, 2]
++        self.assertEqual(batch.cancel_many(ids), [single.cancel(rid) for rid in ids])
++        self.assertEqual(batch.engine.active_ids, (0, 3))
++        self.assertEqual(tuple(batch.pending), (4,))
++        for _ in range(5):
++            self.assertEqual(batch.tick(), single.tick())
++        self.assertFalse(batch.busy)
++        self.assertTrue(batch.engine.health())
++
++    def test_repeated_page_decodes_own_independent_storage(self):
++        for dtype in (torch.float32, torch.float16, torch.bfloat16, torch.float64):
++            with self.subTest(dtype=dtype):
++                template = torch.tensor([1.0, -0.0, 2.5], dtype=dtype, device="cpu")
++                packed = pack_page(template)
++                first = unpack_page(packed, template)
++                second = unpack_page(packed, template)
++                first.zero_()
++                self.assertEqual(pack_page(second), packed)
++                second.fill_(7)
++                self.assertEqual(first.tolist(), [0.0] * 3)
++                self.assertEqual(pack_page(template), packed)
++
++    def test_nonfinite_late_page_preserves_live_session(self):
++        queue = ContinuousBatcher(self.make_engine(max_batch_size=2))
++        for rid in range(3):
++            queue.submit(rid, [rid, 4], max_new_tokens=4)
++        queue.tick()
++        old = queue.export_state()
++        reference = ContinuousBatcher(self.make_engine(max_batch_size=2))
++        reference.import_state(old)
++        pages = queue.engine.pages
++        for invalid in (float("inf"), float("-inf"), float("nan")):
++            with self.subTest(invalid=invalid):
++                bad = queue.export_state()
++                # Detect an early write to the live pool before the last page fails.
++                bad["engine"]["pages"][0] = pack_page(torch.ones_like(pages.data[0]))
++                late = pages.data[1].clone()
++                late.view(-1)[-1] = invalid
++                bad["engine"]["pages"][1] = pack_page(late)
++                with self.assertRaisesRegex(ValueError, "non-finite KV page"):
++                    queue.import_state(bad)
++                self.assertIs(queue.engine.pages, pages)
++                self.assertEqual(queue.export_state(), old)
++        for _ in range(7):
++            self.assertEqual(queue.tick(), reference.tick())
++        self.assertFalse(queue.busy)
++        self.assertTrue(queue.engine.health())
++
++    def test_both_live_restart_schemas_and_direct_engine_entry(self):
++        from copy import deepcopy
++        from hybridinfer.core.snapshot import prepare_state
++
++        for chunked in (True, False):
++            e = self.make_engine(prefill_chunk=1, max_batch_size=2, packed=True)
++            q = ContinuousBatcher(e, chunked_prefill=chunked)
++            q.submit("a", [3], max_new_tokens=1024)
++            q.submit("b", [3, 2, 1], max_new_tokens=1024)
++            q.tick()
++            q.tick()
++            saved = q.export_state()
++            self.assertEqual("prefill_chunk" in saved, chunked)
++            self.assertEqual(saved["version"], 1 + int(chunked))
++            q.import_state(saved)
++            self.assertEqual(q.export_state(), saved)
++            for wrong in (1.0, True):
++                inner = deepcopy(saved["engine"])
++                inner["version"] = wrong
++                with self.assertRaises(ValueError):
++                    prepare_state(e, inner)
++                for field in (("version", "prefill_chunk") if chunked else ("version",)):
++                    bad = deepcopy(saved)
++                    bad[field] = float(bad[field]) if type(wrong) is float else wrong
++                    with self.assertRaises(ValueError):
++                        q.import_state(bad)
++                self.assertEqual(q.export_state(), saved)
++            with torch.no_grad():
++                origin = e.model.embedding[1, 0].clone()
++                e.model.embedding[1, 0].add_(0.125)
++                try:
++                    with self.assertRaises(ValueError):
++                        q.import_state(saved)
++                finally:
++                    e.model.embedding[1, 0].copy_(origin)
++            self.assertEqual(q.export_state(), saved)
++            live = q.tick()
++            q.import_state(saved)
++            self.assertEqual(q.tick(), live)
++            self.assertTrue(e.health())
++
++    def test_packet_lengths_crossing_former_frequency_threshold(self):
++        from hybridinfer.core.timing import delivery_stats
++
++        for n in (1023, 1024, 4096):
++            for gaps in ([1 + (i * 17) % 31 for i in range(n)],
++                         [1] * 256 + list(range(n - 256))):
++                rows = [(0, 1)]
++                for dt in gaps:
++                    rows.append((rows[-1][0] + dt, 1))
++                stats = delivery_stats(rows, 0, rows[-1][0], n + 1)
++                for q in (50, 90, 95, 99):
++                    self.assertEqual(stats[f"token_gap_p{q}_ms"],
++                                     sorted(gaps)[(q * n + 99) // 100 - 1] / 1e6)

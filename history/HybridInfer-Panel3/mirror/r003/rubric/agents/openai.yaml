@@ -1,0 +1,4 @@
+interface:
+  display_name: "昇腾方案评审员"
+  short_description: "独立盲评昇腾推理设计与优化方案，封存预测并审定隔离验证范围"
+  default_prompt: "请用 $ascend-design-review 盲评全部候选并给出实现许可与可检验的预测。"

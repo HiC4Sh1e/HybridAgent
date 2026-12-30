@@ -1,0 +1,7 @@
+{
+  "id": "89f586a754ec4bbdbc7f6deacfa75fda",
+  "op": "try",
+  "revision": 1,
+  "candidate": "panel",
+  "why": "同卷评审与分离验证，冻结后检查正确性和局部成本"
+}

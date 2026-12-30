@@ -1,0 +1,9 @@
+{
+  "bool_cancel": true,
+  "partial_lost": true,
+  "first_tick": [
+    0
+  ],
+  "wrong_version_accepted": true,
+  "incorrect_count_accepted": 3.813155386081983e-09
+}

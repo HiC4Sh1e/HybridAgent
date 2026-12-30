@@ -1,0 +1,522 @@
+{
+  "receipt_sha256": "c99885be9c14f112e2104d41f1c133cac5508918fe64c1310fc5da697a11eefb",
+  "outcomes": {
+    "A": {
+      "status": "ok",
+      "reason": "{\"valid\": 190, \"huge\": 18014398509481985, \"rejected\": 6}"
+    },
+    "B": {
+      "status": "ok",
+      "reason": "{\"valid\": 190, \"huge\": 18014398509481985, \"rejected\": 6}"
+    }
+  },
+  "samples": [
+    {
+      "id": "1-AA1",
+      "label": "AA1",
+      "pair": "1",
+      "workload": "b079672a75993d399e8772b0ee5103c0a97107685a1e0378e084608944c055d2",
+      "value": 1409.4333333333334
+    },
+    {
+      "id": "1-A",
+      "label": "A",
+      "pair": "1",
+      "workload": "b079672a75993d399e8772b0ee5103c0a97107685a1e0378e084608944c055d2",
+      "value": 1332.0666666666666
+    },
+    {
+      "id": "1-B",
+      "label": "B",
+      "pair": "1",
+      "workload": "b079672a75993d399e8772b0ee5103c0a97107685a1e0378e084608944c055d2",
+      "value": 1500.7833333333333
+    },
+    {
+      "id": "1-AA2",
+      "label": "AA2",
+      "pair": "1",
+      "workload": "b079672a75993d399e8772b0ee5103c0a97107685a1e0378e084608944c055d2",
+      "value": 1374.25
+    },
+    {
+      "id": "2-AA1",
+      "label": "AA1",
+      "pair": "2",
+      "workload": "135b6bc9e31f18cc3fbf477c71128a81994b3b35708fc1db0a59a044fd24fbab",
+      "value": 1376.3166666666666
+    },
+    {
+      "id": "2-B",
+      "label": "B",
+      "pair": "2",
+      "workload": "135b6bc9e31f18cc3fbf477c71128a81994b3b35708fc1db0a59a044fd24fbab",
+      "value": 1533.15
+    },
+    {
+      "id": "2-A",
+      "label": "A",
+      "pair": "2",
+      "workload": "135b6bc9e31f18cc3fbf477c71128a81994b3b35708fc1db0a59a044fd24fbab",
+      "value": 1365.4166666666667
+    },
+    {
+      "id": "2-AA2",
+      "label": "AA2",
+      "pair": "2",
+      "workload": "135b6bc9e31f18cc3fbf477c71128a81994b3b35708fc1db0a59a044fd24fbab",
+      "value": 1404.65
+    },
+    {
+      "id": "3-AA1",
+      "label": "AA1",
+      "pair": "3",
+      "workload": "59f4b905b3a16a4378fd60b70f0e3b7bae761f10dc8347aa69fa5157b28dada9",
+      "value": 1491.75
+    },
+    {
+      "id": "3-A",
+      "label": "A",
+      "pair": "3",
+      "workload": "59f4b905b3a16a4378fd60b70f0e3b7bae761f10dc8347aa69fa5157b28dada9",
+      "value": 1366.4333333333334
+    },
+    {
+      "id": "3-B",
+      "label": "B",
+      "pair": "3",
+      "workload": "59f4b905b3a16a4378fd60b70f0e3b7bae761f10dc8347aa69fa5157b28dada9",
+      "value": 1532.2666666666667
+    },
+    {
+      "id": "3-AA2",
+      "label": "AA2",
+      "pair": "3",
+      "workload": "59f4b905b3a16a4378fd60b70f0e3b7bae761f10dc8347aa69fa5157b28dada9",
+      "value": 1504.0166666666667
+    },
+    {
+      "id": "4-AA1",
+      "label": "AA1",
+      "pair": "4",
+      "workload": "f66b64b3b3124371aecf6d9d5f351d9c0579fc9a06183cae62b33c7eb47b191e",
+      "value": 1609.05
+    },
+    {
+      "id": "4-B",
+      "label": "B",
+      "pair": "4",
+      "workload": "f66b64b3b3124371aecf6d9d5f351d9c0579fc9a06183cae62b33c7eb47b191e",
+      "value": 1499.8833333333332
+    },
+    {
+      "id": "4-A",
+      "label": "A",
+      "pair": "4",
+      "workload": "f66b64b3b3124371aecf6d9d5f351d9c0579fc9a06183cae62b33c7eb47b191e",
+      "value": 1369.9
+    },
+    {
+      "id": "4-AA2",
+      "label": "AA2",
+      "pair": "4",
+      "workload": "f66b64b3b3124371aecf6d9d5f351d9c0579fc9a06183cae62b33c7eb47b191e",
+      "value": 1644.55
+    },
+    {
+      "id": "5-AA1",
+      "label": "AA1",
+      "pair": "5",
+      "workload": "7a19f3583f0901ff9df7d94450b1645c32e3dd78509a4d659d2682643cb3eff0",
+      "value": 1359.2833333333333
+    },
+    {
+      "id": "5-A",
+      "label": "A",
+      "pair": "5",
+      "workload": "7a19f3583f0901ff9df7d94450b1645c32e3dd78509a4d659d2682643cb3eff0",
+      "value": 1375.8
+    },
+    {
+      "id": "5-B",
+      "label": "B",
+      "pair": "5",
+      "workload": "7a19f3583f0901ff9df7d94450b1645c32e3dd78509a4d659d2682643cb3eff0",
+      "value": 1526.6333333333334
+    },
+    {
+      "id": "5-AA2",
+      "label": "AA2",
+      "pair": "5",
+      "workload": "7a19f3583f0901ff9df7d94450b1645c32e3dd78509a4d659d2682643cb3eff0",
+      "value": 1356.1333333333334
+    },
+    {
+      "id": "6-AA1",
+      "label": "AA1",
+      "pair": "6",
+      "workload": "a4a638754341adcd7f1ea0eee405840c74de783d919be8604b96bf8b7f1ec69c",
+      "value": 1352.55
+    },
+    {
+      "id": "6-B",
+      "label": "B",
+      "pair": "6",
+      "workload": "a4a638754341adcd7f1ea0eee405840c74de783d919be8604b96bf8b7f1ec69c",
+      "value": 1535.0333333333333
+    },
+    {
+      "id": "6-A",
+      "label": "A",
+      "pair": "6",
+      "workload": "a4a638754341adcd7f1ea0eee405840c74de783d919be8604b96bf8b7f1ec69c",
+      "value": 1334.5833333333333
+    },
+    {
+      "id": "6-AA2",
+      "label": "AA2",
+      "pair": "6",
+      "workload": "a4a638754341adcd7f1ea0eee405840c74de783d919be8604b96bf8b7f1ec69c",
+      "value": 1394.0
+    },
+    {
+      "id": "7-AA1",
+      "label": "AA1",
+      "pair": "7",
+      "workload": "9d773456804f9758b60030560bc2dc72c651702566ff2406ba5c6fa7bb177ff2",
+      "value": 1519.3333333333333
+    },
+    {
+      "id": "7-A",
+      "label": "A",
+      "pair": "7",
+      "workload": "9d773456804f9758b60030560bc2dc72c651702566ff2406ba5c6fa7bb177ff2",
+      "value": 1316.55
+    },
+    {
+      "id": "7-B",
+      "label": "B",
+      "pair": "7",
+      "workload": "9d773456804f9758b60030560bc2dc72c651702566ff2406ba5c6fa7bb177ff2",
+      "value": 1637.4166666666667
+    },
+    {
+      "id": "7-AA2",
+      "label": "AA2",
+      "pair": "7",
+      "workload": "9d773456804f9758b60030560bc2dc72c651702566ff2406ba5c6fa7bb177ff2",
+      "value": 1584.1499999999999
+    },
+    {
+      "id": "8-AA1",
+      "label": "AA1",
+      "pair": "8",
+      "workload": "7b9c597b3973b00f03dcfbeed5c5bc25680cce2f163bd7deee8e60c35d39dd2b",
+      "value": 1532.2833333333333
+    },
+    {
+      "id": "8-B",
+      "label": "B",
+      "pair": "8",
+      "workload": "7b9c597b3973b00f03dcfbeed5c5bc25680cce2f163bd7deee8e60c35d39dd2b",
+      "value": 1528.2166666666667
+    },
+    {
+      "id": "8-A",
+      "label": "A",
+      "pair": "8",
+      "workload": "7b9c597b3973b00f03dcfbeed5c5bc25680cce2f163bd7deee8e60c35d39dd2b",
+      "value": 1339.6166666666668
+    },
+    {
+      "id": "8-AA2",
+      "label": "AA2",
+      "pair": "8",
+      "workload": "7b9c597b3973b00f03dcfbeed5c5bc25680cce2f163bd7deee8e60c35d39dd2b",
+      "value": 1560.1333333333332
+    },
+    {
+      "id": "9-AA1",
+      "label": "AA1",
+      "pair": "9",
+      "workload": "9d1f67f472992964216c6e9aef98f171d23f3dcfdbf9d2ef895a1c8b10190432",
+      "value": 1422.3833333333334
+    },
+    {
+      "id": "9-A",
+      "label": "A",
+      "pair": "9",
+      "workload": "9d1f67f472992964216c6e9aef98f171d23f3dcfdbf9d2ef895a1c8b10190432",
+      "value": 1369.55
+    },
+    {
+      "id": "9-B",
+      "label": "B",
+      "pair": "9",
+      "workload": "9d1f67f472992964216c6e9aef98f171d23f3dcfdbf9d2ef895a1c8b10190432",
+      "value": 1543.2833333333333
+    },
+    {
+      "id": "9-AA2",
+      "label": "AA2",
+      "pair": "9",
+      "workload": "9d1f67f472992964216c6e9aef98f171d23f3dcfdbf9d2ef895a1c8b10190432",
+      "value": 1364.9833333333333
+    },
+    {
+      "id": "10-AA1",
+      "label": "AA1",
+      "pair": "10",
+      "workload": "13a694143d23d10404b4e085082d94a90d697a4a820570539053e7309f84001c",
+      "value": 1365.5833333333333
+    },
+    {
+      "id": "10-B",
+      "label": "B",
+      "pair": "10",
+      "workload": "13a694143d23d10404b4e085082d94a90d697a4a820570539053e7309f84001c",
+      "value": 1542.2
+    },
+    {
+      "id": "10-A",
+      "label": "A",
+      "pair": "10",
+      "workload": "13a694143d23d10404b4e085082d94a90d697a4a820570539053e7309f84001c",
+      "value": 1375.1499999999999
+    },
+    {
+      "id": "10-AA2",
+      "label": "AA2",
+      "pair": "10",
+      "workload": "13a694143d23d10404b4e085082d94a90d697a4a820570539053e7309f84001c",
+      "value": 1372.6333333333334
+    },
+    {
+      "id": "11-AA1",
+      "label": "AA1",
+      "pair": "11",
+      "workload": "0f38a2133fcf686d62bf59837acefc8b9f1e1abec4271ffa81043ce31e848a91",
+      "value": 1525.75
+    },
+    {
+      "id": "11-A",
+      "label": "A",
+      "pair": "11",
+      "workload": "0f38a2133fcf686d62bf59837acefc8b9f1e1abec4271ffa81043ce31e848a91",
+      "value": 1396.6166666666666
+    },
+    {
+      "id": "11-B",
+      "label": "B",
+      "pair": "11",
+      "workload": "0f38a2133fcf686d62bf59837acefc8b9f1e1abec4271ffa81043ce31e848a91",
+      "value": 1572.3833333333334
+    },
+    {
+      "id": "11-AA2",
+      "label": "AA2",
+      "pair": "11",
+      "workload": "0f38a2133fcf686d62bf59837acefc8b9f1e1abec4271ffa81043ce31e848a91",
+      "value": 1535.9166666666667
+    },
+    {
+      "id": "12-AA1",
+      "label": "AA1",
+      "pair": "12",
+      "workload": "baa074ba9df9ec8c53cb9a387592fa2804af4d9ce775ceb4a737d8136ab6fbe2",
+      "value": 1517.9333333333332
+    },
+    {
+      "id": "12-B",
+      "label": "B",
+      "pair": "12",
+      "workload": "baa074ba9df9ec8c53cb9a387592fa2804af4d9ce775ceb4a737d8136ab6fbe2",
+      "value": 1505.3
+    },
+    {
+      "id": "12-A",
+      "label": "A",
+      "pair": "12",
+      "workload": "baa074ba9df9ec8c53cb9a387592fa2804af4d9ce775ceb4a737d8136ab6fbe2",
+      "value": 1427.2333333333333
+    },
+    {
+      "id": "12-AA2",
+      "label": "AA2",
+      "pair": "12",
+      "workload": "baa074ba9df9ec8c53cb9a387592fa2804af4d9ce775ceb4a737d8136ab6fbe2",
+      "value": 1552.5833333333333
+    },
+    {
+      "id": "13-AA1",
+      "label": "AA1",
+      "pair": "13",
+      "workload": "197dd9c16806e500a1f6509ad5f667809522e2ad634b02b18e0f2f61c823e9c2",
+      "value": 1352.5833333333333
+    },
+    {
+      "id": "13-A",
+      "label": "A",
+      "pair": "13",
+      "workload": "197dd9c16806e500a1f6509ad5f667809522e2ad634b02b18e0f2f61c823e9c2",
+      "value": 1386.8166666666666
+    },
+    {
+      "id": "13-B",
+      "label": "B",
+      "pair": "13",
+      "workload": "197dd9c16806e500a1f6509ad5f667809522e2ad634b02b18e0f2f61c823e9c2",
+      "value": 1579.0333333333333
+    },
+    {
+      "id": "13-AA2",
+      "label": "AA2",
+      "pair": "13",
+      "workload": "197dd9c16806e500a1f6509ad5f667809522e2ad634b02b18e0f2f61c823e9c2",
+      "value": 1400.9
+    },
+    {
+      "id": "14-AA1",
+      "label": "AA1",
+      "pair": "14",
+      "workload": "c95d9e834d203ec4e5171fac0e5389979f159bc00012ee5b07804bd68662840a",
+      "value": 1377.4
+    },
+    {
+      "id": "14-B",
+      "label": "B",
+      "pair": "14",
+      "workload": "c95d9e834d203ec4e5171fac0e5389979f159bc00012ee5b07804bd68662840a",
+      "value": 1599.85
+    },
+    {
+      "id": "14-A",
+      "label": "A",
+      "pair": "14",
+      "workload": "c95d9e834d203ec4e5171fac0e5389979f159bc00012ee5b07804bd68662840a",
+      "value": 1340.9
+    },
+    {
+      "id": "14-AA2",
+      "label": "AA2",
+      "pair": "14",
+      "workload": "c95d9e834d203ec4e5171fac0e5389979f159bc00012ee5b07804bd68662840a",
+      "value": 1376.25
+    },
+    {
+      "id": "15-AA1",
+      "label": "AA1",
+      "pair": "15",
+      "workload": "d51f23c81fca39a6fbbbbd1347637956222a7b5c2b3e06b5fbf9c97aa702f85a",
+      "value": 1529.8
+    },
+    {
+      "id": "15-A",
+      "label": "A",
+      "pair": "15",
+      "workload": "d51f23c81fca39a6fbbbbd1347637956222a7b5c2b3e06b5fbf9c97aa702f85a",
+      "value": 1365.5
+    },
+    {
+      "id": "15-B",
+      "label": "B",
+      "pair": "15",
+      "workload": "d51f23c81fca39a6fbbbbd1347637956222a7b5c2b3e06b5fbf9c97aa702f85a",
+      "value": 1511.95
+    },
+    {
+      "id": "15-AA2",
+      "label": "AA2",
+      "pair": "15",
+      "workload": "d51f23c81fca39a6fbbbbd1347637956222a7b5c2b3e06b5fbf9c97aa702f85a",
+      "value": 1594.9166666666667
+    },
+    {
+      "id": "16-AA1",
+      "label": "AA1",
+      "pair": "16",
+      "workload": "6ec7bf046f6ad0d617086b732b3071ce2e1297e2bf8af4ca0f0f2f9eab11cb6c",
+      "value": 1632.8833333333332
+    },
+    {
+      "id": "16-B",
+      "label": "B",
+      "pair": "16",
+      "workload": "6ec7bf046f6ad0d617086b732b3071ce2e1297e2bf8af4ca0f0f2f9eab11cb6c",
+      "value": 1550.15
+    },
+    {
+      "id": "16-A",
+      "label": "A",
+      "pair": "16",
+      "workload": "6ec7bf046f6ad0d617086b732b3071ce2e1297e2bf8af4ca0f0f2f9eab11cb6c",
+      "value": 1388.9166666666667
+    },
+    {
+      "id": "16-AA2",
+      "label": "AA2",
+      "pair": "16",
+      "workload": "6ec7bf046f6ad0d617086b732b3071ce2e1297e2bf8af4ca0f0f2f9eab11cb6c",
+      "value": 1542.75
+    },
+    {
+      "id": "17-AA1",
+      "label": "AA1",
+      "pair": "17",
+      "workload": "0d6248ea0906d64623e1eda2199bfc029ff1eb3ebf8c5e50d8e8a3a23ad339fe",
+      "value": 1391.4833333333333
+    },
+    {
+      "id": "17-A",
+      "label": "A",
+      "pair": "17",
+      "workload": "0d6248ea0906d64623e1eda2199bfc029ff1eb3ebf8c5e50d8e8a3a23ad339fe",
+      "value": 1354.2666666666667
+    },
+    {
+      "id": "17-B",
+      "label": "B",
+      "pair": "17",
+      "workload": "0d6248ea0906d64623e1eda2199bfc029ff1eb3ebf8c5e50d8e8a3a23ad339fe",
+      "value": 1591.0166666666667
+    },
+    {
+      "id": "17-AA2",
+      "label": "AA2",
+      "pair": "17",
+      "workload": "0d6248ea0906d64623e1eda2199bfc029ff1eb3ebf8c5e50d8e8a3a23ad339fe",
+      "value": 1458.2
+    },
+    {
+      "id": "18-AA1",
+      "label": "AA1",
+      "pair": "18",
+      "workload": "583afd07d788adf70d7b2dbb9da00659e360c8cb86dbaa6bafb5ddf35fa7cab8",
+      "value": 1437.8666666666668
+    },
+    {
+      "id": "18-B",
+      "label": "B",
+      "pair": "18",
+      "workload": "583afd07d788adf70d7b2dbb9da00659e360c8cb86dbaa6bafb5ddf35fa7cab8",
+      "value": 1568.3
+    },
+    {
+      "id": "18-A",
+      "label": "A",
+      "pair": "18",
+      "workload": "583afd07d788adf70d7b2dbb9da00659e360c8cb86dbaa6bafb5ddf35fa7cab8",
+      "value": 1347.7166666666667
+    },
+    {
+      "id": "18-AA2",
+      "label": "AA2",
+      "pair": "18",
+      "workload": "583afd07d788adf70d7b2dbb9da00659e360c8cb86dbaa6bafb5ddf35fa7cab8",
+      "value": 1375.9
+    }
+  ],
+  "sources": {
+    "source-log.json": "af5b4489c7312b3ea6272938c6abf567ac4ca760f8d17db69ecc12af95da5ef5"
+  }
+}

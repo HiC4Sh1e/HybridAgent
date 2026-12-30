@@ -1,0 +1,14 @@
+{
+  "cap": 5,
+  "patience": 5,
+  "target": 5,
+  "tools": {
+    "panel.py": "b21cdde23950d73e76d24e20a3136f8cdc7b77c67ee505bf414740783ce1c079",
+    "dispatch.py": "ab4e62efd7cca3a79591ce9f0e767e8b63908cd33d16ce6c14a6f301c4458fb6",
+    "gate.py": "9a43abec73d68fd9420530e54714cb6f73383354dee01f40bf6418f8b132e389",
+    "measure.py": "79fe758ab794127e445092a21ac8fecb4dc195144883e490e0165d08250961d7",
+    "panel_host.py": "a58e5ca7fbf901cd65a260ebc308bfff754b2ae03496e5418f56edc0e740d01c",
+    "raw_pairs.py": "9337f68b57cfce6c89e8d6b6634f7f98a1447d9f1b76a15fadbc635fabdbaed7",
+    "guidance.py": "3963f7085a15125d9244ab16f61d7c62961122a1a76693c0734293f6d0b953e5"
+  }
+}
