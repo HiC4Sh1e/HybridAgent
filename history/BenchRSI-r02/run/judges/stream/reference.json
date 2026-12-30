@@ -1,0 +1,5 @@
+{
+  "rc": 0,
+  "stdout": "{\"M1\": {\"samples\": [{\"a\": [90, 0, 90]}, {\"a\": null}], \"finished\": [1, 0], \"qualified\": [1, 0], \"pass_rate\": [1.0, 0.0], \"p95_ms\": [90, null], \"good_tps\": [10240.0, 0.0]}, \"M1_baseline\": \"ok\", \"M1_later\": \"ok\", \"M2\": {\"worker_ms\": [25, 5]}, \"M2_baseline\": \"ok\", \"M2_shared\": \"ok\", \"M3_11\": \"ok\", \"M3_12\": \"ok\", \"M4\": \"ok\", \"M5\": \"ok\"}\n",
+  "stderr": ""
+}

@@ -1,0 +1,44 @@
+CPU 3.10.11 2.6.0+cpu 2.2.4
+B05/B07 pageMiB, poolMiB, cold8MiB, hot8MiB, budgetNoShareMiB 2 4376 12944 1744 25600
+B05/B07 pageMiB, poolMiB, cold8MiB, hot8MiB, budgetNoShareMiB 4 4432 13056 1856 25600
+B05/B07 pageMiB, poolMiB, cold8MiB, hot8MiB, budgetNoShareMiB 8 4544 13312 2112 25600
+B05/B07 pageMiB, poolMiB, cold8MiB, hot8MiB, budgetNoShareMiB 16 4768 13824 2624 25600
+B07/B10 length, payloadMiB, rank8MiB, ms@10GiBs/rank, 25GiBs/rank 6144 21.875 175.0 2.13623046875 0.8544921875
+B07/B10 length, payloadMiB, rank8MiB, ms@10GiBs/rank, 25GiBs/rank 65536 203.125 1625.0 19.83642578125 7.9345703125
+B07/B10 length, payloadMiB, rank8MiB, ms@10GiBs/rank, 25GiBs/rank 524288 1603.125 12825.0 156.55517578125 62.6220703125
+B06 213 pool 0 TTFT 2616.269 p50,p95,p99,max [35.7751 36.2494 36.3517 36.8211] maps [(0, 40)] free 94 rounds 5462
+B06 214 pool 2048 TTFT 2616.153 p50,p95,p99,max [35.7728 36.2501 36.3569 44.4899] maps [(1194, 2), (2560, 9), (3925, 8), (5290, 21)] free 94 rounds 5462
+B06 422 demand 0 TTFT 2617.848 p50,p95,p99,max [35.8914 36.3611 36.4635 41.5826] maps [(0, 40)] free 0 rounds 5462
+B06 423 demand 2048 TTFT 2590.7797 p50,p95,p99,max [35.8941 36.3685 36.4752 51.5463] maps [(1194, 2), (2560, 9), (3925, 8), (5290, 21)] free 0 rounds 5462
+B07 install line,case,ms,physical 8 short 69.9642 64
+B07 install line,case,ms,physical 74 long 1625.0982 164
+B07 install line,case,ms,physical 140 mixed 1818.4548 164
+B01/B02 (1, 257) 128 begin/ready/first begin1 ready1 begin0 ready0 first0 first1 pos+len [(1024, 128), (1152, 128), (1280, 1), (1024, 1)]
+B01/B02 (1, 257) 256 begin/ready/first begin1 ready1 begin0 ready0 first0 first1 pos+len [(1024, 256), (1280, 1), (1024, 1)]
+B01/B02 (1, 257) 4096 begin/ready/first begin1 ready1 begin0 ready0 first0 first1 pos+len [(1024, 257), (1024, 1)]
+B01/B02 (257, 1) 128 begin/ready/first begin1 ready1 begin0 ready0 first0 first1 pos+len [(1024, 1), (1024, 128), (1152, 128), (1280, 1)]
+B01/B02 (257, 1) 256 begin/ready/first begin1 ready1 begin0 ready0 first0 first1 pos+len [(1024, 1), (1024, 256), (1280, 1)]
+B01/B02 (257, 1) 4096 begin/ready/first begin1 ready1 begin0 ready0 first0 first1 pos+len [(1024, 1), (1024, 257)]
+B01/B02 (1, 1) 128 begin/ready/first begin1 ready1 begin0 ready0 first0 first1 pos+len [(1024, 1), (1024, 1)]
+B01/B02 (1, 1) 256 begin/ready/first begin1 ready1 begin0 ready0 first0 first1 pos+len [(1024, 1), (1024, 1)]
+B01/B02 (1, 1) 4096 begin/ready/first begin1 ready1 begin0 ready0 first0 first1 pos+len [(1024, 1), (1024, 1)]
+B04/B12 diff at 128 hit,work [(128, 1)]
+B04/B12 diff at 127 hit,work [(0, 128), (0, 1)]
+B04/B12 diff at 126 hit,work [(0, 128), (0, 1)]
+B08 boundary,order,surviving pages 16384 (0, 1) 27
+B08 boundary,order,surviving pages 16384 (1, 0) 27
+B08 boundary,order,surviving pages 16896 (0, 1) 30
+B08 boundary,order,surviving pages 16896 (1, 0) 30
+B08 injected map failure
+B08 after ensure limit, missing, refs-valid 18432 [0] 53
+B08 retry KeyError 0
+B03/B09/B13 [1, 6, 6, 6, 6, 6, 6, 6] 32768 126976 0.95 eos () bad False MemoryError KV pool exhausted: need 28 additional pages, 26 free of 298 {'begin': 8, 'chunk': 248, 'ready': 8, 'first': 8, 'free_first': 26, 'packet': 5972} free 26 after_unpin 290
+B03/B09/B13 [1, 6, 6, 6, 6, 6, 6, 6] 32768 126976 0 eos () bad False lens [32768, 32768, 32768, 32768, 32768, 32768, 32768, 32768] {'begin': 8, 'chunk': 248, 'ready': 8, 'first': 8, 'free_first': 1328, 'packet': 32767} free 1118 after_unpin 1592
+B03/B09/B13 [6, 6, 6, 6, 6, 6, 6, 6] 32768 126976 0.95 eos () bad False lens [32768, 32768, 32768, 32768, 32768, 32768, 32768, 32768] {'begin': 8, 'chunk': 248, 'ready': 8, 'first': 8, 'free_first': 26, 'packet': 5462} free 26 after_unpin 290
+B03/B09/B13 [1, 2, 3, 4, 5, 6, 6, 6] 1024 6144 0.95 eos ((6, 0), (7, 1)) bad False lens [1024, 1024, 1024, 1024, 1024, 1024, 1, 7] {'begin': 8, 'chunk': 16, 'ready': 8, 'first': 8, 'free_first': 234, 'packet': 1023} free 234 after_unpin 290
+B03/B09/B13 [1, 6] 1024 6144 0.95 eos () bad True RuntimeError invalid speculative packet {'begin': 2, 'chunk': 4, 'ready': 2, 'first': 2, 'free_first': 282, 'packet': 1} free 282 after_unpin 290
+B07/B11 rank,anchor,returned 0 3 3
+B07/B11 rejected 1 KV rank, model or token prefix mismatch
+B07/B11 rank,anchor,returned 0 4 4
+B11 simulated rank 1 gap
+B11 published local handles per rank [1, 0] health [True, True]

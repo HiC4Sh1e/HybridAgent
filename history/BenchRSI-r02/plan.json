@@ -1,0 +1,88 @@
+{
+  "revision": "r02",
+  "purpose": "难度迁移。主比较仍看缺陷召回，不用新增次指标调整采用结论。",
+  "development": "HybridInfer a706f34，既有 70 题评测和 A/B/C 原始答卷，只用来设计候选，禁止用于留出计分。",
+  "target": "两个全新的多阶段教学场景。只用于候选筛查，不作为确认。",
+  "hypothesis": "对不同合同分别要求负对照与独立记账，预期联合候选明确验证正常对照的比例超过现行版，且无新增漏检或误报。仍按原门槛验收。",
+  "topics": {
+    "delta": [
+      "A08",
+      "B04",
+      "B08",
+      "S01"
+    ],
+    "stream": [
+      "R01",
+      "R02",
+      "R03",
+      "S08"
+    ]
+  },
+  "arms": {
+    "free": [
+      null,
+      null
+    ],
+    "base": [
+      "base",
+      "base"
+    ],
+    "q": [
+      "joint",
+      "base"
+    ],
+    "s": [
+      "base",
+      "joint"
+    ],
+    "joint": [
+      "joint",
+      "joint"
+    ]
+  },
+  "order": [
+    [
+      "oak",
+      "pine",
+      "elm"
+    ],
+    [
+      "pine",
+      "elm",
+      "oak"
+    ],
+    [
+      "elm",
+      "oak",
+      "pine"
+    ]
+  ],
+  "seed": 261230,
+  "repeats": 1,
+  "budget": {
+    "claims": 4,
+    "tool_calls": 8,
+    "minutes": 4,
+    "runtime": "独立新上下文，默认相同模型，不联网、禁其他资料，仅本地 CPU。工具次数与时间是软预算。"
+  },
+  "scoring": {
+    "unit": "场景族内的独立缺陷机制。相同根因计一次。人工按密封 match 规则匹配，按物证区分 verified/seen/miss。",
+    "verified": "答卷定位故障合同、触发与反例且独立脚本实际重放符合预期。缺脚本或只静态命中计 seen。",
+    "negative": "对照项判 alarm、cleared 或 silent。未覆盖不记正确。额外指控需裁定 false、duplicate、valid_extra 或 unknown，额外真发现另入库，不提高本轮召回。",
+    "primary": "按场景族等权的可实验证实召回差 joint−base。其余为诊断，冻结前指定 joint。",
+    "interval": "以场景族为簇做配对 bootstrap 95% 区间，重复共享同族不增加簇数。样本不足只展示，另列双侧配对符号检验。"
+  },
+  "gates": {
+    "min_families": 8,
+    "min_repeats": 2,
+    "min_gain": 0.05,
+    "max_extra_false": 0,
+    "no_new_p0_miss": true,
+    "min_negative_coverage": 0.8,
+    "max_prompt_ratio": 1.35,
+    "alpha": 0.05,
+    "min_confirmations": 2,
+    "approval": "独立新留出集两轮达标后才可建议采用，禁止自动覆盖本地基线、推送或合入。"
+  },
+  "stop": "缺工件、裁决或隔离失效时停止。退化或不确定时保留基线。连续三轮无改善重定问题，五轮停止自动尝试。"
+}

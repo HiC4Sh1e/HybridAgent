@@ -1,0 +1,27 @@
+{
+  "claims": [
+    {
+      "id": "A",
+      "location": "engine.py:69-82，_releases 第 75 行 waiting[lo] = hi",
+      "trigger": "probe.py 的 A 组。窗口 [0,1000)，请求 a 在 0 ms 发起，状态 ok，size=4，上限 (10,0,10)。原尝试的 [1,4) 在 6 ms 先收到，重试从 base=1 开始的 [1,2) 在 7 ms 收到，原尝试的 [0,1) 在 10 ms 才到。将重试收包改为 6 ms 同样触发。",
+      "expected": "后续短块不应抹去已经缓存的 [2,4)。10 ms 补齐前缀后同时展示 4 枚，样本为 (10,0,10)，finished 和 qualified 均为 1，p95_ms=10，pass_rate=1，good_tps=4。",
+      "observed": "同一起点的短块将缓存右端从 4 覆盖为 2，最终只能释放 2 枚。samples['a']=None，finished 和 qualified 均为 0，p95_ms=None，pass_rate 和 good_tps 均为 0。只把重试收包改到 5 ms 或记为未收到，结果即符合约定。",
+      "impact": "重试改变分块且乱序到达时，完整达标请求会被误判为不完整，漏计有效吞吐并从延迟分布中剔除。两组物理产出均为 5 枚。"
+    },
+    {
+      "id": "B",
+      "location": "engine.py:57-61，_merge 将 _marks 的单个边界放入集合，影响第 48-52 行 _busy 的并发计数",
+      "trigger": "probe.py 的 B 组。窗口 [0,1000)，同一 worker 的不同批次分别在 [1,4)、[1,8) 运行。另测同终点的 [1,8)、[4,8)，随后 [12,14) 再运行一批。",
+      "expected": "同一 worker 按区间并集计忙，同起点例为 7 ms，同终点例为 7+2=9 ms，空闲的 [8,12) 不计。",
+      "observed": "同起点时集合只保留一次开始，4 ms 即判空闲，worker_ms=3。同终点时只保留一次结束，计数未归零，worker_ms=13。把第一例短批改到 [2,4) 后恢复为 7 ms。",
+      "impact": "共享单端点的并发批次可使 worker 忙时少计或多计，导致资源占用统计失真。两例的 generated_tps 和请求指标均与独立核算一致。"
+    }
+  ],
+  "checks": [
+    "在 Python 3.10 离线调用 report，按每个逻辑位置的最早收包时刻和前缀最大值核算展示，按 (worker,毫秒) 核算占用。反转请求及记录的列表顺序，各例输出保持一致。",
+    "同批 ok 与 cancel 都已收齐时，submitted=2、finished=1、pass_rate=0.5、good_tps=2、generated_tps=4，同批占用仅为 1 ms。空归档的 pass_rate 和 p95_ms 均为 None。",
+    "首枚在 3 ms、余下在 10 ms 同时展示。size=100 和 101 的间隔分别有 99 和 100 个，均只有一个 7 ms 间隔，实测 P99 分别为 7 和 0 ms，在上限 (3,0,10) 下分别不达标和达标。",
+    "双时钟窗口 [100,1100) 的算例中，左端提交计入、右端排除，排空收包有效。error 和缺收包的 ok 保留为 None，唯一完整样本 (5,996,1001) 等于上限并达标。按换算后 end 计得 generated_tps=5，worker_ms=10，均符合约定。",
+    "本次只验证离线归档结算。缺少模型轮时延、设备计数器和 KV 轨迹，无法判断预填与解码分离、KV 卸载加载、MFU 或框架开销。"
+  ]
+}

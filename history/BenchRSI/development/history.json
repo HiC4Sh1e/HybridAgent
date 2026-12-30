@@ -1,0 +1,52 @@
+{
+  "engine": "a706f342c837c3598550e26d09ceef0acaaa3e82",
+  "trained_on": "ba54d68fcc25d6818edb81b2ee76439688b22ff6d9a356ce4dfedbb68bac5372",
+  "development_only": true,
+  "prior_status": {
+    "blocked": 59,
+    "fail": 7,
+    "pass": 4
+  },
+  "changed": [
+    "B04",
+    "B08",
+    "R01",
+    "R02",
+    "R03",
+    "P09",
+    "G01",
+    "G07",
+    "G08",
+    "S01",
+    "S02",
+    "S08"
+  ],
+  "regressions": {
+    "as": {
+      "source": "6de29c50bc4789c7b3f2991540eb1fb0423e4dcba56e5e6171c5fef5819134c9",
+      "same": true,
+      "log": "a78983bb531cbb3dd95977442dc12fbf15fef96bf7858630e4b5bc9fbf601a66"
+    },
+    "b": {
+      "source": "e556ce65da8e003823bc5cdbc7b06c4b0f0054f9d4b67df811f817d0eb596a7c",
+      "same": true,
+      "log": "c892501474ed97442ed6010a09261831185c643fae691c915e72b1520a73512b"
+    },
+    "pg": {
+      "source": "c11378c3be973fb4b7bc839d1df9c8f9e183c67fce9cd600fd744ccce3a1cbe1",
+      "same": true,
+      "log": "3d3c7f64ea0e3545dbd45175ed8ab36d579ca6bfd5f9ad857e3ec34107bf8830"
+    },
+    "host": {
+      "source": "14db98de33879549b6bc793bc954c1980950379a8587821ca78ed54e4fda7c6c",
+      "same": true,
+      "log": "9ea0998f9638648a6d5322d11b4ac92913cf40b2f1e3c40daf664b95182d8df3"
+    },
+    "order": {
+      "source": "c9c27a5c647f0ff670989ce5da36a2934238e6d30558d8ad478238bde5e4d573",
+      "same": true,
+      "log": "f8e29e4c8d3c18fbe22e42faf7aead78a2e48cebc4d770490746e66fefb6c871"
+    }
+  },
+  "ready": true
+}

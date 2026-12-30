@@ -1,0 +1,27 @@
+{
+  "claims": [
+    {
+      "id": "C1",
+      "location": "engine.py:69-82，_releases 第 75 行 waiting[lo] = hi",
+      "trigger": "probe.py 的 retry(30)。窗 [0,1000)，请求 r 在 0 ms 发起，ok，size=4，limits=(40,0,40)。首次尝试的 [1,4) 在 20 ms 先到，重试从 base=1 发送的 [1,2) 在 30 ms 到达，原尝试的 [0,1) 到 40 ms 才收到。对照仅把短块延后至 50 ms。",
+      "expected": "40 ms 时已收位置的并集为 [0,4)，应一次展示 4 个令牌。样本 (40,0,40)，finished=qualified=1，pass_rate=1，p95_ms=40，good_tps=4。重试令牌照计，generated_tps=5。",
+      "observed": "短块将同起点的缓存右端从 4 改成 2，补齐前缀后只释放 2 个令牌。样本为 None，finished、qualified、pass_rate 和 good_tps 均为 0，p95_ms 为 None，generated_tps 仍为 5。短块同在 20 ms 到达也能复现，延后到 50 ms 的对照正常。",
+      "impact": "已收齐且达标的请求被算作未完成。即使重试又在 90 ms 补发 [2,4)，仍会将样本误算成 (40,50,90)，虚增展示间隔和完成时延，导致达标吞吐偏低。"
+    },
+    {
+      "id": "C2",
+      "location": "engine.py:37-52、56-66，_merge 的 boundaries 集合在第 61 行对 _marks 返回的单个端点去重",
+      "trigger": "probe.py 的 workers。窗 [0,1000)，同一 worker 上两个不同批次分别运行于 [10,30)、[10,20)。对照只将第二批开始改为 11。另一组为 [10,30)、[20,30)、[50,60)，前两批同时结束。",
+      "expected": "每个 worker 按窗内运行区间的并集计时。同起点组和对照均为 20 ms，同终点组为 20+10=30 ms。",
+      "observed": "同起点组只保留一次加一，20 ms 时提前计闲，worker_ms=10。对照为 20。同终点组只保留一次减一，空闲段 [30,50) 仍计忙，worker_ms=50。窗 [10,1010) 将 [5,30)、[8,20) 裁剪到共同起点时也只报 10 ms。",
+      "impact": "跨批次的起止计数失衡使忙时可能少计或多计，扭曲资源利用率判断。各组按行统计的 generated_tps 正常。"
+    }
+  ],
+  "checks": [
+    "在 Python 3.10 用 py -3.10 -B probe.py 调用 engine.report，按逻辑位置的最早收包时刻取前缀最大值，按 worker 逐毫秒标忙作对照。逆序输入各例结果一致。",
+    "同批 ok 和 cancel 都收到 4 个令牌，只有 ok 在三项等于上限时达标。submitted=2、pass_rate=0.5、good_tps=4、generated_tps=8、worker_ms=9。同批多行未重复累计忙时。空归档的 pass_rate 和 p95_ms 均为 None。",
+    "窗 [10,30) 配合 +5 和 -5 ms 时钟校正，首次发起及生成结束均含左端、排除右端。窗前 error 的产出计入生成，窗内缺包的 ok 样本为 None，40 ms 收齐的跨窗请求样本为 (30,0,30)。两个 worker 合计忙 20 ms。",
+    "每个请求仅有一次 20 ms 停顿，其余展示间隔均为零。size 为 100、101、1024 时 P99 依次为 20、0、0 ms，符合最近秩定义。逐请求均值、P50、P90、P99 和极值见 probe.py 输出。",
+    "本次仅验证离线合成归档。缺少入队、预填就绪、候选接受及模型计算量等记录，无法拆分等待与实际模型轮耗时、估算 MFU 或判断预填与解码分离及 KV 卸载加载的收益。"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "7a6ac43e2ff44cba96f99c0854d39ac3",
+  "op": "try",
+  "revision": 1,
+  "candidate": "joint",
+  "why": "固定两族新案例，要求独立正确行为对照，观察未核验率和严重漏检。主门槛保持不变"
+}

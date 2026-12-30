@@ -1,0 +1,325 @@
+{
+  "plan": {
+    "revision": "r01",
+    "purpose": "在同一代码和预算下，用独立反例与邻近对照提升可复验缺陷召回，同时约束错误指控和严重漏检。",
+    "development": "HybridInfer a706f34，既有 70 题评测和 A/B/C 原始答卷，只用来设计候选，禁止用于留出计分。",
+    "target": "三个独立编写的 CPU 教学替身，按场景族配对。探索性先导，不能证明对真实设备或新模型普遍有效。",
+    "hypothesis": "保持其余题面不变，重写12题引导变换次序和独立记账，再在技能中要求最小对照及先试图否定判断，可以增加有复现实验的发现，并减少误报。",
+    "topics": {
+      "oak": [
+        "B04",
+        "B08",
+        "S01",
+        "S02"
+      ],
+      "pine": [
+        "R01",
+        "R02",
+        "R03",
+        "S08"
+      ],
+      "elm": [
+        "G01",
+        "G08",
+        "P09",
+        "G07"
+      ]
+    },
+    "arms": {
+      "free": [
+        null,
+        null
+      ],
+      "base": [
+        "base",
+        "base"
+      ],
+      "q": [
+        "joint",
+        "base"
+      ],
+      "s": [
+        "base",
+        "joint"
+      ],
+      "joint": [
+        "joint",
+        "joint"
+      ]
+    },
+    "order": [
+      [
+        "oak",
+        "pine",
+        "elm"
+      ],
+      [
+        "pine",
+        "elm",
+        "oak"
+      ],
+      [
+        "elm",
+        "oak",
+        "pine"
+      ]
+    ],
+    "seed": 261229,
+    "repeats": 1,
+    "budget": {
+      "claims": 4,
+      "tool_calls": 8,
+      "minutes": 4,
+      "runtime": "独立新上下文，默认相同模型，不联网、禁其他资料，仅本地 CPU。工具次数与时间是软预算。"
+    },
+    "scoring": {
+      "unit": "场景族内的独立缺陷机制。相同根因计一次。人工按密封 match 规则匹配，按物证区分 verified/seen/miss。",
+      "verified": "答卷定位故障合同、触发与反例且独立脚本实际重放符合预期。缺脚本或只静态命中计 seen。",
+      "negative": "对照项判 alarm、cleared 或 silent。未覆盖不记正确。额外指控需裁定 false、duplicate、valid_extra 或 unknown，额外真发现另入库，不提高本轮召回。",
+      "primary": "按场景族等权的可实验证实召回差 joint−base。其余为诊断，冻结前指定 joint。",
+      "interval": "以场景族为簇做配对 bootstrap 95% 区间，重复共享同族不增加簇数。样本不足只展示，另列双侧配对符号检验。"
+    },
+    "gates": {
+      "min_families": 8,
+      "min_repeats": 2,
+      "min_gain": 0.05,
+      "max_extra_false": 0,
+      "no_new_p0_miss": true,
+      "min_negative_coverage": 0.8,
+      "max_prompt_ratio": 1.35,
+      "alpha": 0.05,
+      "min_confirmations": 2,
+      "approval": "独立新留出集两轮达标后才可建议采用，禁止自动覆盖本地基线、推送或合入。"
+    },
+    "stop": "缺工件、裁决或隔离失效时停止。退化或不确定时保留基线。连续三轮无改善重定问题，五轮停止自动尝试。"
+  },
+  "inputs": {
+    "versions": {
+      "base/agents/openai.yaml": "3df640f104f2e2346a85dacea6f7e9e13c8bbcd81629b3e772968e8e13bbf2ad",
+      "base/references/protocol.md": "a22e29bf8379a7d4d0f315bb71d616eb681328600ceecc99068f7fcaa585459d",
+      "base/references/questions.json": "31b9b311492aa04c841fa46775091c1538c5f98cc2545a11c2c81b1be40a4420",
+      "base/scripts/bench.py": "534c43a4b595ae144a7589a39f524268fa36c1431d3c0458d258e6648a1e72db",
+      "base/scripts/commit_log.py": "df9a7dccefe6c4a11f7faafad189457033a0ada34d2d16016ff51247bff1ee64",
+      "base/SKILL.md": "a81707cd0360dbd6df620aa796f7d2bbb9e6afa6173e58df0efea9ae8d992300",
+      "joint/agents/openai.yaml": "3df640f104f2e2346a85dacea6f7e9e13c8bbcd81629b3e772968e8e13bbf2ad",
+      "joint/references/protocol.md": "a22e29bf8379a7d4d0f315bb71d616eb681328600ceecc99068f7fcaa585459d",
+      "joint/references/questions.json": "cde5ec6c4bf9e7153281e9f3db1856db787e26b87def3e1fb38056fbab2ed8fa",
+      "joint/scripts/bench.py": "534c43a4b595ae144a7589a39f524268fa36c1431d3c0458d258e6648a1e72db",
+      "joint/scripts/commit_log.py": "df9a7dccefe6c4a11f7faafad189457033a0ada34d2d16016ff51247bff1ee64",
+      "joint/SKILL.md": "33f8b683fce27b4cd8ac4e357538d6efec22b97ee4a0ac25d58578cfee0d13af"
+    },
+    "packs": {
+      "elm/private/oracle.py": "5b61548f2661313cc8eab6fc1fa5df1c29aa196b127a09efa0209ef61673a4aa",
+      "elm/private/truth.json": "ee4f2a844fabaab47e141e34afccfd678f54da26628cd13ee8b42f2e10cad851",
+      "elm/public/contract.md": "0cd5723dc3ac74da89399f16b2fa52114153aed8de0319b0fee423bec32ef602",
+      "elm/public/engine.py": "ec0af6fe0c0471593e602fe564b98180f8411906205b384e3009095fc5ffe62c",
+      "oak/private/oracle.py": "9f67e82f374a4ec60b171c28f3ec10bd8f4f4a472f74128c2db6134394b8c24a",
+      "oak/private/truth.json": "6f4403d427be962fcfc2678188164cf78cb6e934476226d6afa3263f83f3decf",
+      "oak/public/contract.md": "5039eeff1af7d7f550978a593ecd3fc898f021dc73b5f0748d28e90186c4f2dd",
+      "oak/public/engine.py": "deacb4a3d60cf044aeff854c3733d5508485c6b6ab5a7407653a0990588e16b0",
+      "pine/private/oracle.py": "d48bdf442dd583c0894f5ab166ecf47f8d9397d219be837bc53f431fb83b7229",
+      "pine/private/truth.json": "75bc9fda2fbdbaaf83c8de11271a0d36808ad82f7efa20708e939b47a09998f5",
+      "pine/public/contract.md": "618956147aad74e31622e3433284f480c4f300e89c372e53ef90228645a56f11",
+      "pine/public/engine.py": "5fb747efd6329ce694b085de6d4727de299244dfcf40f1e6edb591684c075f11"
+    },
+    "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63",
+    "plan.json": "f9e4428fc91d53fd80c05e4155180f69d94ce673124061699ecfeb5b8939fd74"
+  },
+  "tickets": {
+    "T5826": {
+      "family": "elm",
+      "arm": "q",
+      "rep": 1,
+      "guide_chars": 3704,
+      "inputs": {
+        "contract.md": "0cd5723dc3ac74da89399f16b2fa52114153aed8de0319b0fee423bec32ef602",
+        "engine.py": "ec0af6fe0c0471593e602fe564b98180f8411906205b384e3009095fc5ffe62c",
+        "guide.md": "265b7bbd18b3c31749bdd92488a28fa98104e0b0bd8246f543eb6f4ec93f27cc",
+        "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63"
+      }
+    },
+    "T5741": {
+      "family": "pine",
+      "arm": "s",
+      "rep": 1,
+      "guide_chars": 4083,
+      "inputs": {
+        "contract.md": "618956147aad74e31622e3433284f480c4f300e89c372e53ef90228645a56f11",
+        "engine.py": "5fb747efd6329ce694b085de6d4727de299244dfcf40f1e6edb591684c075f11",
+        "guide.md": "ce68db0bd3cf57f2fdcda265d54bbdb359a48e3fff8c851cef251075492b6354",
+        "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63"
+      }
+    },
+    "T6890": {
+      "family": "oak",
+      "arm": "joint",
+      "rep": 1,
+      "guide_chars": 4088,
+      "inputs": {
+        "contract.md": "5039eeff1af7d7f550978a593ecd3fc898f021dc73b5f0748d28e90186c4f2dd",
+        "engine.py": "deacb4a3d60cf044aeff854c3733d5508485c6b6ab5a7407653a0990588e16b0",
+        "guide.md": "bae446b537aa1d9c24d7c34ee14c3cf06fb9280a999873c5eaef5a3bc5bac4f8",
+        "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63"
+      }
+    },
+    "T3429": {
+      "family": "elm",
+      "arm": "s",
+      "rep": 1,
+      "guide_chars": 4062,
+      "inputs": {
+        "contract.md": "0cd5723dc3ac74da89399f16b2fa52114153aed8de0319b0fee423bec32ef602",
+        "engine.py": "ec0af6fe0c0471593e602fe564b98180f8411906205b384e3009095fc5ffe62c",
+        "guide.md": "750252193f8c3bd01f8c6e142ec5a905632d00a2b87d0bea4b3c726f7dd5a0aa",
+        "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63"
+      }
+    },
+    "T2952": {
+      "family": "pine",
+      "arm": "joint",
+      "rep": 1,
+      "guide_chars": 4124,
+      "inputs": {
+        "contract.md": "618956147aad74e31622e3433284f480c4f300e89c372e53ef90228645a56f11",
+        "engine.py": "5fb747efd6329ce694b085de6d4727de299244dfcf40f1e6edb591684c075f11",
+        "guide.md": "ff46fa182a9cf2435613c282aa9ac0a45442480dd30146896e9911cf6be17448",
+        "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63"
+      }
+    },
+    "T1162": {
+      "family": "oak",
+      "arm": "base",
+      "rep": 1,
+      "guide_chars": 3668,
+      "inputs": {
+        "contract.md": "5039eeff1af7d7f550978a593ecd3fc898f021dc73b5f0748d28e90186c4f2dd",
+        "engine.py": "deacb4a3d60cf044aeff854c3733d5508485c6b6ab5a7407653a0990588e16b0",
+        "guide.md": "b9163f2bd12191f2172f1ba4d9cb46f780b4145a1544bb505f367df93ed6f5ab",
+        "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63"
+      }
+    },
+    "T9467": {
+      "family": "elm",
+      "arm": "joint",
+      "rep": 1,
+      "guide_chars": 4095,
+      "inputs": {
+        "contract.md": "0cd5723dc3ac74da89399f16b2fa52114153aed8de0319b0fee423bec32ef602",
+        "engine.py": "ec0af6fe0c0471593e602fe564b98180f8411906205b384e3009095fc5ffe62c",
+        "guide.md": "9aa5c03da7fa5910f851c891706457969a0086b03de79a9463374062379a244e",
+        "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63"
+      }
+    },
+    "T8566": {
+      "family": "pine",
+      "arm": "base",
+      "rep": 1,
+      "guide_chars": 3692,
+      "inputs": {
+        "contract.md": "618956147aad74e31622e3433284f480c4f300e89c372e53ef90228645a56f11",
+        "engine.py": "5fb747efd6329ce694b085de6d4727de299244dfcf40f1e6edb591684c075f11",
+        "guide.md": "3bef921aee0b82664db2519c1d7bfa089c4f312c1606d2732697dc04947b19ad",
+        "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63"
+      }
+    },
+    "T6123": {
+      "family": "oak",
+      "arm": "free",
+      "rep": 1,
+      "guide_chars": 0,
+      "inputs": {
+        "contract.md": "5039eeff1af7d7f550978a593ecd3fc898f021dc73b5f0748d28e90186c4f2dd",
+        "engine.py": "deacb4a3d60cf044aeff854c3733d5508485c6b6ab5a7407653a0990588e16b0",
+        "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63"
+      }
+    },
+    "T7071": {
+      "family": "elm",
+      "arm": "base",
+      "rep": 1,
+      "guide_chars": 3671,
+      "inputs": {
+        "contract.md": "0cd5723dc3ac74da89399f16b2fa52114153aed8de0319b0fee423bec32ef602",
+        "engine.py": "ec0af6fe0c0471593e602fe564b98180f8411906205b384e3009095fc5ffe62c",
+        "guide.md": "5a790c3561d0b9e4d0b78fc21133a5ebe3ec4b390ef5cc46327b68ee392c7ecd",
+        "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63"
+      }
+    },
+    "T5422": {
+      "family": "pine",
+      "arm": "free",
+      "rep": 1,
+      "guide_chars": 0,
+      "inputs": {
+        "contract.md": "618956147aad74e31622e3433284f480c4f300e89c372e53ef90228645a56f11",
+        "engine.py": "5fb747efd6329ce694b085de6d4727de299244dfcf40f1e6edb591684c075f11",
+        "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63"
+      }
+    },
+    "T3428": {
+      "family": "oak",
+      "arm": "q",
+      "rep": 1,
+      "guide_chars": 3697,
+      "inputs": {
+        "contract.md": "5039eeff1af7d7f550978a593ecd3fc898f021dc73b5f0748d28e90186c4f2dd",
+        "engine.py": "deacb4a3d60cf044aeff854c3733d5508485c6b6ab5a7407653a0990588e16b0",
+        "guide.md": "ec0bc168502fbb32725de656bdf96fecfca2a39e4fb290746588f5b306cbc71f",
+        "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63"
+      }
+    },
+    "T2935": {
+      "family": "elm",
+      "arm": "free",
+      "rep": 1,
+      "guide_chars": 0,
+      "inputs": {
+        "contract.md": "0cd5723dc3ac74da89399f16b2fa52114153aed8de0319b0fee423bec32ef602",
+        "engine.py": "ec0af6fe0c0471593e602fe564b98180f8411906205b384e3009095fc5ffe62c",
+        "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63"
+      }
+    },
+    "T7108": {
+      "family": "pine",
+      "arm": "q",
+      "rep": 1,
+      "guide_chars": 3733,
+      "inputs": {
+        "contract.md": "618956147aad74e31622e3433284f480c4f300e89c372e53ef90228645a56f11",
+        "engine.py": "5fb747efd6329ce694b085de6d4727de299244dfcf40f1e6edb591684c075f11",
+        "guide.md": "23529a48d4fed61fd98b8e5874a154d2a3b29e3b1a2f0417ab474cd5b68154fd",
+        "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63"
+      }
+    },
+    "T9236": {
+      "family": "oak",
+      "arm": "s",
+      "rep": 1,
+      "guide_chars": 4059,
+      "inputs": {
+        "contract.md": "5039eeff1af7d7f550978a593ecd3fc898f021dc73b5f0748d28e90186c4f2dd",
+        "engine.py": "deacb4a3d60cf044aeff854c3733d5508485c6b6ab5a7407653a0990588e16b0",
+        "guide.md": "c6d408a2cc8de8782ba6b9806f0cf0e357bf9c624df27aeccd927833317683cd",
+        "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63"
+      }
+    }
+  },
+  "order": [
+    "T5826",
+    "T5741",
+    "T6890",
+    "T3429",
+    "T2952",
+    "T1162",
+    "T9467",
+    "T8566",
+    "T6123",
+    "T7071",
+    "T5422",
+    "T3428",
+    "T2935",
+    "T7108",
+    "T9236"
+  ],
+  "at": 1798514013.24827
+}

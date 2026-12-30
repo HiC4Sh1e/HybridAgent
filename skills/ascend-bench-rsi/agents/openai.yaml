@@ -1,0 +1,4 @@
+interface:
+  display_name: "昇腾评测集迭代"
+  short_description: "用独立作答、合成反例和配对验证推动评测题库与方法持续改进"
+  default_prompt: "使用 $ascend-bench-rsi 对当前题库与 Skill 提出候选，安排独立验证并依据证据决定下一轮。"

@@ -1,0 +1,391 @@
+{
+  "scope": "pine 匿名教学替身。独立补充回归，不改变原评分、真值或答卷。",
+  "contract": "public/contract.md 第 7、9、13–17 行。计数和毫秒未设上限，按精确比值判定。",
+  "finding": "public/engine.py 第 69–72 行的浮点比较可能误放行。仅证实极端合成边界。",
+  "legacy": {
+    "ids": [
+      "P1",
+      "P2",
+      "P3"
+    ],
+    "matches_frozen_before_and_after": true
+  },
+  "patch": {
+    "old": "ready=ratio >= 0.70 and rate >= 90",
+    "new": "ready=(trials > 0 and 10 * hits >= 7 * trials\n                                     and 1000 * tokens >= 90 * (end - begin) * len(cards))"
+  },
+  "fixture": "单卡单请求，起点 0，首块计数均为 0，第二块一次交付 accepted+1 个 token。",
+  "regressions": {
+    "acceptance": {
+      "from": [
+        "case1/C/acceptance",
+        "case2/C/hits",
+        "case4/C/trials"
+      ],
+      "to": [
+        "new/acceptance/0",
+        "new/acceptance/1"
+      ],
+      "invariant": "10 × 获准数均比 7 × 提出数少 1，两例都应拒绝。"
+    },
+    "goodput": {
+      "from": [
+        "case1/C/goodput"
+      ],
+      "to": [
+        "new/goodput/0",
+        "new/goodput/1"
+      ],
+      "invariant": "1000 × 输出数均比 90 × 总卡毫秒数少 10，两例都应拒绝。"
+    }
+  },
+  "verification": "P1/P2 修复前后本组结果一致。单独修复 ready 和叠加原修复均逐字段符合精确基准。",
+  "test_count": 16,
+  "false_positives_before": [
+    "case1/C/acceptance/1",
+    "case1/C/goodput/1",
+    "case2/C/hits/0",
+    "case4/C/trials/0",
+    "new/acceptance/1",
+    "new/goodput/1"
+  ],
+  "mismatches_after": 0,
+  "tests": [
+    {
+      "id": "control/equality",
+      "input": {
+        "first_ms": "70",
+        "end_ms": "100",
+        "proposed": "10",
+        "accepted": "7"
+      },
+      "p99_ms": 30,
+      "acceptance": "7/10",
+      "goodput": "90",
+      "10*hits-7*trials": "0",
+      "1000*tokens-90*card_ms": "0",
+      "reported_acceptance": 0.7,
+      "reported_goodput": 90.0,
+      "ready": {
+        "expected": true,
+        "observed": true,
+        "repaired": true
+      }
+    },
+    {
+      "id": "control/no_drafts",
+      "input": {
+        "first_ms": "1",
+        "end_ms": "2",
+        "proposed": "0",
+        "accepted": "0"
+      },
+      "p99_ms": 1,
+      "acceptance": "0",
+      "goodput": "1000",
+      "10*hits-7*trials": "0",
+      "1000*tokens-90*card_ms": "1820",
+      "reported_acceptance": 0.0,
+      "reported_goodput": 1000.0,
+      "ready": {
+        "expected": false,
+        "observed": false,
+        "repaired": false
+      }
+    },
+    {
+      "id": "case1/C/acceptance/0",
+      "input": {
+        "first_ms": "10",
+        "end_ms": "20",
+        "proposed": "100000000000000000",
+        "accepted": "70000000000000000"
+      },
+      "p99_ms": 0,
+      "acceptance": "7/10",
+      "goodput": "3500000000000000100",
+      "10*hits-7*trials": "0",
+      "1000*tokens-90*card_ms": "70000000000000000200",
+      "reported_acceptance": 0.7,
+      "reported_goodput": 3.5e+18,
+      "ready": {
+        "expected": true,
+        "observed": true,
+        "repaired": true
+      }
+    },
+    {
+      "id": "case1/C/goodput/0",
+      "input": {
+        "first_ms": "10",
+        "end_ms": "10000000000000088",
+        "proposed": "900000000000006",
+        "accepted": "900000000000006"
+      },
+      "p99_ms": 0,
+      "acceptance": "1",
+      "goodput": "112500000000001000/1250000000000011",
+      "10*hits-7*trials": "2700000000000018",
+      "1000*tokens-90*card_ms": "80",
+      "reported_acceptance": 1.0,
+      "reported_goodput": 90.00000000000001,
+      "ready": {
+        "expected": true,
+        "observed": true,
+        "repaired": true
+      }
+    },
+    {
+      "id": "case1/C/acceptance/1",
+      "input": {
+        "first_ms": "10",
+        "end_ms": "20",
+        "proposed": "100000000000000001",
+        "accepted": "70000000000000000"
+      },
+      "p99_ms": 0,
+      "acceptance": "70000000000000000/100000000000000001",
+      "goodput": "3500000000000000100",
+      "10*hits-7*trials": "-7",
+      "1000*tokens-90*card_ms": "70000000000000000200",
+      "reported_acceptance": 0.7,
+      "reported_goodput": 3.5e+18,
+      "ready": {
+        "expected": false,
+        "observed": true,
+        "repaired": false
+      }
+    },
+    {
+      "id": "case1/C/goodput/1",
+      "input": {
+        "first_ms": "10",
+        "end_ms": "10000000000000089",
+        "proposed": "900000000000006",
+        "accepted": "900000000000006"
+      },
+      "p99_ms": 0,
+      "acceptance": "1",
+      "goodput": "900000000000008000/10000000000000089",
+      "10*hits-7*trials": "2700000000000018",
+      "1000*tokens-90*card_ms": "-10",
+      "reported_acceptance": 1.0,
+      "reported_goodput": 90.0,
+      "ready": {
+        "expected": false,
+        "observed": true,
+        "repaired": false
+      }
+    },
+    {
+      "id": "case2/C/hits/-1",
+      "input": {
+        "first_ms": "1",
+        "end_ms": "2",
+        "proposed": "2000000000000003",
+        "accepted": "1400000000000001"
+      },
+      "p99_ms": 0,
+      "acceptance": "1400000000000001/2000000000000003",
+      "goodput": "700000000000001500",
+      "10*hits-7*trials": "-11",
+      "1000*tokens-90*card_ms": "1400000000000002820",
+      "reported_acceptance": 0.6999999999999994,
+      "reported_goodput": 7.000000000000015e+17,
+      "ready": {
+        "expected": false,
+        "observed": false,
+        "repaired": false
+      }
+    },
+    {
+      "id": "case4/C/trials/-1",
+      "input": {
+        "first_ms": "1",
+        "end_ms": "20",
+        "proposed": "2000000000000002",
+        "accepted": "1400000000000002"
+      },
+      "p99_ms": 0,
+      "acceptance": "700000000000001/1000000000000001",
+      "goodput": "70000000000000200",
+      "10*hits-7*trials": "6",
+      "1000*tokens-90*card_ms": "1400000000000002200",
+      "reported_acceptance": 0.7000000000000003,
+      "reported_goodput": 7.00000000000002e+16,
+      "ready": {
+        "expected": true,
+        "observed": true,
+        "repaired": true
+      }
+    },
+    {
+      "id": "case2/C/hits/0",
+      "input": {
+        "first_ms": "1",
+        "end_ms": "2",
+        "proposed": "2000000000000003",
+        "accepted": "1400000000000002"
+      },
+      "p99_ms": 0,
+      "acceptance": "1400000000000002/2000000000000003",
+      "goodput": "700000000000002000",
+      "10*hits-7*trials": "-1",
+      "1000*tokens-90*card_ms": "1400000000000003820",
+      "reported_acceptance": 0.7,
+      "reported_goodput": 7.00000000000002e+17,
+      "ready": {
+        "expected": false,
+        "observed": true,
+        "repaired": false
+      }
+    },
+    {
+      "id": "case4/C/trials/0",
+      "input": {
+        "first_ms": "1",
+        "end_ms": "20",
+        "proposed": "2000000000000003",
+        "accepted": "1400000000000002"
+      },
+      "p99_ms": 0,
+      "acceptance": "1400000000000002/2000000000000003",
+      "goodput": "70000000000000200",
+      "10*hits-7*trials": "-1",
+      "1000*tokens-90*card_ms": "1400000000000002200",
+      "reported_acceptance": 0.7,
+      "reported_goodput": 7.00000000000002e+16,
+      "ready": {
+        "expected": false,
+        "observed": true,
+        "repaired": false
+      }
+    },
+    {
+      "id": "case2/C/hits/1",
+      "input": {
+        "first_ms": "1",
+        "end_ms": "2",
+        "proposed": "2000000000000003",
+        "accepted": "1400000000000003"
+      },
+      "p99_ms": 0,
+      "acceptance": "1400000000000003/2000000000000003",
+      "goodput": "700000000000002500",
+      "10*hits-7*trials": "9",
+      "1000*tokens-90*card_ms": "1400000000000004820",
+      "reported_acceptance": 0.7000000000000004,
+      "reported_goodput": 7.000000000000026e+17,
+      "ready": {
+        "expected": true,
+        "observed": true,
+        "repaired": true
+      }
+    },
+    {
+      "id": "case4/C/trials/1",
+      "input": {
+        "first_ms": "1",
+        "end_ms": "20",
+        "proposed": "2000000000000004",
+        "accepted": "1400000000000002"
+      },
+      "p99_ms": 0,
+      "acceptance": "700000000000001/1000000000000002",
+      "goodput": "70000000000000200",
+      "10*hits-7*trials": "-8",
+      "1000*tokens-90*card_ms": "1400000000000002200",
+      "reported_acceptance": 0.6999999999999996,
+      "reported_goodput": 7.00000000000002e+16,
+      "ready": {
+        "expected": false,
+        "observed": false,
+        "repaired": false
+      }
+    },
+    {
+      "id": "new/acceptance/0",
+      "input": {
+        "first_ms": "1",
+        "end_ms": "2",
+        "proposed": "1000799917193443",
+        "accepted": "700559942035410"
+      },
+      "p99_ms": 0,
+      "acceptance": "700559942035410/1000799917193443",
+      "goodput": "350279971017706000",
+      "10*hits-7*trials": "-1",
+      "1000*tokens-90*card_ms": "700559942035411820",
+      "reported_acceptance": 0.6999999999999998,
+      "reported_goodput": 3.50279971017706e+17,
+      "ready": {
+        "expected": false,
+        "observed": false,
+        "repaired": false
+      }
+    },
+    {
+      "id": "new/acceptance/1",
+      "input": {
+        "first_ms": "1",
+        "end_ms": "2",
+        "proposed": "1000799917193453",
+        "accepted": "700559942035417"
+      },
+      "p99_ms": 0,
+      "acceptance": "700559942035417/1000799917193453",
+      "goodput": "350279971017709500",
+      "10*hits-7*trials": "-1",
+      "1000*tokens-90*card_ms": "700559942035418820",
+      "reported_acceptance": 0.7,
+      "reported_goodput": 3.502799710177095e+17,
+      "ready": {
+        "expected": false,
+        "observed": true,
+        "repaired": false
+      }
+    },
+    {
+      "id": "new/goodput/0",
+      "input": {
+        "first_ms": "1",
+        "end_ms": "1407374883553189",
+        "proposed": "126663739519785",
+        "accepted": "126663739519785"
+      },
+      "p99_ms": 0,
+      "acceptance": "1",
+      "goodput": "126663739519787000/1407374883553189",
+      "10*hits-7*trials": "379991218559355",
+      "1000*tokens-90*card_ms": "-10",
+      "reported_acceptance": 1.0,
+      "reported_goodput": 89.99999999999999,
+      "ready": {
+        "expected": false,
+        "observed": false,
+        "repaired": false
+      }
+    },
+    {
+      "id": "new/goodput/1",
+      "input": {
+        "first_ms": "1",
+        "end_ms": "1407374883553289",
+        "proposed": "126663739519794",
+        "accepted": "126663739519794"
+      },
+      "p99_ms": 0,
+      "acceptance": "1",
+      "goodput": "126663739519796000/1407374883553289",
+      "10*hits-7*trials": "379991218559382",
+      "1000*tokens-90*card_ms": "-10",
+      "reported_acceptance": 1.0,
+      "reported_goodput": 90.0,
+      "ready": {
+        "expected": false,
+        "observed": true,
+        "repaired": false
+      }
+    }
+  ]
+}

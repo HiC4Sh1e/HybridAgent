@@ -38,5 +38,21 @@
     "label": "v1.1",
     "location": "packages/ascend-serving-eval-v1.1-skill.zip",
     "edited_reports": []
+  },
+  {
+    "original": "BenchRSI-experiments.zip",
+    "sha256": "ee11d171b5867e56093526f205422f1aab0453d0c40717a0b59fe88a8d079081",
+    "count": 399,
+    "label": "legacy",
+    "location": "history",
+    "edited_reports": []
+  },
+  {
+    "original": "ascend-bench-rsi-skill.zip",
+    "sha256": "92cdd4864441ef4d813c206a45c3fa9d700c1e3035118d595c42c81c44465bc4",
+    "count": 12,
+    "label": "legacy",
+    "location": "packages/ascend-bench-rsi-skill.zip",
+    "edited_reports": []
   }
 ]

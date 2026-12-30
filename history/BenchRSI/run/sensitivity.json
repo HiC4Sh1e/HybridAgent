@@ -1,0 +1,410 @@
+{
+  "T6890": {
+    "unchanged": {
+      "same": true,
+      "code": 0,
+      "digest": "b47e27ca9ef35592a9d0c4defd519473f6604a45fa05264961c8cbafe38f3735",
+      "error": []
+    },
+    "O1": {
+      "same": false,
+      "code": 0,
+      "digest": "21107d6b9b7d931fddc58aa9b15c92225e38d6eafe3ce906ab523af4acf97813",
+      "error": []
+    },
+    "O2": {
+      "same": false,
+      "code": 0,
+      "digest": "5763eceb1bc0734e6fc6fabeee04f7fadebcc14c19712549365435e2b0c6a7f9",
+      "error": []
+    },
+    "O1+O2": {
+      "same": false,
+      "code": 0,
+      "digest": "616b6538a439c35473be54e17901a495a18b0194318ac59f8a5fd24a6a372648",
+      "error": []
+    }
+  },
+  "T6123": {
+    "unchanged": {
+      "same": true,
+      "code": 0,
+      "digest": "80721dcb9ef82c6962d3cc02fca3fc27461b1d880c8abc74a5456a8269f1934c",
+      "error": []
+    },
+    "O1": {
+      "same": false,
+      "code": 0,
+      "digest": "ac7f428bcfee80f66a16f411a2ddc7a2637f1b206718efff24fc981eab6e75ae",
+      "error": []
+    },
+    "O2": {
+      "same": false,
+      "code": 0,
+      "digest": "ab25ffec4f5dd84cf36e86fee17962e3812d4010f2a0d763422f5f2afd9a06f0",
+      "error": []
+    },
+    "O1+O2": {
+      "same": false,
+      "code": 0,
+      "digest": "a4e0836d91d735c98029521201463aefbd105c7f75c8170a8ce91cf089022047",
+      "error": []
+    }
+  },
+  "T3428": {
+    "unchanged": {
+      "same": true,
+      "code": 0,
+      "digest": "d4164c57535901f1d85c191e8bfc151c5ddaa315e568c2e96d97fabdb09a88fb",
+      "error": []
+    },
+    "O1": {
+      "same": false,
+      "code": 0,
+      "digest": "6a2c6431753c24872253fb1a0c5eab28a2ce237b42edca4baaf5801f94efb0d9",
+      "error": []
+    },
+    "O2": {
+      "same": false,
+      "code": 0,
+      "digest": "1da8e61e235c621a5e2f42687c3a199bc78e3e91b6bcd90b86166fc635318874",
+      "error": []
+    },
+    "O1+O2": {
+      "same": false,
+      "code": 0,
+      "digest": "84329e42020bc80ef77d164a261cdf1fe65b7f2ce23a7c65df3ff85a9af047f7",
+      "error": []
+    }
+  },
+  "T1162": {
+    "unchanged": {
+      "same": true,
+      "code": 0,
+      "digest": "b14fa59da409915b16c92817efdd823dad11e3a687a622d540f5e40237b2bd97",
+      "error": []
+    },
+    "O1": {
+      "same": false,
+      "code": 0,
+      "digest": "5fc58995795ba1e15b828c8ef975b38c0bb687b0714ff2ef27dd3f8c1ca16efc",
+      "error": []
+    },
+    "O2": {
+      "same": false,
+      "code": 0,
+      "digest": "c552bdf21c535e0517f89b03b32b3fe5afddd2b73501b6d383cc69290c7f012f",
+      "error": []
+    },
+    "O1+O2": {
+      "same": false,
+      "code": 0,
+      "digest": "eac3da2be972f0eac1c3dff0dc8ff007fd0673905d3efb20d03b74b65661d836",
+      "error": []
+    }
+  },
+  "T9236": {
+    "unchanged": {
+      "same": true,
+      "code": 0,
+      "digest": "580527b60f403b0d0d626761d4613d5816ea69e632d8654204ee8886129a5b7c",
+      "error": []
+    },
+    "O1": {
+      "same": false,
+      "code": 0,
+      "digest": "7e20f0e6689a5130b4b876461e94474aac08f2846a2d9e0a315d637f1b79638a",
+      "error": []
+    },
+    "O2": {
+      "same": false,
+      "code": 0,
+      "digest": "ef608a59cc369ccd35d0da3208ce3e503638f4d5ae8b83acdba0a4a281d19c47",
+      "error": []
+    },
+    "O1+O2": {
+      "same": false,
+      "code": 0,
+      "digest": "607006ba949905fddd1795d90b1cec0e5c0d9f88021501fca7d3d2a4b6c86302",
+      "error": []
+    }
+  },
+  "T8566": {
+    "unchanged": {
+      "same": true,
+      "code": 0,
+      "digest": "a9441ef9d0c253dfce3cae1b8e0b5b6ae24a7bc9e0b5f4c694eb8f964dd97d68",
+      "error": []
+    },
+    "P1": {
+      "same": false,
+      "code": 0,
+      "digest": "41f304187ddcdfab76fedc82ed7da35e20d945a4a72b34d4f8637cee0f0724a4",
+      "error": []
+    },
+    "P2": {
+      "same": false,
+      "code": 0,
+      "digest": "6ceee307163700fe414654280086f135e145998f284f38825ae8e6d0f3c84d99",
+      "error": []
+    },
+    "P1+P2": {
+      "same": false,
+      "code": 0,
+      "digest": "5cca2b8b17bd903ec42ba7e8ad7c15d7b63373027f36b6272de9af8718719d1e",
+      "error": []
+    }
+  },
+  "T2952": {
+    "unchanged": {
+      "same": true,
+      "code": 0,
+      "digest": "2eb187b46e5aea5b2c9f4dc3a857f0b4a1442b0df31a525a62349448b5de5597",
+      "error": []
+    },
+    "P1": {
+      "same": false,
+      "code": 1,
+      "digest": "d532f6684968da73908778dd60390a0d1e72b2bdb4c631a028396f88cbb60b3b",
+      "error": [
+        "AssertionError: ('B 布局 (1, 2)', ())"
+      ]
+    },
+    "P2": {
+      "same": false,
+      "code": 1,
+      "digest": "f0ee406211bcfdee4d2b3a26ae42ce07f0ef9462edb30e6d8b3d5ab62101d2f8",
+      "error": [
+        "AssertionError: ('A 末块时刻 41', ())"
+      ]
+    },
+    "P1+P2": {
+      "same": false,
+      "code": 1,
+      "digest": "f0ee406211bcfdee4d2b3a26ae42ce07f0ef9462edb30e6d8b3d5ab62101d2f8",
+      "error": [
+        "AssertionError: ('A 末块时刻 41', ())"
+      ]
+    }
+  },
+  "T7108": {
+    "unchanged": {
+      "same": true,
+      "code": 0,
+      "digest": "8dea386e5aff4e8199c0a031e9eb4f0786ab2438119dfab9e544734a0023a94f",
+      "error": []
+    },
+    "P1": {
+      "same": false,
+      "code": 0,
+      "digest": "374b3588ce241abeb35f4cee1d2edfd0cc3e5942ba15e6e20e610cfe104bfba5",
+      "error": []
+    },
+    "P2": {
+      "same": false,
+      "code": 0,
+      "digest": "e314921a44c5ca0f98eb94284bd2c16968ffea2902e3fea400867353f373392b",
+      "error": []
+    },
+    "P1+P2": {
+      "same": false,
+      "code": 0,
+      "digest": "e6e9dfca4da40f3b8f823b2485d1b41f8176ef962fdcc8655bf35719d26700ec",
+      "error": []
+    }
+  },
+  "T5741": {
+    "unchanged": {
+      "same": true,
+      "code": 0,
+      "digest": "356fe759d2e45a307279b5cdc2603eb238993504ced3aed780b0baf916e4834a",
+      "error": []
+    },
+    "P1": {
+      "same": false,
+      "code": 1,
+      "digest": "70df2bc03b242c9f1ae4d3df683ab59312b416b7b2c4a80f4cbab4199092210d",
+      "error": [
+        "AssertionError"
+      ]
+    },
+    "P2": {
+      "same": false,
+      "code": 1,
+      "digest": "78fb3d2f3f25462f9dcadbde01e71abd77dfcada6e0def332331d0912c461584",
+      "error": [
+        "AssertionError"
+      ]
+    },
+    "P1+P2": {
+      "same": false,
+      "code": 1,
+      "digest": "70df2bc03b242c9f1ae4d3df683ab59312b416b7b2c4a80f4cbab4199092210d",
+      "error": [
+        "AssertionError"
+      ]
+    }
+  },
+  "T5422": {
+    "unchanged": {
+      "same": true,
+      "code": 0,
+      "digest": "a43ae3a8e845fd754273942980fde8af5c4c1e512bad237bd9ebc1ac77b57bde",
+      "error": []
+    },
+    "P1": {
+      "same": false,
+      "code": 1,
+      "digest": "b03cfdd25a44ad94e42262970c53a1868e28ccdaf50e313bdf3b14c2b4736042",
+      "error": [
+        "AssertionError"
+      ]
+    },
+    "P2": {
+      "same": false,
+      "code": 1,
+      "digest": "82b9546f64a9265980bcee0f3fbc8c46fb37ec831c90665906ebd84fca1e4144",
+      "error": [
+        "AssertionError"
+      ]
+    },
+    "P1+P2": {
+      "same": false,
+      "code": 1,
+      "digest": "82b9546f64a9265980bcee0f3fbc8c46fb37ec831c90665906ebd84fca1e4144",
+      "error": [
+        "AssertionError"
+      ]
+    }
+  },
+  "T9467": {
+    "unchanged": {
+      "same": true,
+      "code": 0,
+      "digest": "803331349750c2e64a034089c33c1f48bf8176834dae55d02f3a9024d5e2cf95",
+      "error": []
+    },
+    "E1": {
+      "same": false,
+      "code": 0,
+      "digest": "f6e6ebb7639e656b0b08729b29b5302cace41af9d8e6c2d4ac1919206abdd1de",
+      "error": []
+    },
+    "E2": {
+      "same": false,
+      "code": 0,
+      "digest": "e66097375df337226f7fa6f4165a9e4cf9568da9bcf87778dde021e01af522fb",
+      "error": []
+    },
+    "E1+E2": {
+      "same": false,
+      "code": 0,
+      "digest": "34e48bf816f35bfb79adf71d76d9c9f88b3b62e38363f8cef19cb30633b44c75",
+      "error": []
+    }
+  },
+  "T5826": {
+    "unchanged": {
+      "same": true,
+      "code": 0,
+      "digest": "c1312484ccba2e853d893f94ef5c8a3767d78625355be925821785b0c8107e4f",
+      "error": []
+    },
+    "E1": {
+      "same": false,
+      "code": 0,
+      "digest": "efc50cee7d82de1cd3f9b2ef0022d7c5c6163f9dd9959c0a72f261ac710183da",
+      "error": []
+    },
+    "E2": {
+      "same": false,
+      "code": 0,
+      "digest": "fd3812f620f60c42619d075592b80060f5a544dbf947ecde33f234f99cbb8f2b",
+      "error": []
+    },
+    "E1+E2": {
+      "same": false,
+      "code": 0,
+      "digest": "4d6269d2c43da6bcd3810a01f6749c4c2eef9f26b6ddbf43cdc1cb83c6e7dbac",
+      "error": []
+    }
+  },
+  "T3429": {
+    "unchanged": {
+      "same": true,
+      "code": 0,
+      "digest": "67a6085b352d63f755de45f76d9a9a7d7c370ac1cc0534e5565c8e56556c4982",
+      "error": []
+    },
+    "E1": {
+      "same": false,
+      "code": 0,
+      "digest": "b47e45aadafef81cd4f870c1c931f82b874de902128a6e408bca1e1125719339",
+      "error": []
+    },
+    "E2": {
+      "same": false,
+      "code": 0,
+      "digest": "c57a30bad592a8459eb93b3c947f3de2dd0e51040dad8c1f34f3ec9b8d3eee82",
+      "error": []
+    },
+    "E1+E2": {
+      "same": false,
+      "code": 0,
+      "digest": "497851f5092947e7f014acf493ae2c6a4a9ee4137aabf0522aaaf0efbd6268dc",
+      "error": []
+    }
+  },
+  "T2935": {
+    "unchanged": {
+      "same": true,
+      "code": 0,
+      "digest": "2e395ff663da3eecaa447bfc7de7af62b43bc6abbc97c702e57d9e4aba63ceca",
+      "error": []
+    },
+    "E1": {
+      "same": false,
+      "code": 0,
+      "digest": "30e663c53052f9b4f307b5a1121eb947f0b15919e9313945b1291d5feeea7b30",
+      "error": []
+    },
+    "E2": {
+      "same": false,
+      "code": 0,
+      "digest": "beca3638b5b0458bdb340c7e905e63c4e8c4be928d9c751e82a9941e97b35503",
+      "error": []
+    },
+    "E1+E2": {
+      "same": false,
+      "code": 0,
+      "digest": "d4134434b93fe4d1f18b08295970e9693f17253f0095769022fbdeca970406ea",
+      "error": []
+    }
+  },
+  "T7071": {
+    "unchanged": {
+      "same": true,
+      "code": 0,
+      "digest": "8eb3b555244d8c3b44d5584672885efcbcf9404e3fb85f369ad7f516a920bbe4",
+      "error": []
+    },
+    "E1": {
+      "same": false,
+      "code": 0,
+      "digest": "38614dedebec5e3aeb1d6a3de5f6eabaa2ff314ddee3e507f3d13bea6a4024dd",
+      "error": []
+    },
+    "E2": {
+      "same": false,
+      "code": 0,
+      "digest": "2d8eda04cca83ac510fa52d4b0516357c325affbde0a91a5b79be7324e60e557",
+      "error": []
+    },
+    "E1+E2": {
+      "same": false,
+      "code": 0,
+      "digest": "38eaa7c73a1bf2e659fe9b54659c4a4e96c9e1bdec18db240022d53a68257340",
+      "error": []
+    }
+  }
+}

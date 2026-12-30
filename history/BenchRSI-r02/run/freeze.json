@@ -1,0 +1,251 @@
+{
+  "plan": {
+    "revision": "r02",
+    "purpose": "难度迁移。主比较仍看缺陷召回，不用新增次指标调整采用结论。",
+    "development": "HybridInfer a706f34，既有 70 题评测和 A/B/C 原始答卷，只用来设计候选，禁止用于留出计分。",
+    "target": "两个全新的多阶段教学场景。只用于候选筛查，不作为确认。",
+    "hypothesis": "对不同合同分别要求负对照与独立记账，预期联合候选明确验证正常对照的比例超过现行版，且无新增漏检或误报。仍按原门槛验收。",
+    "topics": {
+      "delta": [
+        "A08",
+        "B04",
+        "B08",
+        "S01"
+      ],
+      "stream": [
+        "R01",
+        "R02",
+        "R03",
+        "S08"
+      ]
+    },
+    "arms": {
+      "free": [
+        null,
+        null
+      ],
+      "base": [
+        "base",
+        "base"
+      ],
+      "q": [
+        "joint",
+        "base"
+      ],
+      "s": [
+        "base",
+        "joint"
+      ],
+      "joint": [
+        "joint",
+        "joint"
+      ]
+    },
+    "order": [
+      [
+        "oak",
+        "pine",
+        "elm"
+      ],
+      [
+        "pine",
+        "elm",
+        "oak"
+      ],
+      [
+        "elm",
+        "oak",
+        "pine"
+      ]
+    ],
+    "seed": 261230,
+    "repeats": 1,
+    "budget": {
+      "claims": 4,
+      "tool_calls": 8,
+      "minutes": 4,
+      "runtime": "独立新上下文，默认相同模型，不联网、禁其他资料，仅本地 CPU。工具次数与时间是软预算。"
+    },
+    "scoring": {
+      "unit": "场景族内的独立缺陷机制。相同根因计一次。人工按密封 match 规则匹配，按物证区分 verified/seen/miss。",
+      "verified": "答卷定位故障合同、触发与反例且独立脚本实际重放符合预期。缺脚本或只静态命中计 seen。",
+      "negative": "对照项判 alarm、cleared 或 silent。未覆盖不记正确。额外指控需裁定 false、duplicate、valid_extra 或 unknown，额外真发现另入库，不提高本轮召回。",
+      "primary": "按场景族等权的可实验证实召回差 joint−base。其余为诊断，冻结前指定 joint。",
+      "interval": "以场景族为簇做配对 bootstrap 95% 区间，重复共享同族不增加簇数。样本不足只展示，另列双侧配对符号检验。"
+    },
+    "gates": {
+      "min_families": 8,
+      "min_repeats": 2,
+      "min_gain": 0.05,
+      "max_extra_false": 0,
+      "no_new_p0_miss": true,
+      "min_negative_coverage": 0.8,
+      "max_prompt_ratio": 1.35,
+      "alpha": 0.05,
+      "min_confirmations": 2,
+      "approval": "独立新留出集两轮达标后才可建议采用，禁止自动覆盖本地基线、推送或合入。"
+    },
+    "stop": "缺工件、裁决或隔离失效时停止。退化或不确定时保留基线。连续三轮无改善重定问题，五轮停止自动尝试。"
+  },
+  "inputs": {
+    "versions": {
+      "base/agents/openai.yaml": "3df640f104f2e2346a85dacea6f7e9e13c8bbcd81629b3e772968e8e13bbf2ad",
+      "base/references/protocol.md": "a22e29bf8379a7d4d0f315bb71d616eb681328600ceecc99068f7fcaa585459d",
+      "base/references/questions.json": "31b9b311492aa04c841fa46775091c1538c5f98cc2545a11c2c81b1be40a4420",
+      "base/scripts/bench.py": "534c43a4b595ae144a7589a39f524268fa36c1431d3c0458d258e6648a1e72db",
+      "base/scripts/commit_log.py": "df9a7dccefe6c4a11f7faafad189457033a0ada34d2d16016ff51247bff1ee64",
+      "base/SKILL.md": "a81707cd0360dbd6df620aa796f7d2bbb9e6afa6173e58df0efea9ae8d992300",
+      "joint/agents/openai.yaml": "3df640f104f2e2346a85dacea6f7e9e13c8bbcd81629b3e772968e8e13bbf2ad",
+      "joint/references/protocol.md": "a22e29bf8379a7d4d0f315bb71d616eb681328600ceecc99068f7fcaa585459d",
+      "joint/references/questions.json": "e268f4f7b3ccee797aae4a0b6ca1de68c093870f7a9f85643db749e3a7b5c58d",
+      "joint/scripts/bench.py": "534c43a4b595ae144a7589a39f524268fa36c1431d3c0458d258e6648a1e72db",
+      "joint/scripts/commit_log.py": "df9a7dccefe6c4a11f7faafad189457033a0ada34d2d16016ff51247bff1ee64",
+      "joint/SKILL.md": "a769bcea91593eba24c801fa339ab6a6c1b4eaa607f5ec758d33c1b3f1dcdd29"
+    },
+    "packs": {
+      "delta/private/oracle.py": "4f4c2b0dff15570fb413c80864e9f0ebced8204d54a10210a14fd6bc9e903572",
+      "delta/private/truth.json": "7dbf250ccbfb29a58673d908a9f1e989e27c2666c9c0c1e3cc8bf67bb605f8d8",
+      "delta/public/contract.md": "e0482fa4f906063cda066e8333ab678630b63f66275ef4b741fe1fff9c267c20",
+      "delta/public/engine.py": "089dab1604523ff4de83c4977da69741fc7e3cc6d2ab02d70dea5eee58213829",
+      "stream/private/oracle.py": "16b1c323cb7d82ad04afb8b1d4afbfd95036c5ff5e3897ebb0b103e0ff808d28",
+      "stream/private/truth.json": "121bf3a7aa7f116f9dff2a76718e82a191ec07ade1c63afe5fe6e744adcc66a2",
+      "stream/public/contract.md": "a0af6da6a58be5a26896b687b570e4ed45b55c05af7fe840de39579c811ce6ac",
+      "stream/public/engine.py": "a3b73f8233861d3a771573a428517aab1fd0a3f2738d1f01f31818c442c8e02a"
+    },
+    "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63",
+    "plan.json": "c899fe82b6d36bf24a0b8dad1f2bbeded55cc83829ba379d573af6785e3bab19"
+  },
+  "tickets": {
+    "T1358": {
+      "family": "delta",
+      "arm": "base",
+      "rep": 1,
+      "guide_chars": 3673,
+      "inputs": {
+        "contract.md": "e0482fa4f906063cda066e8333ab678630b63f66275ef4b741fe1fff9c267c20",
+        "engine.py": "089dab1604523ff4de83c4977da69741fc7e3cc6d2ab02d70dea5eee58213829",
+        "guide.md": "540a1db8eb95164d0950bef3b406f8936711210be342837df9fc4a2d87358a18",
+        "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63"
+      }
+    },
+    "T7868": {
+      "family": "stream",
+      "arm": "s",
+      "rep": 1,
+      "guide_chars": 3960,
+      "inputs": {
+        "contract.md": "a0af6da6a58be5a26896b687b570e4ed45b55c05af7fe840de39579c811ce6ac",
+        "engine.py": "a3b73f8233861d3a771573a428517aab1fd0a3f2738d1f01f31818c442c8e02a",
+        "guide.md": "19a6107caf90ae6cb33ed7083bd318ea198c3cb3413fb12c9614bbc25166c8fe",
+        "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63"
+      }
+    },
+    "T5917": {
+      "family": "delta",
+      "arm": "s",
+      "rep": 1,
+      "guide_chars": 3941,
+      "inputs": {
+        "contract.md": "e0482fa4f906063cda066e8333ab678630b63f66275ef4b741fe1fff9c267c20",
+        "engine.py": "089dab1604523ff4de83c4977da69741fc7e3cc6d2ab02d70dea5eee58213829",
+        "guide.md": "a5d30666e262e4eab29803cbf982d59dd1c150579bf4f87045818121744b2082",
+        "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63"
+      }
+    },
+    "T5484": {
+      "family": "stream",
+      "arm": "joint",
+      "rep": 1,
+      "guide_chars": 3971,
+      "inputs": {
+        "contract.md": "a0af6da6a58be5a26896b687b570e4ed45b55c05af7fe840de39579c811ce6ac",
+        "engine.py": "a3b73f8233861d3a771573a428517aab1fd0a3f2738d1f01f31818c442c8e02a",
+        "guide.md": "8f19012355f2a84957fd4f330fbcd2df34cf10327c7135134001bc5445c4acb0",
+        "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63"
+      }
+    },
+    "T8676": {
+      "family": "delta",
+      "arm": "joint",
+      "rep": 1,
+      "guide_chars": 3959,
+      "inputs": {
+        "contract.md": "e0482fa4f906063cda066e8333ab678630b63f66275ef4b741fe1fff9c267c20",
+        "engine.py": "089dab1604523ff4de83c4977da69741fc7e3cc6d2ab02d70dea5eee58213829",
+        "guide.md": "c75df460a9f48743c20e46ddf87c6b6b62dad1e4fcc62c91a04e1d8b3b1c74f2",
+        "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63"
+      }
+    },
+    "T0403": {
+      "family": "stream",
+      "arm": "free",
+      "rep": 1,
+      "guide_chars": 0,
+      "inputs": {
+        "contract.md": "a0af6da6a58be5a26896b687b570e4ed45b55c05af7fe840de39579c811ce6ac",
+        "engine.py": "a3b73f8233861d3a771573a428517aab1fd0a3f2738d1f01f31818c442c8e02a",
+        "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63"
+      }
+    },
+    "T7421": {
+      "family": "delta",
+      "arm": "free",
+      "rep": 1,
+      "guide_chars": 0,
+      "inputs": {
+        "contract.md": "e0482fa4f906063cda066e8333ab678630b63f66275ef4b741fe1fff9c267c20",
+        "engine.py": "089dab1604523ff4de83c4977da69741fc7e3cc6d2ab02d70dea5eee58213829",
+        "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63"
+      }
+    },
+    "T5930": {
+      "family": "stream",
+      "arm": "q",
+      "rep": 1,
+      "guide_chars": 3703,
+      "inputs": {
+        "contract.md": "a0af6da6a58be5a26896b687b570e4ed45b55c05af7fe840de39579c811ce6ac",
+        "engine.py": "a3b73f8233861d3a771573a428517aab1fd0a3f2738d1f01f31818c442c8e02a",
+        "guide.md": "42c159aa4df405dcbb7b620bc604ef563c8fd65f208e479b2d9a1c87954c31f8",
+        "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63"
+      }
+    },
+    "T8635": {
+      "family": "delta",
+      "arm": "q",
+      "rep": 1,
+      "guide_chars": 3691,
+      "inputs": {
+        "contract.md": "e0482fa4f906063cda066e8333ab678630b63f66275ef4b741fe1fff9c267c20",
+        "engine.py": "089dab1604523ff4de83c4977da69741fc7e3cc6d2ab02d70dea5eee58213829",
+        "guide.md": "59611a4d524e2f82302f2fe9862594649bba37d217d6efa859e7a77324601cff",
+        "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63"
+      }
+    },
+    "T9278": {
+      "family": "stream",
+      "arm": "base",
+      "rep": 1,
+      "guide_chars": 3692,
+      "inputs": {
+        "contract.md": "a0af6da6a58be5a26896b687b570e4ed45b55c05af7fe840de39579c811ce6ac",
+        "engine.py": "a3b73f8233861d3a771573a428517aab1fd0a3f2738d1f01f31818c442c8e02a",
+        "guide.md": "3bef921aee0b82664db2519c1d7bfa089c4f312c1606d2732697dc04947b19ad",
+        "instructions.md": "d0ac71d9e72e22714018f2c5744658775c41912259b937cd70b1f94c201f8c63"
+      }
+    }
+  },
+  "order": [
+    "T1358",
+    "T7868",
+    "T5917",
+    "T5484",
+    "T8676",
+    "T0403",
+    "T7421",
+    "T5930",
+    "T8635",
+    "T9278"
+  ],
+  "at": 1798514829.2713797
+}

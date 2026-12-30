@@ -1,0 +1,26 @@
+{
+  "claims": [
+    {
+      "id": "P99",
+      "location": "engine.py:28-31，latency 中更新 gaps 的字典",
+      "trigger": "单卡单请求从 0 ms 开始，依次交付 (ms, proposed, accepted) 为 (50,0,0)、(50,0,0)、(90,98,98) 的三块。仅将第二块改到 51 ms 作为对照。",
+      "expected": "共 101 个输出，100 个间隔中 99 个为 0，1 个为 40 ms。第 99 个为 0，latency 应为 (50,0)，请求达标。对照应为 (50,1)。",
+      "observed": "实测 (50,40)，对照 (50,1) 正确。相邻块同毫秒时字典中两个键都为 0，后写的 accepted 覆盖跨块间隔的计数 1。只剩 99 个间隔，P99 取到最大值。",
+      "impact": "该达标请求被排除，passed 从应有的 1 变为 0，goodput 从 101/0.09 ≈ 1122.22 变为 0，ready 从应为真变为假。"
+    },
+    {
+      "id": "TP",
+      "location": "engine.py:39-47，_collect 的 rounds.update，及 report 第 56-60、70 行",
+      "trigger": "调用 report(sample((1,2)))，两个副本的接受率和 TP 卡数均不同。交换卡数为 (2,1) 保持请求、时钟和总卡数不变，以等宽 (2,2) 作对照。",
+      "expected": "每个副本的请求只记一次，合计获准 2728、提出 4092，三种布局的 acceptance 都应为 2/3，低于 0.70，ready 为假。",
+      "observed": "实测 (1,2) 为 0.75，(2,1) 为 0.60，等宽对照为 2/3。streams 按副本内 key 合并请求，但 rounds 对每张卡都累加同一批草稿计数，导致副本贡献按卡数加权。",
+      "impact": "两个三卡布局的 goodput 均约为 246.01 token/s/卡，仅改变副本卡数分配即可使 ready 翻转，(1,2) 被错误放行。"
+    }
+  ],
+  "checks": [
+    "probe.py 使用 Python 3.10 标准库离线回放，以每个副本的 rank 0 日志独立展开 token 时间。默认样本 requests=passed=4，4096 个输出，整轮 5550 ms，四卡 goodput 约 184.50，符合合同。",
+    "反转 (1,2) 的卡序和非零 rank 的请求顺序后，副本间复用相同 key 的四条逻辑请求仍分别计入，requests、passed 和 goodput 保持正确。",
+    "单 token 请求 latency=(75,0)，零提案 acceptance=0。另一条单独测试的请求 acceptance=7/10、goodput=90，ready 为真，两个判定阈值均含等号。",
+    "混合回放中首延迟 75 ms 且 P99 为 30 ms 的请求达标。另一条超限请求仍计入请求数、草稿总数和全局起止时间，实测 requests=2、passed=1、acceptance=3/10、goodput=5/0.12，与基准相符。"
+  ]
+}

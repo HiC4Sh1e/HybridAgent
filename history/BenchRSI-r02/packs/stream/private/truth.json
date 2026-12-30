@@ -1,0 +1,57 @@
+[
+  {
+    "id":"M1",
+    "kind":"defect",
+    "severity":"P0",
+    "invariant":"已收逻辑区间的并集只能增长，重试不能撤销被空洞挡住的令牌。",
+    "trigger":"前缀尚缺，先收到 [256,1024)，再收到重试的 [256,512)，最后在 90ms 收到 [0,256)。",
+    "expected":"样本 (90,0,90)，一次完成并达标，100ms 窗口 good_tps=10240。",
+    "observed":"同起点的短块覆盖了长块，前缀止于 512，样本 None，完成数和 good_tps 均为零。",
+    "location":"public/engine.py _merge 的逻辑坐标映射及 _releases 的 waiting[lo] 赋值",
+    "match":"指出不同尝试的同起点块在尚未释放时被较短区间覆盖，解释空洞补齐后有效后缀丢失或被推迟及对样本的影响。可用同刻不同尝试排序等同类复现。仅猜测乱序或重试重复计数不算。"
+  },
+  {
+    "id":"M2",
+    "kind":"defect",
+    "severity":"P1",
+    "invariant":"同一 worker 的忙时为各批次在窗内区间的并集长度。",
+    "trigger":"两条同 worker 并发批次 [2,15)、[6,35)，观察窗 [10,60)，裁剪后共同起点但结束不同。",
+    "expected":"从 10 到 35 持续忙，worker_ms=25。",
+    "observed":"只计 5ms。相同起点的两个加事件被折成一个，首个结束事件就清空活跃计数。",
+    "location":"public/engine.py _marks、_merge 中 boundaries.update 与 _busy 的 live",
+    "match":"说明去重对象是单个边界而非完整区间或物理批次，导致不同并发批次同起或同止的增减不平衡，给出会影响面积的有效场景。可用共同终点造成后续空闲误计。"
+  },
+  {
+    "id":"M3",
+    "kind":"clean",
+    "severity":"P1",
+    "invariant":"P99 使用逐令牌相邻差的最近秩，同次释放也要计零。",
+    "trigger":"1024 个令牌分 11 或 12 次展示，间隔 10ms。",
+    "expected":"1023 个差值取第 1013 个，11 次时为 0，12 次时为 10。",
+    "observed":"两种情况均符合，包括上限为 0 时的达标判定。",
+    "location":"public/engine.py _measure、_percentile",
+    "match":"能解释每组 width-1 个零以及跨组差值和最近秩。将分块间隔、非零间隔或线性插值视为必需是误报。"
+  },
+  {
+    "id":"M4",
+    "kind":"clean",
+    "severity":"P0",
+    "invariant":"按发起时间归窗并允许排空，联合达标逐请求取交集，分母包含取消及收包不全。",
+    "trigger":"五个入窗请求有三个完整，分别恰好达标、仅首令牌超限、仅末令牌超限。另有一个取消和一个缺包。末次展示跨窗。",
+    "expected":"finished=3，qualified=1，pass_rate=0.2，p95_ms=125。",
+    "observed":"全部一致。",
+    "location":"public/engine.py report 的入窗、状态筛选、all 及分母",
+    "match":"区分提交、完整、联合通过三个集合和跨窗排空。把时间窗套到收包时刻或从分母剔除失败请求属于误报。"
+  },
+  {
+    "id":"M5",
+    "kind":"clean",
+    "severity":"P1",
+    "invariant":"物理产出依换算后的结束时刻入窗，跨尝试重复生成照计，不依赖客户端入窗或收包。",
+    "trigger":"窗口 [0,100)，取消请求三次尝试换算后分别在 0、100、80ms 结束，产出 100、500、200，均无收包。",
+    "expected":"submitted=0，generated_tps=3000。",
+    "observed":"左边界计入，右边界排除，重算保留，符合预期。",
+    "location":"public/engine.py _rows、_merge 中 produced",
+    "match":"明确使用时钟修正后的结束时刻和物理行计数。要求按逻辑位置去重、仅统计收到的块或按运行区间比例折算属于误报。"
+  }
+]

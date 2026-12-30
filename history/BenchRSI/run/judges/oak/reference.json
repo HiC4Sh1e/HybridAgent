@@ -1,0 +1,5 @@
+{
+  "rc": 0,
+  "stdout": "{\"O1\": {\"differs\": true, \"expected\": [2, 0, 0, 1], \"observed\": [0, 1, 0, 1]}, \"O2\": {\"differs\": true, \"expected\": [0, 1, 1], \"observed\": [1, 0, 1]}, \"O3\": {\"differs\": false, \"expected\": [2, 0, 0, 1], \"observed\": [2, 0, 0, 1]}}\n",
+  "stderr": ""
+}

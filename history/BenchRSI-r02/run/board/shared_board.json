@@ -1,0 +1,49 @@
+{
+  "pid": 18896,
+  "deadline": 1798518435.1264646,
+  "backend": "bench-review",
+  "revision": 1,
+  "head": "base",
+  "rejected": 1,
+  "rounds": 1,
+  "stage": "finished",
+  "heartbeat": 1798515497.857797,
+  "progress_at": 1798515497.857797,
+  "options": [
+    "joint"
+  ],
+  "reply_by": 1798518435.1264646,
+  "plan_digest": "3690fd203f17539154349d925094cb7d2369087eb16bb13ef4d15ff8bba149d5",
+  "scenarios": [
+    "delta",
+    "stream"
+  ],
+  "target": "对不同合同分别要求负对照与独立记账，预期联合候选明确验证正常对照的比例超过现行版，且无新增漏检或误报。仍按原门槛验收。",
+  "request": {
+    "id": "7a6ac43e2ff44cba96f99c0854d39ac3",
+    "op": "try",
+    "revision": 1,
+    "candidate": "joint",
+    "why": "固定两族新案例，要求独立正确行为对照，观察未核验率和严重漏检。主门槛保持不变"
+  },
+  "collected": 10,
+  "total": 10,
+  "last": {
+    "screen": "hold",
+    "reasons": [
+      "独立场景族数不足",
+      "每组独立重复数不足",
+      "召回提升区间下界未超过最小收益",
+      "双侧符号检验未过线"
+    ],
+    "gain": 0.0
+  },
+  "accepted": false,
+  "advice": "review evidence",
+  "refresh": false,
+  "adopted": false,
+  "next_action": [
+    "所有组达到上限，增加更难的独立跨阶段组合场景",
+    "保持现行版，用新场景和新上下文再验证"
+  ]
+}

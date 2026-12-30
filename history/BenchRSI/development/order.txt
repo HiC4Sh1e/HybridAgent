@@ -1,0 +1,33 @@
+CPU simulation only. Observer events are internal, not client delivery.
+root = <HybridInfer>
+Python 3.10.11 torch 2.6.0+cpu numpy 2.2.4
+tests/test_ds41.py sha256 acc3996bf098dac30c2f00a180e90dd6bc6cc17f6dc868f32229816e80db7707
+tests/test_ds41_pages.py sha256 e341bda14e49c3c40a4bb66dfeebb2c87d640fe5737e500b6a6cd6547499cdb8
+hybridinfer/backends/ascend950/ds41_runtime.py sha256 bf1aa2cc7519da2dc844a057d5b521de5260e0572adebbe1eaf591aa8f226c41
+hybridinfer/backends/ascend950/ds41_slots.py sha256 d9e1076e6501617eade6ffe40b726597b26f109074e28ad71912f234ddfaf268
+hybridinfer/backends/ascend950/ds41_pages.py sha256 d121e94b45598d1fc9ce64c91a0f2e59149f3f48b401283b40b7fc8bebeb3a9e
+Default 8-slot pool, 1,048,576 positions, 16 MiB pages, rate 0.95, two active lanes.
+Each case starts with a fresh pool. B-01 stops at the anchor; no graph is run.
+
+B-01 short,long lengths=(6144, 786432) max_new_tokens=1 keeps=()
+MemoryError KV pool exhausted: need 158 additional pages, 140 free of 298. Reduce batch/output or lower prefix_hit_rate at startup.
+observer {'chunk': 192, 'first': 0, 'packet': 0} unread_graph_steps []
+pool_pages 298 slot_pages [158, 0] free_pages 140
+
+B-01 long,short lengths=(786432, 6144) max_new_tokens=1 keeps=()
+OK output_lengths [1, 1] rounds 0
+token_ids [[2], [2]]
+observer {'chunk': 194, 'first': 2, 'packet': 0} unread_graph_steps []
+pool_pages 298 slot_pages [158, 8] free_pages 132
+
+B-02 divergent lengths=(655360, 655360) max_new_tokens=32768 keeps=(1, 6)
+MemoryError KV pool exhausted: need 4 additional pages, 1 free of 298. Reduce batch/output or lower prefix_hit_rate at startup.
+observer {'chunk': 320, 'first': 2, 'packet': 27135} unread_graph_steps [27135]
+pool_pages 298 slot_pages [138, 159] free_pages 1
+
+B-02 aligned control lengths=(655360, 655360) max_new_tokens=32768 keeps=(6, 6)
+OK output_lengths [32768, 32768] rounds 5462
+observer {'chunk': 320, 'first': 2, 'packet': 5462} unread_graph_steps []
+pool_pages 298 slot_pages [138, 138] free_pages 22
+
+All observations reproduced.

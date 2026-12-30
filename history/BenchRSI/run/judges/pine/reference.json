@@ -1,0 +1,5 @@
+{
+  "rc": 0,
+  "stdout": "{\"P1\": {\"expected\": {\"acceptance\": 0.6666666666666666, \"goodput\": 123.003003003003, \"passed\": 4, \"ready\": false, \"requests\": 4}, \"observed\": {\"acceptance\": 0.75, \"goodput\": 123.003003003003, \"passed\": 4, \"ready\": true, \"requests\": 4}, \"repaired\": {\"acceptance\": 0.6666666666666666, \"goodput\": 123.003003003003, \"passed\": 4, \"ready\": false, \"requests\": 4}}, \"P2\": {\"expected\": {\"acceptance\": 1.0, \"goodput\": 177.71607080874696, \"passed\": 2, \"ready\": true, \"requests\": 2}, \"observed\": {\"acceptance\": 1.0, \"goodput\": 0.0, \"passed\": 0, \"ready\": false, \"requests\": 2}, \"repaired\": {\"acceptance\": 1.0, \"goodput\": 177.71607080874696, \"passed\": 2, \"ready\": true, \"requests\": 2}}, \"P3\": {\"expected\": {\"acceptance\": 1.0, \"goodput\": 66.66666666666667, \"passed\": 1, \"ready\": false, \"requests\": 2}, \"observed\": {\"acceptance\": 1.0, \"goodput\": 66.66666666666667, \"passed\": 1, \"ready\": false, \"requests\": 2}, \"repaired\": {\"acceptance\": 1.0, \"goodput\": 66.66666666666667, \"passed\": 1, \"ready\": false, \"requests\": 2}}}\n",
+  "stderr": ""
+}

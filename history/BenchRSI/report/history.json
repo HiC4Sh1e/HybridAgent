@@ -1,0 +1,49 @@
+{
+  "history": [
+    {
+      "revision": "r01",
+      "seal": "7b3d519254ea166985f6e5b98718e6f7f2869650b3777d95450e3993f9c7995a",
+      "pair": "52c1420c30a6903b536dc6cd38fb345c196f052dd3884f7a5f870a3aa7a84366",
+      "screen": "hold",
+      "reasons": [
+        "独立场景族数不足",
+        "每组独立重复数不足",
+        "召回提升区间下界未超过最小收益",
+        "双侧符号检验未过线",
+        "正确对照确认覆盖不足"
+      ],
+      "gain": 0.0
+    },
+    {
+      "revision": "r02",
+      "seal": "3690fd203f17539154349d925094cb7d2369087eb16bb13ef4d15ff8bba149d5",
+      "pair": "b5cb1856410372575587443eca43fa020cef90ee20570f4225e82ae408111116",
+      "screen": "hold",
+      "reasons": [
+        "独立场景族数不足",
+        "每组独立重复数不足",
+        "召回提升区间下界未超过最小收益",
+        "双侧符号检验未过线"
+      ],
+      "gain": 0.0
+    }
+  ],
+  "next_state": "keep_incumbent",
+  "auto_merge": false,
+  "failed_streak": 2,
+  "confirmations": 0,
+  "actions": [
+    "换用多组件耦合和无缺陷混合样本，验证是否存在难度上限",
+    "所有组达到上限，增加更难的独立跨阶段组合场景",
+    "保持现行版，用新场景和新上下文再验证"
+  ],
+  "queue": [],
+  "retired": [
+    "8116b2dccdfe486607fa8f4230be534cc854e07543b7628faec6b669808afb81",
+    "8a9adfd2bc181f9172cae54c5897b8e820c7f49f961ba1d7d1cafa1cc8b3ad55",
+    "cc584308491fbd9429b922fa11cbb735898e32f4241cd6979e919e9409403d62",
+    "d31fc1203e5c309762dd4facf1f8291b71059666b228211580334d4722c14429",
+    "eb5c86e4f1e8b636be090861fdbcacc9959e83d3aee6d9a210169c5ebad6a441"
+  ],
+  "new_inputs_required": true
+}

@@ -1,0 +1,52 @@
+{
+  "pid": 41028,
+  "deadline": 1798517619.73955,
+  "backend": "bench-review",
+  "revision": 1,
+  "head": "base",
+  "rejected": 1,
+  "rounds": 1,
+  "stage": "finished",
+  "heartbeat": 1798514621.071114,
+  "progress_at": 1798514621.071114,
+  "options": [
+    "joint"
+  ],
+  "reply_by": 1798517619.73955,
+  "plan_digest": "7b3d519254ea166985f6e5b98718e6f7f2869650b3777d95450e3993f9c7995a",
+  "scenarios": [
+    "oak",
+    "pine",
+    "elm"
+  ],
+  "target": "保持其余题面不变，重写12题引导变换次序和独立记账，再在技能中要求最小对照及先试图否定判断，可以增加有复现实验的发现，并减少误报。",
+  "request": {
+    "id": "ca715be6c23246a98affea703b7c9a12",
+    "op": "try",
+    "revision": 1,
+    "candidate": "joint",
+    "why": "固定留出场景，按题面与审查流程做二因素消融，验证最小对照能否提升可复验召回且不增加误报"
+  },
+  "collected": 15,
+  "total": 15,
+  "last": {
+    "screen": "hold",
+    "reasons": [
+      "独立场景族数不足",
+      "每组独立重复数不足",
+      "召回提升区间下界未超过最小收益",
+      "双侧符号检验未过线",
+      "正确对照确认覆盖不足"
+    ],
+    "gain": 0.0
+  },
+  "accepted": false,
+  "advice": "review evidence",
+  "refresh": false,
+  "adopted": false,
+  "next_action": [
+    "引入明确的无缺陷证据要求，禁止将未审查计为正确",
+    "所有组达到上限，增加更难的独立跨阶段组合场景",
+    "保持现行版，用新场景和新上下文再验证"
+  ]
+}

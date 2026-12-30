@@ -1,0 +1,5 @@
+{
+  "rc": 0,
+  "stdout": "A 缓存中的长块被同起点短块覆盖\n  samples 应为 {'a': (12, 0, 12)}，实为 {'a': None}\n  finished 应为 1，实为 0\n  qualified 应为 1，实为 0\n  pass_rate 应为 1.0，实为 0.0\n  p95_ms 应为 12，实为 None\n  good_tps 应为 500.0，实为 0.0\n对照 删除短块\n  全部相符 {'samples': {'a': (12, 0, 12)}, 'submitted': 1, 'finished': 1, 'qualified': 1, 'pass_rate': 1.0, 'p95_ms': 12, 'good_tps': 500.0, 'worker_ms': 3, 'generated_tps': 700.0}\nB1 同一工作节点两个批次同时开始\n  worker_ms 应为 6，实为 3\nB2 同一工作节点两个批次同时结束\n  worker_ms 应为 4，实为 6\n对照 同批两行与跨节点并行\n  全部相符 {'samples': {'a': (4, 0, 4), 'b': (4, 0, 4), 'c': (4, 0, 4)}, 'submitted': 3, 'finished': 3, 'qualified': 3, 'pass_rate': 1.0, 'p95_ms': 4, 'good_tps': 600.0, 'worker_ms': 6, 'generated_tps': 600.0}\n对照 时钟换算、窗口两端、排空、收包缺失、非成功状态及分位数\n  全部相符 {'samples': {'x': (4, 0, 15), 'y': None, 'z': None}, 'submitted': 3, 'finished': 1, 'qualified': 1, 'pass_rate': 0.3333333333333333, 'p95_ms': 15, 'good_tps': 10100.0, 'worker_ms': 6, 'generated_tps': 10600.0}\n对照 无提交且存在窗外请求的计算\n  全部相符 {'samples': {}, 'submitted': 0, 'finished': 0, 'qualified': 0, 'pass_rate': None, 'p95_ms': None, 'good_tps': 0.0, 'worker_ms': 2, 'generated_tps': 666.6666666666666}\n",
+  "stderr": ""
+}

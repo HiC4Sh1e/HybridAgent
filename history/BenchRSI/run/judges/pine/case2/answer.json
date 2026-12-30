@@ -1,0 +1,33 @@
+{
+  "claims": [
+    {
+      "id": "A",
+      "location": "engine.py:29，latency 的 gaps.update",
+      "trigger": "probe.py A。单卡单请求从 0 ms 开始，三块 (ms, proposed, accepted) 为 (10,0,0)、(41,98,98)、(41,0,0)。",
+      "expected": "101 枚输出产生 100 个间隔，99 个为 0 ms，1 个为 31 ms。第 99 个是 0 ms，首枚延迟 10 ms，passed=1，goodput=101000/41，ready=true。",
+      "observed": "末块与前块同刻，字典中两个键均为 0，后者覆盖跨块的 1 次计数。只剩 99 个间隔，实测 P99=31 ms，passed=0，goodput=0，ready=false。仅把末块改为 42 ms 时 P99=1 ms，与合同一致。",
+      "impact": "同刻交付的相邻块漏记一个零间隔，可使达标请求被排除并反转整轮判定。"
+    },
+    {
+      "id": "B",
+      "location": "engine.py:42-46，_collect 在逐卡循环中累计 rounds，report 第 57-60 行将其相加",
+      "trigger": "probe.py B。两副本分别用 1、2 张卡，各一条 key=0 的请求，0 ms 开始，10 ms 交首枚，20 ms 各交一块，获准/提出分别为 1/2 和 3/4。",
+      "expected": "两条逻辑请求各计一次，acceptance=4/6。8 枚达标输出占用 60 卡毫秒，goodput 约 133.33，ready=false。",
+      "observed": "请求虽去重，草稿计数仍重复计算第二副本，acceptance=(1+2×3)/(2+2×4)=0.70，ready=true。反转卡列表仍复现。改布局为 (2,1) 得 0.625，等宽 (1,1) 才得到 4/6。内置 sample((1,2)) 也将 2/3 报为 0.75。",
+      "impact": "不同 TP 宽度使全场获准率偏向卡多的副本，可能把未达标实验判为就绪。"
+    },
+    {
+      "id": "C",
+      "location": "engine.py:70-72，report 用浮点比值比较接受率门槛",
+      "trigger": "probe.py C。单卡单请求从 0 ms 开始，首块 1 ms，次块 2 ms，提出 2000000000000003，获准 1400000000000002。合同未限定整数计数上限。",
+      "expected": "10×获准数比 7×提出数少 1，精确获准率严格小于 0.70，即使 goodput 达标也应 ready=false。",
+      "observed": "除法结果与浮点常量 0.70 相同，实测 ready=true。获准数减 1 或加 1 的对照分别为 false 和 true，符合精确判定。",
+      "impact": "极大计数下，略低于门槛的合规输入会被误判就绪。此反例仅涉及数值边界。"
+    }
+  ],
+  "checks": [
+    "用 Python 3.10 离线复测。默认 sample() 的四条请求均达标，获准率为 2728/4092，goodput 约为 184.50，ready=false。仅首枚时 P99 和无草稿获准率均为 0。",
+    "首枚 75 ms 且 P99 为 30 ms 时计入达标。两卡请求顺序相反时仍按两条请求计量，超限请求参与获准率和整轮起止时间，达标输出仅 5 枚，goodput=5000/300。",
+    "获准率恰为 7/10 且 goodput 恰为 90 时 ready=true。离线记录只能核验交付与计量，缺少设备执行数据，无法判断模型算力利用率或调度收益。"
+  ]
+}

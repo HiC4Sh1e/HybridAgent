@@ -1,0 +1,26 @@
+{
+  "claims": [
+    {
+      "id": "P99",
+      "location": "engine.py 第 29 行，latency 中构造 gaps.update 的字典",
+      "trigger": "单卡单请求从 0 ms 开始，共 101 个单 token 块，均无草稿。首块和第二块同在 5 ms 交付，随后 98 个块各间隔 1 ms，最后一块间隔 31 ms，于 134 ms 交付。",
+      "expected": "100 个间隔含 1 个 0、98 个 1 和 1 个 31。升序第 99 个为 1 ms，latency 应为 (5, 1)，passed 为 1，goodput 为 101000/134，约 753.73 token/s/卡。",
+      "observed": "同毫秒交付时字典的两个键均为 0，后一个值 chunk.accepted 覆盖了跨块间隔的计数 1。只剩 99 个间隔，实测 latency 为 (5, 31)，passed 和 goodput 均为 0。",
+      "impact": "漏计相邻块之间的零间隔会抬高 P99，使达标请求被误判超限，其全部输出 token 被排除在 goodput 分子之外。"
+    },
+    {
+      "id": "TP",
+      "location": "engine.py 第 42–46 行，_collect 按每张卡累加 rounds，report 第 57–60、70–72 行使用累计结果",
+      "trigger": "两个副本各有一条 key 为 0 的请求，分别使用 1 卡和 2 卡。均从 0 ms 开始，10 ms 出首块，20 ms 出尾块，各提出 5 个草稿，分别获准 1 和 5 个。",
+      "expected": "按逻辑请求统计，acceptance 为 (1+5)/(5+5) = 0.6。两条请求均达标，goodput 约 166.67 token/s/卡，但 acceptance 低于 0.70，ready 应为 false。",
+      "observed": "streams 按请求去重，rounds 却对每个 rank 重复计数，第二个副本的草稿计入两次。实测 acceptance 为 11/15，约 0.7333，ready 为 true。",
+      "impact": "卡数不同的副本对全场接受率的权重失真。本例使未达到接受率要求的配置通过判定。"
+    }
+  ],
+  "checks": [
+    "将前两块交付时刻改为 5 和 6 ms，保持其余相邻间隔不变，实测 P99 为 1 ms，与逐 token 复算一致。",
+    "相同逻辑请求在 (1,1) 和 (2,2) 等宽布局下均得到 acceptance 0.6，跨副本相同 key 保留为两条请求，goodput 分别为 250 和 125 token/s/卡。",
+    "sample((2,2), length) 在 length 为 1、2、1024 时各项结果均与独立复算一致，覆盖单 token、无草稿和常规多 token 块。",
+    "同一副本两张卡倒序记录请求时，首 token 75 ms 且 P99 为 30 ms 的请求达标，首 token 76 ms 的请求超限。后者的草稿和结束时刻仍计入全场，实测 acceptance 为 0.4，goodput 为 6000/(190×2) token/s/卡。"
+  ]
+}
