@@ -4,6 +4,10 @@
 
 [下载默认三件套](packages/BenchRSI-ITL.zip) · [浏览 74 道题](docs/questions.md) · [版本沿革](EVOLUTION.md) · [第五阶段完整报告](history/HybridInfer-Panel5/report/REPORT.md) · [第四阶段完整报告](history/HybridInfer-Panel4/report/REPORT.md) · [第三阶段完整报告](history/HybridInfer-Panel3/report/REPORT.md) · [数据与复验](docs/REPLAY.md)
 
+**[RSI 全流程图](docs/rsi-flow/README.md)** · [模块输入输出与源码](docs/rsi-flow/MODULES.md) · [下载交互版](https://github.com/HiC4Sh1e/HybridAgent/raw/refs/heads/main/docs/rsi-flow/out/RSI.html) · [完整资料包](packages/RSI-Flow.zip)
+
+从方案盲评到引擎实测，查看 HybridAgent、HybridRSI 和 HybridInfer 如何协作，以及实测结果如何用于下一轮优化。
+
 ## 从哪里开始
 
 | 目标 | 入口 | 交付 |

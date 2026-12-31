@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSI 全流程 · 仓库、模块和输入输出</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192f52;--blue:#2a4e89;--info:#52627b;--line:#dce2eb;--violet:#623bad;--bg:#f0f3f8}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.65 "Microsoft YaHei",sans-serif}
+button{font:inherit;line-height:1.4;color:inherit;cursor:pointer;border:1px solid transparent;background:none;border-radius:6px;padding:7px 12px}
+button:hover{background:#f0ecfc;color:var(--violet)}
+button:focus-visible,a:focus-visible{outline:3px solid #8e60e9;outline-offset:1px}
+header{display:flex;background:#fff;border-bottom:1px solid var(--line);gap:16px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:4;padding:11px 20px}
+nav,.tools,.group{display:flex;align-items:center;gap:4px}
+nav{padding:4px;background:#edf1f7;border-radius:9px}
+nav button{font-weight:bold;font-size:14px;color:var(--info)}
+nav [aria-pressed=true]{background:var(--ink);color:white}
+.hint{margin-right:auto;color:var(--info);font-size:14px}
+.tools button{border-color:var(--line);font-size:14px;min-height:34px}
+#zoom{min-width:58px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+.tools{gap:8px}
+main{max-width:2360px;display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,24vw,424px);align-items:start;gap:14px;padding:14px;margin:auto}
+main.wide{grid-template-columns:1fr}
+main.wide aside{display:none}
+#board,aside{border:1px solid var(--line);background:white;border-radius:12px;box-shadow:0 3px 8px #182e4f05}
+#board{overflow:auto;max-height:calc(100dvh - 99px);scrollbar-width:thin}
+#board svg{display:block;width:100%;height:auto;min-width:900px}
+#board .node{cursor:pointer;outline:none}
+[data-mode]{transition:opacity .24s ease}
+svg .faded{opacity:.16}
+svg .node:hover,svg .node:focus{opacity:1}
+.node:hover>ellipse,.node:focus>ellipse,.node.active>ellipse{stroke:#6633c4;stroke-width:4;fill:#ede7fe}
+.node:hover>rect,.node:focus>rect,.node.active>rect{fill:#e8f1fe}
+.node:hover>path,.node:focus>path,.node.active>path{stroke:#679b16;stroke-width:4}
+.node.active>rect[stroke=none],.node:hover>rect[stroke=none]{fill:#eff8e3}
+.wire.lit path{stroke:#623bad;stroke-width:3.5}
+.tag.lit text{fill:#623bad}
+aside{max-height:calc(100dvh - 99px);overflow:auto;scrollbar-width:thin;padding:19px 21px 26px}
+aside h2{font-size:23px;line-height:1.4;margin:4px 0 10px}
+aside h3{font-size:15px;margin:14px 0 2px;color:var(--blue)}
+aside p{margin:3px 0 10px;color:#384965;font-size:14px;overflow-wrap:anywhere}
+aside #type{font-weight:bold;font-size:13px;color:var(--violet)}
+aside .lead{padding-bottom:14px;border-bottom:1px solid var(--line)}
+aside .limit{background:#f5f8fc;border-left:3px solid var(--blue);padding:9px 12px;margin:16px 0;line-height:1.7}
+.links,.adjacent{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.adjacent{display:grid;grid-template-columns:1fr}
+.adjacent button{font-size:13px;text-align:left;padding:6px 8px;border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:6px}
+.adjacent b{font-weight:500;color:var(--violet);flex:none}
+.links a{color:var(--blue);font-size:13px;text-decoration:none;border-bottom:1px solid #97b4df;margin:1px 7px 3px 0}
+.links a:hover{color:var(--violet)}
+.disclosure{font-size:12px;color:#62738b;margin:9px 0 0}
+@media(max-width:1260px){.hint{display:none}main{padding:8px;gap:8px}aside{padding:14px}header{padding:9px 12px}}
+@media(max-width:1080px){
+ main{grid-template-columns:1fr}#board{max-height:64dvh}aside{max-height:none}
+ header{flex-wrap:wrap;gap:6px}main.wide #board{max-height:none}
+}
+@media(max-width:680px){header{padding:7px}nav, .tools{margin:auto;gap:5px}button{padding:6px 9px}#board{max-height:55dvh}#board svg{min-width:0}aside h2{font-size:20px}}
+@page{size:A3 landscape;margin:10mm}
+@media print{body,main{background:white;display:block;padding:0;margin:0}header,aside{display:none!important}#board{border:0;box-shadow:none;max-height:none;overflow:visible}#board svg{width:100%!important;min-width:0;max-height:271mm}#board .faded{opacity:1}.node.active>ellipse{stroke:#8E60E9;stroke-width:2.5;fill:#f7f5fd}}
+</style></head>
+<body>
+<header>
+<nav aria-label="流程选择">
+<button data-tab="all" aria-pressed="true">完整流程</button>
+<button data-tab="engine" aria-pressed="false">引擎优化</button>
+<button data-tab="bench" aria-pressed="false">评测迭代</button>
+</nav>
+<span class="hint">点选图中模块，查看输入、输出和代码入口</span>
+<div class="tools">
+<div class="group"><button id="out" aria-label="缩小">−</button><span id="zoom">100%</span><button id="in" aria-label="放大">＋</button></div>
+<button id="fit">适应宽度</button><button id="fold" aria-expanded="true">收起说明</button><button id="print">打印</button>
+</div>
+</header>
+<main><div id="board">@@SVG@@</div><aside id="info" aria-live="polite"></aside></main>
+<script>
+const catalog=@@INDEX@@;
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+let mode='all',focus='p1',z=1;
+const board=$('#board'), svg=$('#board svg'), info=$('#info');
+const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function panel(on){
+ $('main').classList.toggle('wide',!on);
+ $('#fold').setAttribute('aria-expanded',on?'true':'false');
+ $('#fold').textContent=on?'收起说明':'展开说明';
+}
+function paintMode(k){
+ mode=k;
+ all('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===mode)));
+ all('svg [data-mode]').forEach(el=>el.classList.toggle('faded',mode!=='all'&&el.dataset.mode!=='both'&&el.dataset.mode!==mode));
+}
+function adjacent(items,name,from){
+ if(!items.length)return '';
+ return '<h3>'+name+'</h3><div class="adjacent">'+items.map(([other,title])=>
+ '<button data-go="'+other+'"><span>'+escape(catalog[other].name)+'</span><b>'+(from?'← ':'→ ')+escape(title)+'</b></button>').join('')+'</div>'
+}
+function select(id,scroll=false){
+ if(!Object.hasOwn(catalog,id))return;
+ focus=id;
+ const row=catalog[id];
+ if(mode!=='all'&&row.mode!=='both'&&row.mode!==mode)paintMode('all');
+ panel(true);
+ all('.node').forEach(n=>{n.classList.toggle('active',n.id===id);n.setAttribute('aria-pressed',String(n.id===id))});
+ all('.wire,.tag').forEach(el=>el.classList.toggle('lit',el.dataset.source===id||el.dataset.target===id));
+ info.innerHTML='<div id="type">'+escape(row.repo)+'</div><h2>'+escape(row.name)+'</h2><p class="lead">'+escape(row.lead)+'</p>'+
+ row.rows.map(([title,desc])=>'<h3>'+escape(title)+'</h3><p>'+escape(desc)+'</p>').join('')+
+ '<p class="limit">'+escape(row.note)+'</p>'+
+ adjacent(row.inputs,'输入来自',true)+adjacent(row.outputs,'输出送往',false)+
+ '<h3>仓库与源码</h3><div class="links">'+row.links.map(([name,href])=>'<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+escape(name)+' ↗</a>').join('')+
+ '</div><p class="disclosure">图和模块说明可离线使用。打开外部源码链接需要联网。</p>';
+ info.scrollTop=0;
+ if(scroll) $('#'+id).scrollIntoView({behavior:'smooth',block:'nearest',inline:'nearest'});
+}
+function scale(v){z=Math.max(.6,Math.min(3,Math.round(v*10)/10));svg.style.width=(100*z)+'%';svg.style.minWidth='0';$('#zoom').textContent=Math.round(z*100)+'%'}
+all('.node').forEach(el=>{
+ el.addEventListener('click',()=>select(el.id));
+ el.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();select(el.id)}})
+});
+all('[data-tab]').forEach(btn=>btn.onclick=()=>{paintMode(btn.dataset.tab);select(mode==='bench'?'p2':mode==='engine'?'p5':'p1',true)});
+info.onclick=event=>{const b=event.target.closest('button[data-go]');if(b)select(b.dataset.go,true)};
+$('#out').onclick=()=>scale(z-.2);$('#in').onclick=()=>scale(z+.2);
+$('#fit').onclick=()=>{scale(1);board.scrollTo(0,0)};
+$('#fold').onclick=()=>panel($('main').classList.contains('wide'));
+$('#print').onclick=()=>window.print();
+select(location.hash&&Object.hasOwn(catalog,location.hash.slice(1))?location.hash.slice(1):'p1');
+</script></body></html>
